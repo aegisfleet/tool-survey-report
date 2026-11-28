@@ -1,62 +1,58 @@
 ---
-title: "OpenMAIC 調査レポート"
-tool_name: "OpenMAIC"
-tool_reading: "オープンマイク"
-category: "AI学習・教育支援"
-developer: "THU-MAIC (Tsinghua University)"
-official_site: "https://open.maic.chat/"
-date: "2026-11-29"
-last_updated: "2026-11-29"
+title: OpenMAIC 調査レポート
+tool_name: OpenMAIC
+tool_reading: オープンマイク
+category: AI学習・教育支援
+developer: THU-MAIC (Tsinghua University)
+official_site: https://open.maic.chat/
+date: '2026-11-29'
+last_updated: '2026-11-29'
 tags:
-  - "AI"
-  - "オープンソース"
-  - "生成AI"
-  - "エージェント"
-  - "大規模言語モデル"
-  - "ローカルAI"
-description: "清華大学MAICチームが開発した、マルチエージェントオーケストレーションにより任意のトピックや資料からAI教師・AIクラスメートが対話するインタラクティブな仮想教室をワンクリックで生成するオープンソースAI教育プラットフォーム。"
-
+  - AI
+  - オープンソース
+  - 生成AI
+  - エージェント
+  - 大規模言語モデル
+  - ローカルAI
+description: 清華大学MAICチームが開発した、マルチエージェントオーケストレーションにより任意のトピックや資料からAI教師・AIクラスメートが対話するインタラクティブな仮想教室をワンクリックで生成するオープンソースAI教育プラットフォーム。
 quick_summary:
   has_free_plan: true
   is_oss: true
-  starting_price: "無料 (API利用料は別途 / ホステッド版は無料枠+従量クレジット)"
+  starting_price: 無料 (API利用料は別途 / ホステッド版は無料枠+従量クレジット)
   target_users:
-    - "学生・学習者"
-    - "教育機関・講師"
-    - "開発者・EdTech研究者"
-  latest_highlight: "2026年11月にv1.5.0をリリースし、ホーム画面を刷新したAgent Workbench UI、モバイル対応、会話圧縮機能などを導入"
-  update_frequency: "高"
-
+    - 学生・学習者
+    - 教育機関・講師
+    - 開発者・EdTech研究者
+  latest_highlight: 2026年11月にv1.5.0をリリースし、ホーム画面を刷新したAgent Workbench UI、モバイル対応、会話圧縮機能などを導入
+  update_frequency: 高
 evaluation:
   score: 84
   base_score: 70
   plus_points:
     - point: 8
-      reason: "AI教師・TA・クラスメート等のマルチエージェントが協調し、スライド・クイズ・HTMLシミュレーション・PBL・ホワイトボードを統合した独自の対話型教室を提供"
+      reason: AI教師・TA・クラスメート等のマルチエージェントが協調し、スライド・クイズ・HTMLシミュレーション・PBL・ホワイトボードを統合した独自の対話型教室を提供
     - point: 5
-      reason: "MITライセンスの完全OSSで、Docker/PostgreSQLによるセルフホストや @openmaic/* SDK、OpenClaw Skillなど拡張性・連携性が非常に高い"
+      reason: MITライセンスの完全OSSで、Docker/PostgreSQLによるセルフホストや @openmaic/* SDK、OpenClaw Skillなど拡張性・連携性が非常に高い
     - point: 4
-      reason: "日本語（ja-JP）を含む12ロケールのUI対応、およびOllama・Lemonade・FunASR・VoxCPM2等のローカルAIモデルへの幅広い対応"
+      reason: 日本語（ja-JP）を含む12ロケールのUI対応、およびOllama・Lemonade・FunASR・VoxCPM2等のローカルAIモデルへの幅広い対応
     - point: 4
-      reason: "GitHubスター44,000超の活発な開発コミュニティと、清華大学での700名以上の学生を対象とした実証研究（満足度84.1%）の裏付け"
+      reason: GitHubスター44,000超の活発な開発コミュニティと、清華大学での700名以上の学生を対象とした実証研究（満足度84.1%）の裏付け
   minus_points:
     - point: -4
-      reason: "マルチエージェントによる対話や音声・画像・動画生成を併用するため、商用LLM API利用時のトークン消費コストが高くなりやすい"
+      reason: マルチエージェントによる対話や音声・画像・動画生成を併用するため、商用LLM API利用時のトークン消費コストが高くなりやすい
     - point: -3
-      reason: "v1.2.0以降のサーバーファースト構成によりPostgreSQLが必須となり、MP4出力用のRender Service等を含めた構築・運用に一定の技術知識を要する"
-  summary: "単なる1対1のチャットや資料要約を超え、マルチエージェントによる「ソーシャルな仮想教室」をOSSで実現した革新的なAI教育プラットフォームだが、APIコスト管理とセルフホスト環境の構築要件に留意が必要。"
-
+      reason: v1.2.0以降のサーバーファースト構成によりPostgreSQLが必須となり、MP4出力用のRender Service等を含めた構築・運用に一定の技術知識を要する
+  summary: 単なる1対1のチャットや資料要約を超え、マルチエージェントによる「ソーシャルな仮想教室」をOSSで実現した革新的なAI教育プラットフォームだが、APIコスト管理とセルフホスト環境の構築要件に留意が必要。
 links:
-  github: "https://github.com/THU-MAIC/OpenMAIC"
-  documentation: "https://github.com/THU-MAIC/OpenMAIC/tree/main/packages/docs/content/docs"
-
+  github: https://github.com/THU-MAIC/OpenMAIC
+  documentation: https://github.com/THU-MAIC/OpenMAIC/tree/main/packages/docs/content/docs
 relationships:
   related_tools:
-    - "DeepTutor"
-    - "NotebookLM"
-    - "Google Illuminate"
-    - "LilysAI"
-    - "OpenClaw"
+    - DeepTutor
+    - NotebookLM
+    - Google Illuminate
+    - LilysAI
+    - OpenClaw
 ---
 
 # **OpenMAIC 調査レポート**
