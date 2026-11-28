@@ -51,6 +51,7 @@ relationships:
     - OpenClaw
     - Claude Code
     - abceed
+    - OpenMAIC
 ---
 
 # **DeepTutor 調査レポート**
