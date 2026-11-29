@@ -1,64 +1,61 @@
 ---
-title: "Concat 調査レポート"
-tool_name: "Concat"
-tool_reading: "コンキャット"
-category: "動画編集"
-developer: "Jareer Abdullah (jub0t)"
-official_site: "https://concatapp.com/"
-date: "2026-11-29"
-last_updated: "2026-11-29"
+title: Concat 調査レポート
+tool_name: Concat
+tool_reading: コンキャット
+category: 動画編集
+developer: Jareer Abdullah (jub0t)
+official_site: https://concatapp.com/
+date: '2026-11-29'
+last_updated: '2026-11-29'
 tags:
-  - "動画編集"
-  - "オープンソース"
-  - "AI"
-  - "エージェント"
-  - "自動化"
-  - "Rust"
-description: "ウォーターマーク・アカウント登録・クラウドアップロード不要で動作する、Rust製の無料・オープンソース・ローカル完結型クロスプラットフォーム動画エディター。"
-
+  - 動画編集
+  - オープンソース
+  - AI
+  - エージェント
+  - 自動化
+  - Rust
+description: ウォーターマーク・アカウント登録・クラウドアップロード不要で動作する、Rust製の無料・オープンソース・ローカル完結型クロスプラットフォーム動画エディター。
 quick_summary:
   has_free_plan: true
   is_oss: true
-  starting_price: "無料"
+  starting_price: 無料
   target_users:
-    - "動画クリエイター・SNS投稿者"
-    - "プライバシー重視の編集者"
-    - "AIエージェント・自動化開発者"
-  latest_highlight: "2026年11月27日にv0.2.13をリリースし、22種のFlash系エフェクト・トランジション追加、Android版刷新、Studio Voice高速化を実施"
-  update_frequency: "高"
-
+    - 動画クリエイター・SNS投稿者
+    - プライバシー重視の編集者
+    - AIエージェント・自動化開発者
+  latest_highlight: 2026年11月27日にv0.2.13をリリースし、22種のFlash系エフェクト・トランジション追加、Android版刷新、Studio Voice高速化を実施
+  update_frequency: 高
 evaluation:
   score: 85
   base_score: 70
   plus_points:
     - point: 8
-      reason: "自動字幕、背景除去、音声合成・ボイスクローニング、100種以上のエフェクト、4K 60fps 10-bit書き出しをウォーターマークなし・完全無料で提供"
+      reason: 自動字幕、背景除去、音声合成・ボイスクローニング、100種以上のエフェクト、4K 60fps 10-bit書き出しをウォーターマークなし・完全無料で提供
     - point: 5
-      reason: "100%ローカル実行のプライバシー設計と、Rust + wgpu + Slintによるネイティブ高速レンダリング"
+      reason: 100%ローカル実行のプライバシー設計と、Rust + wgpu + Slintによるネイティブ高速レンダリング
     - point: 5
-      reason: "内蔵MCPサーバー（concat --mcp）およびJSON-RPC APIによるAIエージェント・スクリプトからの高度な自動化対応"
+      reason: 内蔵MCPサーバー（concat --mcp）およびJSON-RPC APIによるAIエージェント・スクリプトからの高度な自動化対応
     - point: 4
-      reason: "27言語（日本語含む）のUIローカライズとmacOS / Windows / Linux / Androidのクロスプラットフォーム対応"
+      reason: 27言語（日本語含む）のUIローカライズとmacOS / Windows / Linux / Androidのクロスプラットフォーム対応
     - point: 3
-      reason: "毎週レベルの活発な開発・リリース頻度とコミュニティの急成長（公開約3ヶ月でGitHub Star 22,000超）"
+      reason: 毎週レベルの活発な開発・リリース頻度とコミュニティの急成長（公開約3ヶ月でGitHub Star 22,000超）
   minus_points:
     - point: -5
-      reason: "ベータ段階（v0.2.x）であり、Windows/macOSの未署名ビルド警告や一部GPU・環境での安定性課題が残る"
+      reason: ベータ段階（v0.2.x）であり、Windows/macOSの未署名ビルド警告や一部GPU・環境での安定性課題が残る
     - point: -3
-      reason: "ローカルAI機能（Whisper・Chatterbox・背景除去等）の活用には数GBのモデル容量と相応のGPU/VRAMリソースが必要"
+      reason: ローカルAI機能（Whisper・Chatterbox・背景除去等）の活用には数GBのモデル容量と相応のGPU/VRAMリソースが必要
     - point: -2
-      reason: "AGPL-3.0ライセンスのため、ネットワーク経由の商用サービス組み込みにはソース公開義務または商用ライセンス契約が必要"
-  summary: "完全無料・ローカル完結のプライバシー設計と内蔵MCPサーバーによる自動化対応を両立した、次世代のオープンソース動画エディター"
-
+      reason: AGPL-3.0ライセンスのため、ネットワーク経由の商用サービス組み込みにはソース公開義務または商用ライセンス契約が必要
+  summary: 完全無料・ローカル完結のプライバシー設計と内蔵MCPサーバーによる自動化対応を両立した、次世代のオープンソース動画エディター
 links:
-  github: "https://github.com/jub0t/Concat"
-  documentation: "https://concat.standalones.org/docs"
+  github: https://github.com/jub0t/Concat
+  documentation: https://concat.standalones.org/docs
 relationships:
   related_tools:
-    - "OpenCut"
-    - "DaVinci Resolve"
-    - "AviUtl"
-    - "Remotion"
+    - OpenCut
+    - DaVinci Resolve
+    - AviUtl
+    - Remotion
 ---
 
 # **Concat 調査レポート**
