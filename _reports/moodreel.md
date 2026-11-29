@@ -1,52 +1,52 @@
 ---
-title: "Moodreel 調査レポート"
-tool_name: "Moodreel"
-tool_reading: "ムードリール"
-category: "AI動画生成"
-developer: "gnipbao"
-official_site: "https://github.com/gnipbao/moodreel"
-date: "2026-11-29"
-last_updated: "2026-11-29"
+title: Moodreel 調査レポート
+tool_name: Moodreel
+tool_reading: ムードリール
+category: AI動画生成
+developer: gnipbao
+official_site: https://github.com/gnipbao/moodreel
+date: '2026-11-29'
+last_updated: '2026-11-29'
 tags:
-  - "AI"
-  - "オープンソース"
-  - "エージェント"
-  - "開発者ツール"
-  - "動画生成"
-description: "参考映像やムードボードから色彩・質感・イージング・カメラ軌道などの視覚およびモーションスタイルを定量計測してコードへ蒸留し、決定論的なJavaScript描画によって新しい映像をフレーム単位でレンダリングするオープンソースツール。"
+  - AI
+  - オープンソース
+  - エージェント
+  - 開発者ツール
+  - 動画生成
+description: 参考映像やムードボードから色彩・質感・イージング・カメラ軌道などの視覚およびモーションスタイルを定量計測してコードへ蒸留し、決定論的なJavaScript描画によって新しい映像をフレーム単位でレンダリングするオープンソースツール。
 quick_summary:
   has_free_plan: true
   is_oss: true
-  starting_price: "無料（MIT License）"
+  starting_price: 無料（MIT License）
   target_users:
-    - "開発者"
-    - "AIエージェント"
-    - "モーションデザイナー"
-  latest_highlight: "2026年11月に3DCodeVerse由来のルックエンジン（kit/3dcv）移植、時刻ベース比較精度改善、実写比較ショーケースを追加"
-  update_frequency: "高"
+    - 開発者
+    - AIエージェント
+    - モーションデザイナー
+  latest_highlight: 2026年11月に3DCodeVerse由来のルックエンジン（kit/3dcv）移植、時刻ベース比較精度改善、実写比較ショーケースを追加
+  update_frequency: 高
 evaluation:
   score: 82
   base_score: 70
   plus_points:
     - point: 5
-      reason: "参照映像のタイミング・イージング・カメラ動きをCV計測し、再現可能なコードとSTYLE.mdに蒸留できる独自性"
+      reason: 参照映像のタイミング・イージング・カメラ動きをCV計測し、再現可能なコードとSTYLE.mdに蒸留できる独自性
     - point: 4
-      reason: "AIコーディングエージェント向けのDirector Skill（SKILL.md）と決定論的レンダリング契約を標準装備"
+      reason: AIコーディングエージェント向けのDirector Skill（SKILL.md）と決定論的レンダリング契約を標準装備
     - point: 3
-      reason: "完全ローカル・APIキー不要・MITライセンスで無料利用でき、HyperFramesやRemotionへのエクスポートも可能"
+      reason: 完全ローカル・APIキー不要・MITライセンスで無料利用でき、HyperFramesやRemotionへのエクスポートも可能
     - point: 3
-      reason: "2D Canvas、Three.js 3D、SDFキャラクター、音楽ビート同期など表現プリミティブ（kit/）が豊富"
+      reason: 2D Canvas、Three.js 3D、SDFキャラクター、音楽ビート同期など表現プリミティブ（kit/）が豊富
   minus_points:
     - point: -3
-      reason: "v0.1.0（pre-alpha）段階であり、実写リファレンスでの校正やUI整備は発展途上（学習コストも高め）"
-  summary: "AI動画生成の「動きの予測不能さ」を計測とコード描画で克服する革新的なOSSツール。pre-alphaながら技術的完成度が高い。"
+      reason: v0.1.0（pre-alpha）段階であり、実写リファレンスでの校正やUI整備は発展途上（学習コストも高め）
+  summary: AI動画生成の「動きの予測不能さ」を計測とコード描画で克服する革新的なOSSツール。pre-alphaながら技術的完成度が高い。
 links:
-  github: "https://github.com/gnipbao/moodreel"
+  github: https://github.com/gnipbao/moodreel
 relationships:
   related_tools:
-    - "HyperFrames"
-    - "Remotion"
-    - "ffmpeg-skill"
+    - HyperFrames
+    - Remotion
+    - ffmpeg-skill
 ---
 
 # **Moodreel 調査レポート**
