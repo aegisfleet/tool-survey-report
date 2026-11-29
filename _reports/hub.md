@@ -1,62 +1,59 @@
 ---
-title: "Hub 調査レポート"
-tool_name: "Hub"
-tool_reading: "ハブ"
-category: "エージェントプラットフォーム"
-developer: "Icons8"
-official_site: "https://usehub.dev/"
-date: "2026-11-30"
-last_updated: "2026-11-30"
+title: Hub 調査レポート
+tool_name: Hub
+tool_reading: ハブ
+category: エージェントプラットフォーム
+developer: Icons8
+official_site: https://usehub.dev/
+date: '2026-11-30'
+last_updated: '2026-11-30'
 tags:
-  - "AI"
-  - "オープンソース"
-  - "エージェント"
-  - "自動化"
-  - "開発者ツール"
-  - "コーディング支援"
-description: "Claude CodeやOpenAI Codexの複数セッションを並列実行し、意思決定のみをブラウザやTelegramに集約するオープンソース・セルフホスト型オーケストレーター。"
-
+  - AI
+  - オープンソース
+  - エージェント
+  - 自動化
+  - 開発者ツール
+  - コーディング支援
+description: Claude CodeやOpenAI Codexの複数セッションを並列実行し、意思決定のみをブラウザやTelegramに集約するオープンソース・セルフホスト型オーケストレーター。
 quick_summary:
   has_free_plan: true
   is_oss: true
-  starting_price: "無料"
+  starting_price: 無料
   target_users:
-    - "開発者"
-    - "エンジニアリングチーム"
-    - "非エンジニア（PM・デザイン・サポート等）"
-  latest_highlight: "2026年11月29日にv1.11.0をリリースし、Intel Mac向けcryptography更新やhub import保護、日本語等の多言語承認ルール改善を実施"
-  update_frequency: "高"
-
+    - 開発者
+    - エンジニアリングチーム
+    - 非エンジニア（PM・デザイン・サポート等）
+  latest_highlight: 2026年11月29日にv1.11.0をリリースし、Intel Mac向けcryptography更新やhub import保護、日本語等の多言語承認ルール改善を実施
+  update_frequency: 高
 evaluation:
   score: 79
   base_score: 70
   plus_points:
     - point: 6
-      reason: "Claude CodeやCodexの並列セッションをコーディネーターが統括し、意思決定のみをカードUIで提示する独自ワークフロー"
+      reason: Claude CodeやCodexの並列セッションをコーディネーターが統括し、意思決定のみをカードUIで提示する独自ワークフロー
     - point: 5
-      reason: "Apache-2.0の完全オープンソース・セルフホスト型で、独自課金やクラウドロックインがなく無料で利用可能"
+      reason: Apache-2.0の完全オープンソース・セルフホスト型で、独自課金やクラウドロックインがなく無料で利用可能
     - point: 4
-      reason: "日本語を含む13言語のUI対応と、ブラウザ・Telegram・Tailscale連携による優れたモバイル操作性"
+      reason: 日本語を含む13言語のUI対応と、ブラウザ・Telegram・Tailscale連携による優れたモバイル操作性
     - point: 4
-      reason: "日次レベルの極めて活発なアップデートと約12,000件の自動テストによる高い品質保証"
+      reason: 日次レベルの極めて活発なアップデートと約12,000件の自動テストによる高い品質保証
   minus_points:
     - point: -5
-      reason: "全セッションがbypassPermissionsモードで動作しOSレベルのサンドボックスがないため、実験的ソフトウェアとしてセキュリティリスクがある"
+      reason: 全セッションがbypassPermissionsモードで動作しOSレベルのサンドボックスがないため、実験的ソフトウェアとしてセキュリティリスクがある
     - point: -3
-      reason: "利用にはユーザー自身のClaudeまたはChatGPT（Codex）有料サブスクリプションが必須で、並列実行時は利用枠の消費が早い"
+      reason: 利用にはユーザー自身のClaudeまたはChatGPT（Codex）有料サブスクリプションが必須で、並列実行時は利用枠の消費が早い
     - point: -2
-      reason: "1つのHubインスタンスにつき1種類のエンジン（Claude CodeまたはCodex）のみ稼働可能"
-  summary: "複数のAIコーディングセッションを少人数チームのように束ねて運用できる革新的な無料OSSツールだが、サンドボックス非搭載の実験的性質を理解した環境分離が不可欠。"
-
+      reason: 1つのHubインスタンスにつき1種類のエンジン（Claude CodeまたはCodex）のみ稼働可能
+  summary: 複数のAIコーディングセッションを少人数チームのように束ねて運用できる革新的な無料OSSツールだが、サンドボックス非搭載の実験的性質を理解した環境分離が不可欠。
 links:
-  github: "https://github.com/icons8/hub"
+  github: https://github.com/icons8/hub
 relationships:
   related_tools:
-    - "Paperclip"
-    - "Claude Code"
-    - "OpenAI Codex CLI"
-    - "OpenClaw"
-    - "Hermes Agent"
+    - Paperclip
+    - Claude Code
+    - OpenAI Codex CLI
+    - OpenClaw
+    - Hermes Agent
 ---
 
 # **Hub 調査レポート**
