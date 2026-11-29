@@ -210,6 +210,56 @@ async function validateMarkdownFrontmatter(files, owner, repo, prNumber, github,
 }
 
 /**
+ * Validates Mermaid diagram syntax in modified Markdown files using static checks.
+ * @param {Array<string>} files List of changed files in the PR
+ * @param {string} owner Repo owner
+ * @param {string} repo Repo name
+ * @param {number} prNumber PR number
+ * @param {object} github GitHub Octokit client
+ * @param {object} core GitHub Actions Core helper
+ */
+async function validateMermaidSyntax(files, owner, repo, prNumber, github, core) {
+  const mdFiles = files.filter(f => f.endsWith('.md') && fs.existsSync(getPath(f)));
+  if (mdFiles.length === 0) {
+    return;
+  }
+
+  core.info(`Validating Mermaid syntax in ${mdFiles.length} Markdown file(s)...`);
+  const failedFiles = [];
+
+  for (const file of mdFiles) {
+    try {
+      execFileSync('python3', ['scripts/check_mermaid.py', '--static', getPath(file)], {
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'pipe']
+      });
+      core.info(`  ✅ Mermaid syntax OK: ${file}`);
+    } catch (err) {
+      const detail = (err.stdout || err.stderr || err.message || '').trim();
+      failedFiles.push({ file, detail });
+    }
+  }
+
+  if (failedFiles.length > 0) {
+    const detailsText = failedFiles
+      .map(({ file, detail }) => `### ${file}
+\`\`\`
+${detail}
+\`\`\``)
+      .join('\n\n');
+    const errorMsg = `❌ Mermaid構文検証エラー\n\n${detailsText}`;
+    core.error(errorMsg);
+    await github.rest.issues.createComment({
+      owner,
+      repo,
+      issue_number: prNumber,
+      body: `${errorMsg}\n\n自動マージを中止しました。Mermaid図の構文（括弧や記号を含むノードラベル・subgraph・エッジラベルの引用符囲み等）を修正してください。`
+    });
+    throw new Error(`Mermaid validation failed for: ${failedFiles.map(f => f.file).join(', ')}`);
+  }
+}
+
+/**
  * Automatically fixes YAML formatting in frontmatter and pushes the changes.
  * @param {string} owner Repo owner
  * @param {string} repo Repo name
@@ -335,6 +385,9 @@ module.exports = async ({ github, context, core }) => {
   const needsFix = await validateMarkdownFrontmatter(files, owner, repo, prNumber, github, core);
 
   core.info('All frontmatter validations passed.');
+
+  // 2.5. Validate Mermaid syntax of Markdown files
+  await validateMermaidSyntax(files, owner, repo, prNumber, github, core);
 
   // 3. Format fixing if required
   if (needsFix) {
