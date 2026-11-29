@@ -41,6 +41,8 @@ links:
 relationships:
   children:
     - OBS Background Removal
+  related_tools:
+    - FFmpeg
 ---
 # **OBS Studio 調査レポート**
 

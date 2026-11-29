@@ -40,6 +40,8 @@ evaluation:
   summary: AIエージェントに強力なローカル動画・音声処理能力を付与する画期的なOSSツール
 links:
   github: https://github.com/kajisho5/ffmpeg-skill
+relationships:
+  parent: FFmpeg
 ---
 
 # **ffmpeg-skill 調査レポート**
