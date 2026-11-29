@@ -41,7 +41,8 @@ links:
   github: https://github.com/earendil-works/pi
   documentation: https://pi.dev/docs/latest
 relationships:
-  children: []
+  children:
+    - Jouzu
   related_tools:
     - Cline
 ---
