@@ -89,7 +89,7 @@ swimlane-beta TB
     E[黒フレーム・時間整合性を検証]
   end
   subgraph Renderer["レンダラー (Node.js / Chrome / FrameVelo)"]
-    G[window.render(t)をフレーム単位でMP4出力]
+    G["window.render(t)をフレーム単位でMP4出力"]
   end
   A --> B
   B --> C
