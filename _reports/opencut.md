@@ -47,6 +47,7 @@ links:
   deepwiki: https://deepwiki.com/OpenCut-app/OpenCut
 relationships:
   related_tools:
+    - Concat
     - DaVinci Resolve
     - AviUtl
     - Apple Creator Studio
