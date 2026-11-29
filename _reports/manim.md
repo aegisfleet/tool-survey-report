@@ -1,58 +1,54 @@
 ---
-title: "Manim 調査レポート"
-tool_name: "Manim"
-tool_reading: "マニム / マニム コミュニティ"
-category: "動画編集"
-developer: "Manim Community"
-official_site: "https://www.manim.community/"
-date: "2026-11-29"
-last_updated: "2026-11-29"
+title: Manim 調査レポート
+tool_name: Manim
+tool_reading: マニム / マニム コミュニティ
+category: 動画編集
+developer: Manim Community
+official_site: https://www.manim.community/
+date: '2026-11-29'
+last_updated: '2026-11-29'
 tags:
-  - "オープンソース"
-  - "Python"
-  - "動画生成"
-  - "自動化"
-  - "開発者ツール"
-description: "Pythonコードで精密な数学アニメーション・科学技術解説動画を生成できるオープンソースフレームワーク。LaTeX数式や幾何図形のモーフィング、Cairo/OpenGLのデュアルレンダリングに対応。"
-
+  - オープンソース
+  - Python
+  - 動画生成
+  - 自動化
+  - 開発者ツール
+description: Pythonコードで精密な数学アニメーション・科学技術解説動画を生成できるオープンソースフレームワーク。LaTeX数式や幾何図形のモーフィング、Cairo/OpenGLのデュアルレンダリングに対応。
 quick_summary:
   has_free_plan: true
   is_oss: true
-  starting_price: "無料"
+  starting_price: 無料
   target_users:
-    - "教育者・研究者"
-    - "Python開発者"
-    - "科学・技術系クリエイター"
-  latest_highlight: "2026年10月に統一出力フォーマット選択と動画エンコード設定を刷新したv0.22.0/v0.22.1をリリース、11月にはパイプライン再設計版v0.30.0a1を公開"
-  update_frequency: "高"
-
+    - 教育者・研究者
+    - Python開発者
+    - 科学・技術系クリエイター
+  latest_highlight: 2026年10月に統一出力フォーマット選択と動画エンコード設定を刷新したv0.22.0/v0.22.1をリリース、11月にはパイプライン再設計版v0.30.0a1を公開
+  update_frequency: 高
 evaluation:
   score: 86
   base_score: 70
   plus_points:
     - point: 8
-      reason: "数式（LaTeX/Typst）・幾何図形・座標グラフの精密なアニメーション表現において業界最高水準"
+      reason: 数式（LaTeX/Typst）・幾何図形・座標グラフの精密なアニメーション表現において業界最高水準
     - point: 5
-      reason: "MITライセンスの完全無料OSSであり、個人から商用・教育機関まで制限なく利用可能"
+      reason: MITライセンスの完全無料OSSであり、個人から商用・教育機関まで制限なく利用可能
     - point: 5
-      reason: "活発なコミュニティと充実したドキュメント・プラグインエコシステム（voiceover、slides等）"
+      reason: 活発なコミュニティと充実したドキュメント・プラグインエコシステム（voiceover、slides等）
     - point: 3
-      reason: "PythonコードベースのためGit管理・CI/CD自動化・LLMによるコード生成との親和性が高い"
+      reason: PythonコードベースのためGit管理・CI/CD自動化・LLMによるコード生成との親和性が高い
   minus_points:
     - point: -3
-      reason: "Pythonとオブジェクト指向プログラミングの知識が前提となり、非エンジニアの学習コストが高い"
+      reason: Pythonとオブジェクト指向プログラミングの知識が前提となり、非エンジニアの学習コストが高い
     - point: -2
-      reason: "公式ドキュメント・UIの日本語対応は限定的で、日本語TeX出力にはXeLaTeX等の追加設定が必要"
-  summary: "数学・科学技術・アルゴリズムの解説動画をコードで精密に自動生成できる、オープンソース界のデファクトスタンダード。"
-
+      reason: 公式ドキュメント・UIの日本語対応は限定的で、日本語TeX出力にはXeLaTeX等の追加設定が必要
+  summary: 数学・科学技術・アルゴリズムの解説動画をコードで精密に自動生成できる、オープンソース界のデファクトスタンダード。
 links:
-  github: "https://github.com/ManimCommunity/manim"
-  documentation: "https://docs.manim.community/"
-
+  github: https://github.com/ManimCommunity/manim
+  documentation: https://docs.manim.community/
 relationships:
   related_tools:
-    - "Remotion"
-    - "Blender"
+    - Remotion
+    - Blender
 ---
 
 # **Manim 調査レポート**
