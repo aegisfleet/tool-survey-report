@@ -100,7 +100,7 @@ swimlane-beta TB
   end
   subgraph SentryService["Sentry プラットフォーム"]
     D[Relayで検証・レート制限を適用]
-    E[Snubaへ保存しAI(Seer)が根本原因を分析]
+    E["Snubaへ保存しAI(Seer)が根本原因を分析"]
   end
   subgraph NotificationSystem["外部連携 / 通知"]
     G[SlackやJiraへ即時アラート送信]

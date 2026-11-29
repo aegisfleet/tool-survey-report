@@ -138,5 +138,40 @@ class TestMermaidStaticValidation(unittest.TestCase):
         self.assertIn("reverse arrows", errors[0]["error"])
 
 
+    def test_flags_parentheses_in_unquoted_node_label(self):
+        code = "\n".join([
+            "swimlane-beta TB",
+            '  subgraph Renderer["レンダラー"]',
+            "    G[window.render(t)をフレーム単位でMP4出力]",
+            "  end",
+        ])
+
+        errors = self._validate(code)
+
+        self.assertEqual(len(errors), 1)
+        self.assertEqual(errors[0]["line"], 13)
+        self.assertIn("(", errors[0]["error"])
+        self.assertIn("node label", errors[0]["error"])
+
+    def test_allows_quoted_parentheses_in_node_label(self):
+        code = "\n".join([
+            "swimlane-beta TB",
+            '  subgraph Renderer["レンダラー"]',
+            '    G["window.render(t)をフレーム単位でMP4出力"]',
+            "  end",
+        ])
+
+        self.assertEqual(self._validate(code), [])
+
+    def test_allows_br_tag_and_double_delimiter_node_shapes(self):
+        code = "\n".join([
+            "flowchart LR",
+            "  User([ユーザー]) --> API[APIサーバー<br>Python/Flask]",
+            "  API --> DB[(PostgreSQL<br/>データベース)]",
+        ])
+
+        self.assertEqual(self._validate(code), [])
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -127,6 +127,72 @@ def validate_static_mermaid_blocks(filepath, blocks):
                         )
                     })
 
+        lines = block["code"].splitlines()
+        if lines:
+            first_line = lines[0].strip().lower()
+            if first_line.startswith(("flowchart", "graph", "swimlane")):
+                node_delim_pairs = {"(": ")", "[": "]", "/": "/", "\\": "\\"}
+                invalid_node_chars = set('()[]{}<>|"')
+                directive_re = re.compile(
+                    r'^(?:subgraph|end|style|classDef|class|linkStyle|click|direction)\b'
+                )
+                node_start_re = re.compile(r'([A-Za-z0-9_-]+)\[')
+
+                for offset, raw_line in enumerate(lines, start=1):
+                    clean_line = raw_line.split("%%", 1)[0].strip()
+                    if not clean_line or directive_re.match(clean_line):
+                        continue
+                    idx = 0
+                    n = len(clean_line)
+                    while idx < n:
+                        if clean_line[idx] == '"':
+                            end_q = clean_line.find('"', idx + 1)
+                            idx = (end_q + 1) if end_q != -1 else n
+                            continue
+                        m = node_start_re.match(clean_line[idx:])
+                        if m and (idx == 0 or not (clean_line[idx - 1].isalnum() or clean_line[idx - 1] in '_-]"')):
+                            start_bracket = idx + m.end() - 1
+                            k = start_bracket + 1
+                            in_q = False
+                            q_char = ''
+                            while k < n:
+                                ch = clean_line[k]
+                                if in_q:
+                                    if ch == q_char and clean_line[k - 1] != '\\':
+                                        in_q = False
+                                else:
+                                    if ch in ('"', "'"):
+                                        in_q = True
+                                        q_char = ch
+                                    elif ch == ']':
+                                        if k + 1 < n and clean_line[start_bracket + 1] == '[' and clean_line[k + 1] == ']':
+                                            k += 1
+                                        break
+                                k += 1
+                            if k < n and clean_line[k] == ']':
+                                inner = clean_line[start_bracket + 1:k]
+                                if len(inner) >= 2 and inner[0] in node_delim_pairs and inner[-1] == node_delim_pairs[inner[0]]:
+                                    inner = inner[1:-1]
+                                inner_s = inner.strip()
+                                if not (
+                                    (inner_s.startswith('"') and inner_s.endswith('"'))
+                                    or (inner_s.startswith("'") and inner_s.endswith("'"))
+                                ):
+                                    inner_no_br = re.sub(r'<br\s*/?>', ' ', inner_s, flags=re.IGNORECASE)
+                                    bad = sorted({c for c in inner_no_br if c in invalid_node_chars})
+                                    if bad:
+                                        errors.append({
+                                            "line": block["line"] + offset,
+                                            "error": (
+                                                "Unquoted node label contains punctuation that Mermaid/Pele "
+                                                f"cannot parse: {''.join(bad)}. "
+                                                'Quote the label, e.g. A["テキスト (詳細)"].'
+                                            )
+                                        })
+                                idx = k + 1
+                                continue
+                        idx += 1
+
     return errors
 
 def validate_mermaid_blocks(filepath, blocks, page):
