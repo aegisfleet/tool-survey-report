@@ -48,6 +48,7 @@ relationships:
     - DaVinci Resolve
     - AviUtl
     - Affinity
+    - Manim
 ---
 # **Blender 調査レポート**
 
