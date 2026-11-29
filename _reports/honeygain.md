@@ -1,50 +1,50 @@
 ---
-title: "Honeygain 調査レポート"
-tool_name: "Honeygain"
-tool_reading: "ハニーゲイン"
-category: "ライフスタイル/生活サービス"
-developer: "Honeygain, UAB"
-official_site: "https://www.honeygain.com/"
-date: "2026-11-29"
-last_updated: "2026-11-29"
+title: Honeygain 調査レポート
+tool_name: Honeygain
+tool_reading: ハニーゲイン
+category: ライフスタイル/生活サービス
+developer: Honeygain, UAB
+official_site: https://www.honeygain.com/
+date: '2026-11-29'
+last_updated: '2026-11-29'
 tags:
-  - "パッシブインカム"
-  - "帯域幅共有"
-  - "プロキシ"
-  - "SDK"
-  - "Docker"
-description: "未使用のインターネット帯域幅を安全に共有することで、受動的に報酬（現金・ギフトカード・暗号資産）を獲得できるクラウドソーシング型ネットワークおよびアプリ収益化SDK。"
+  - パッシブインカム
+  - 帯域幅共有
+  - プロキシ
+  - SDK
+  - Docker
+description: 未使用のインターネット帯域幅を安全に共有することで、受動的に報酬（現金・ギフトカード・暗号資産）を獲得できるクラウドソーシング型ネットワークおよびアプリ収益化SDK。
 quick_summary:
   has_free_plan: true
   is_oss: false
-  starting_price: "無料"
+  starting_price: 無料
   target_users:
-    - "一般消費者"
-    - "アプリ開発者"
-  latest_highlight: "2026年8月にペイアウトシステムを刷新し、JumpTask連携による5,000種以上のギフトカード出金と紹介報酬30%への引き上げを実施"
-  update_frequency: "高"
+    - 一般消費者
+    - アプリ開発者
+  latest_highlight: 2026年8月にペイアウトシステムを刷新し、JumpTask連携による5,000種以上のギフトカード出金と紹介報酬30%への引き上げを実施
+  update_frequency: 高
 evaluation:
   score: 75
   base_score: 70
   plus_points:
     - point: 5
-      reason: "Windows/macOS/Linux(Docker)/Androidに対応し、インストールして放置するだけで収益化できる手軽さ"
+      reason: Windows/macOS/Linux(Docker)/Androidに対応し、インストールして放置するだけで収益化できる手軽さ
     - point: 5
-      reason: "JumpTask連携により$0.50からの低額出金や5,000以上のギフトカード・暗号資産など柔軟な出金手段を提供"
+      reason: JumpTask連携により$0.50からの低額出金や5,000以上のギフトカード・暗号資産など柔軟な出金手段を提供
     - point: 4
-      reason: "Blaze InfosecによるペネトレーションテストやAMTSO加盟、法人クライアントのKYC審査など透明性・安全性への取り組み"
+      reason: Blaze InfosecによるペネトレーションテストやAMTSO加盟、法人クライアントのKYC審査など透明性・安全性への取り組み
     - point: 3
-      reason: "完全無料で開始でき、アプリ開発者向けの収益化SDK（Honeygain SDK）も提供"
+      reason: 完全無料で開始でき、アプリ開発者向けの収益化SDK（Honeygain SDK）も提供
   minus_points:
     - point: -4
-      reason: "公式サイト・管理画面・サポートが日本語に非対応（英語のみ）"
+      reason: 公式サイト・管理画面・サポートが日本語に非対応（英語のみ）
     - point: -5
-      reason: "収益速度が地域やIP需要に大きく左右され、Honeygainモードの最低出金額（$20）到達に数ヶ月かかる場合がある"
+      reason: 収益速度が地域やIP需要に大きく左右され、Honeygainモードの最低出金額（$20）到達に数ヶ月かかる場合がある
     - point: -3
-      reason: "レジデンシャルIPが外部トラフィックの中継に利用されるため、IPレピュテーション低下やCAPTCHA増加等のリスクが伴う"
-  summary: "完全無料で手軽に始められる信頼性の高い帯域共有プラットフォームだが、日本語非対応と地域による収益差・IP共有特有のリスクを理解した上での運用が必要。"
+      reason: レジデンシャルIPが外部トラフィックの中継に利用されるため、IPレピュテーション低下やCAPTCHA増加等のリスクが伴う
+  summary: 完全無料で手軽に始められる信頼性の高い帯域共有プラットフォームだが、日本語非対応と地域による収益差・IP共有特有のリスクを理解した上での運用が必要。
 links:
-  documentation: "https://support.honeygain.com/hc/en-us"
+  documentation: https://support.honeygain.com/hc/en-us
 ---
 
 # **Honeygain 調査レポート**
