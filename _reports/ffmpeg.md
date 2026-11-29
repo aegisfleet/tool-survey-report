@@ -1,64 +1,60 @@
 ---
-title: "FFmpeg 調査レポート"
-tool_name: "FFmpeg"
-tool_reading: "エフエフエムペグ"
-category: "動画編集"
-developer: "FFmpeg Project"
-official_site: "https://ffmpeg.org/"
-date: "2026-11-29"
-last_updated: "2026-11-29"
+title: FFmpeg 調査レポート
+tool_name: FFmpeg
+tool_reading: エフエフエムペグ
+category: 動画編集
+developer: FFmpeg Project
+official_site: https://ffmpeg.org/
+date: '2026-11-29'
+last_updated: '2026-11-29'
 tags:
-  - "オープンソース"
-  - "開発者ツール"
-  - "CLI"
-  - "動画編集"
-  - "自動化"
-description: "動画・音声の録音、変換、ストリーミング、フィルタリングを網羅するクロスプラットフォームのオープンソース・マルチメディアフレームワーク"
-
+  - オープンソース
+  - 開発者ツール
+  - CLI
+  - 動画編集
+  - 自動化
+description: 動画・音声の録音、変換、ストリーミング、フィルタリングを網羅するクロスプラットフォームのオープンソース・マルチメディアフレームワーク
 quick_summary:
   has_free_plan: true
   is_oss: true
-  starting_price: "無料"
+  starting_price: 無料
   target_users:
-    - "開発者"
-    - "動画制作者"
-    - "配信プラットフォーム事業者"
-  latest_highlight: "2026年11月20日にFFmpeg 9.1 \"Gauss\"をリリース（Vulkan APVエンコーダ、NVIDIA Optical Flow補間等を追加）"
-  update_frequency: "高"
-
+    - 開発者
+    - 動画制作者
+    - 配信プラットフォーム事業者
+  latest_highlight: 2026年11月20日にFFmpeg 9.1 "Gauss"をリリース（Vulkan APVエンコーダ、NVIDIA Optical Flow補間等を追加）
+  update_frequency: 高
 evaluation:
   score: 90
   base_score: 70
   plus_points:
     - point: 10
-      reason: "事実上すべての動画・音声コーデック/コンテナを網羅する圧倒的な機能性"
+      reason: 事実上すべての動画・音声コーデック/コンテナを網羅する圧倒的な機能性
     - point: 8
-      reason: "完全無料・オープンソース（LGPL/GPL）で商用サービスから個人利用まで幅広く採用"
+      reason: 完全無料・オープンソース（LGPL/GPL）で商用サービスから個人利用まで幅広く採用
     - point: 5
-      reason: "活発な開発継続と最新ハードウェアアクセラレーション（Vulkan, NVENC, AMF等）への迅速な対応"
+      reason: 活発な開発継続と最新ハードウェアアクセラレーション（Vulkan, NVENC, AMF等）への迅速な対応
     - point: 3
-      reason: "G2 (4.6/5.0) ・Capterra (4.7/5.0) での高いユーザー評価"
+      reason: G2 (4.6/5.0) ・Capterra (4.7/5.0) での高いユーザー評価
   minus_points:
     - point: -4
-      reason: "CLI中心のため初心者には学習コストが高く、公式GUIが存在しない"
+      reason: CLI中心のため初心者には学習コストが高く、公式GUIが存在しない
     - point: -2
-      reason: "ビルド構成に応じたライセンス（LGPL/GPL/nonfree）や特許関連の扱いに注意が必要"
-  summary: "メディア処理分野における不動のデファクトスタンダードであり、あらゆる動画・音声パイプラインの中核を担う強力なOSSフレームワーク"
-
+      reason: ビルド構成に応じたライセンス（LGPL/GPL/nonfree）や特許関連の扱いに注意が必要
+  summary: メディア処理分野における不動のデファクトスタンダードであり、あらゆる動画・音声パイプラインの中核を担う強力なOSSフレームワーク
 links:
-  github: "https://github.com/FFmpeg/FFmpeg"
-  deepwiki: "https://deepwiki.com/FFmpeg/FFmpeg"
-  documentation: "https://ffmpeg.org/documentation.html"
-
+  github: https://github.com/FFmpeg/FFmpeg
+  deepwiki: https://deepwiki.com/FFmpeg/FFmpeg
+  documentation: https://ffmpeg.org/documentation.html
 relationships:
   children:
-    - "ffmpeg-skill"
+    - ffmpeg-skill
   related_tools:
-    - "OBS Studio"
-    - "yt-dlp"
-    - "Remotion"
-    - "AviUtl"
-    - "DaVinci Resolve"
+    - OBS Studio
+    - yt-dlp
+    - Remotion
+    - AviUtl
+    - DaVinci Resolve
 ---
 
 # **FFmpeg 調査レポート**
