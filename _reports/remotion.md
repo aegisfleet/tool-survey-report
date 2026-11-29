@@ -53,6 +53,7 @@ relationships:
     - AviUtl
     - OpenCut
     - Moodreel
+    - Manim
 ---
 # **Remotion 調査レポート**
 
