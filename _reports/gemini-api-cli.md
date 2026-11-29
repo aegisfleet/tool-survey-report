@@ -47,6 +47,7 @@ relationships:
   parent: Gemini
   related_tools:
     - Gemini Skills
+    - xurl
 ---
 
 # **Gemini API CLI 調査レポート**
