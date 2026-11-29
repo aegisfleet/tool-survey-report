@@ -47,6 +47,7 @@ relationships:
     - Irodori-TTS
     - VoxCPM
     - Notely Voice
+    - OpenAI Whisper
 ---
 
 # **VibeVoice 調査レポート**
