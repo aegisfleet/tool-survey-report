@@ -41,6 +41,7 @@ relationships:
   parent: HeyGen
   related_tools:
     - Remotion
+    - Moodreel
 ---
 
 # **HyperFrames 調査レポート**

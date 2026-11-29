@@ -52,6 +52,7 @@ relationships:
     - DaVinci Resolve
     - AviUtl
     - OpenCut
+    - Moodreel
 ---
 # **Remotion 調査レポート**
 
