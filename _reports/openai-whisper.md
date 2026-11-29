@@ -1,61 +1,57 @@
 ---
-title: "OpenAI Whisper 調査レポート"
-tool_name: "OpenAI Whisper"
-tool_reading: "オープンエーアイ ウィスパー / ウィスパー"
-category: "機械学習フレームワーク"
-developer: "OpenAI"
-official_site: "https://github.com/openai/whisper"
-date: "2026-11-29"
-last_updated: "2026-11-29"
+title: OpenAI Whisper 調査レポート
+tool_name: OpenAI Whisper
+tool_reading: オープンエーアイ ウィスパー / ウィスパー
+category: 機械学習フレームワーク
+developer: OpenAI
+official_site: https://github.com/openai/whisper
+date: '2026-11-29'
+last_updated: '2026-11-29'
 tags:
-  - "AI"
-  - "オープンソース"
-  - "Python"
-  - "ローカルAI"
-  - "開発者ツール"
-description: "大規模な弱教師あり学習データで訓練された、多言語音声認識・音声翻訳・言語識別を単一モデルでこなすOpenAI製の汎用オープンソース音声認識モデル。"
-
+  - AI
+  - オープンソース
+  - Python
+  - ローカルAI
+  - 開発者ツール
+description: 大規模な弱教師あり学習データで訓練された、多言語音声認識・音声翻訳・言語識別を単一モデルでこなすOpenAI製の汎用オープンソース音声認識モデル。
 quick_summary:
   has_free_plan: true
   is_oss: true
-  starting_price: "無料"
+  starting_price: 無料
   target_users:
-    - "開発者"
-    - "研究者"
-    - "データサイエンティスト"
-  latest_highlight: "2026年7月〜8月にJSONL出力形式対応やSDPAビームサーチ修正、英語数値ノーマライザー改善をmainブランチへ反映"
-  update_frequency: "中"
-
+    - 開発者
+    - 研究者
+    - データサイエンティスト
+  latest_highlight: 2026年7月〜8月にJSONL出力形式対応やSDPAビームサーチ修正、英語数値ノーマライザー改善をmainブランチへ反映
+  update_frequency: 中
 evaluation:
   score: 83
   base_score: 70
   plus_points:
     - point: 8
-      reason: "99言語対応の高精度な音声認識・英語翻訳性能とlarge-v3-turboによる高速推論"
+      reason: 99言語対応の高精度な音声認識・英語翻訳性能とlarge-v3-turboによる高速推論
     - point: 5
-      reason: "MITライセンスの完全オープンソースでローカル実行が可能（無料・高プライバシー）"
+      reason: MITライセンスの完全オープンソースでローカル実行が可能（無料・高プライバシー）
     - point: 4
-      reason: "faster-whisperやwhisper.cpp等の派生実装を含む極めて巨大なエコシステム"
+      reason: faster-whisperやwhisper.cpp等の派生実装を含む極めて巨大なエコシステム
     - point: 3
-      reason: "G2で4.4/5.0の高評価と幅広い産業での導入実績"
+      reason: G2で4.4/5.0の高評価と幅広い産業での導入実績
   minus_points:
     - point: -4
-      reason: "無音区間でのハルシネーション発生およびネイティブの話者分離機能の欠如"
+      reason: 無音区間でのハルシネーション発生およびネイティブの話者分離機能の欠如
     - point: -3
-      reason: "公式PyTorch実装のVRAM消費量・処理速度面の制約およびリアルタイムストリーミング非対応"
-  summary: "高精度・多言語対応の汎用音声認識モデルとして業界標準の地位を確立しているが、本番運用ではハルシネーション対策や高速化派生実装の併用が推奨される。"
-
+      reason: 公式PyTorch実装のVRAM消費量・処理速度面の制約およびリアルタイムストリーミング非対応
+  summary: 高精度・多言語対応の汎用音声認識モデルとして業界標準の地位を確立しているが、本番運用ではハルシネーション対策や高速化派生実装の併用が推奨される。
 links:
-  github: "https://github.com/openai/whisper"
-  deepwiki: "https://deepwiki.com/openai/whisper"
-  documentation: "https://github.com/openai/whisper/blob/main/README.md"
-
+  github: https://github.com/openai/whisper
+  deepwiki: https://deepwiki.com/openai/whisper
+  documentation: https://github.com/openai/whisper/blob/main/README.md
 relationships:
   related_tools:
-    - "PyTorch"
-    - "VibeVoice"
-    - "Notely Voice"
-    - "Aqua Voice"
+    - PyTorch
+    - VibeVoice
+    - Notely Voice
+    - Aqua Voice
 ---
 
 # **OpenAI Whisper 調査レポート**
