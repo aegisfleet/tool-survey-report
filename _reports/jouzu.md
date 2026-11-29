@@ -1,62 +1,58 @@
 ---
-title: "Jouzu 調査レポート"
-tool_name: "Jouzu"
-tool_reading: "ジョウズ"
-category: "自律型コーディングエージェント"
-developer: "Shisa AI"
-official_site: "https://landing.shisa.ai/jouzu-v2/ja/"
-date: "2026-11-29"
-last_updated: "2026-11-29"
+title: Jouzu 調査レポート
+tool_name: Jouzu
+tool_reading: ジョウズ
+category: 自律型コーディングエージェント
+developer: Shisa AI
+official_site: https://landing.shisa.ai/jouzu-v2/ja/
+date: '2026-11-29'
+last_updated: '2026-11-29'
 tags:
-  - "AI"
-  - "オープンソース"
-  - "エージェント"
-  - "コーディング支援"
-  - "自律型"
-description: "PiランタイムをベースにShisa AIが開発した、マルチモデル協調・並列ワークツリー・日本語UI・音声入力・TextGuardを備えるオープンソースの自律型ターミナルコーディングハーネス。"
-
+  - AI
+  - オープンソース
+  - エージェント
+  - コーディング支援
+  - 自律型
+description: PiランタイムをベースにShisa AIが開発した、マルチモデル協調・並列ワークツリー・日本語UI・音声入力・TextGuardを備えるオープンソースの自律型ターミナルコーディングハーネス。
 quick_summary:
   has_free_plan: true
   is_oss: true
-  starting_price: "無料"
+  starting_price: 無料
   target_users:
-    - "ソフトウェアエンジニア"
-    - "AIエージェント開発者"
-    - "コスト効率を重視する開発チーム"
-  latest_highlight: "2026年11月16日にv0.2.6をリリースし、/statusによるセッション・コスト可視化、/help・/plugins追加、Pi 1.5.2ランタイム統合を実施"
-  update_frequency: "高"
-
+    - ソフトウェアエンジニア
+    - AIエージェント開発者
+    - コスト効率を重視する開発チーム
+  latest_highlight: 2026年11月16日にv0.2.6をリリースし、/statusによるセッション・コスト可視化、/help・/plugins追加、Pi 1.5.2ランタイム統合を実施
+  update_frequency: 高
 evaluation:
   score: 84
   base_score: 70
   plus_points:
     - point: 6
-      reason: "Plan/Code/Reviewのマルチモデル分担（COSPAベンチマークで最大17倍のコスト削減）、Git worktree並列実行、目標ループ（/goal）など高度な自律機能が充実"
+      reason: Plan/Code/Reviewのマルチモデル分担（COSPAベンチマークで最大17倍のコスト削減）、Git worktree並列実行、目標ループ（/goal）など高度な自律機能が充実
     - point: 5
-      reason: "日本語UIプレビュー、応答・成果物言語の独立設定、日本語リアルタイム音声入力（/voice）など日本語開発者向けの対応が極めて手厚い"
+      reason: 日本語UIプレビュー、応答・成果物言語の独立設定、日本語リアルタイム音声入力（/voice）など日本語開発者向けの対応が極めて手厚い
     - point: 4
-      reason: "Apache 2.0のOSSであり本体無料、Shisa APIの無料モデル枠や既存プロバイダー（Anthropic/OpenAI/OpenRouter/Bedrock等）・ローカルLLMにも対応"
+      reason: Apache 2.0のOSSであり本体無料、Shisa APIの無料モデル枠や既存プロバイダー（Anthropic/OpenAI/OpenRouter/Bedrock等）・ローカルLLMにも対応
     - point: 3
-      reason: "ローカル完結のTextGuardスキャンや決定論的コンパクション（VCC）など、安全性と長時間セッション運用への配慮が高い"
+      reason: ローカル完結のTextGuardスキャンや決定論的コンパクション（VCC）など、安全性と長時間セッション運用への配慮が高い
   minus_points:
     - point: -2
-      reason: "ベータ版（v0.2系）のため仕様変更や更新頻度が高く、CLI中心のため非エンジニアには導入・操作の学習コストがある"
+      reason: ベータ版（v0.2系）のため仕様変更や更新頻度が高く、CLI中心のため非エンジニアには導入・操作の学習コストがある
     - point: -2
-      reason: "2026年8月公開の新興ツールであり、G2/Capterra等の第三者レビューやエンタープライズ導入事例・第三者認証情報が限定的"
-  summary: "日本語対応・コスト効率・ローカル安全性を高水準で両立した次世代のオープンソースターミナルコーディングエージェント。ベータ段階ゆえの成熟度課題はあるが、開発者にとって極めて有力な選択肢。"
-
+      reason: 2026年8月公開の新興ツールであり、G2/Capterra等の第三者レビューやエンタープライズ導入事例・第三者認証情報が限定的
+  summary: 日本語対応・コスト効率・ローカル安全性を高水準で両立した次世代のオープンソースターミナルコーディングエージェント。ベータ段階ゆえの成熟度課題はあるが、開発者にとって極めて有力な選択肢。
 links:
-  github: "https://github.com/shisa-ai/jouzu"
-  documentation: "https://github.com/shisa-ai/jouzu/tree/main/docs"
-
+  github: https://github.com/shisa-ai/jouzu
+  documentation: https://github.com/shisa-ai/jouzu/tree/main/docs
 relationships:
-  parent: "Pi"
+  parent: Pi
   children: []
   related_tools:
-    - "Claude Code"
-    - "OpenCode"
-    - "OpenAI Codex CLI"
-    - "Gemini API CLI"
+    - Claude Code
+    - OpenCode
+    - OpenAI Codex CLI
+    - Gemini API CLI
 ---
 
 # **Jouzu 調査レポート**
