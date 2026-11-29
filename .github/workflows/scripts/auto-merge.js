@@ -229,7 +229,7 @@ async function validateMermaidSyntax(files, owner, repo, prNumber, github, core)
 
   for (const file of mdFiles) {
     try {
-      execFileSync('python3', ['scripts/check_mermaid.py', '--static', getPath(file)], {
+      execFileSync('/usr/bin/python3', ['scripts/check_mermaid.py', '--static', getPath(file)], {
         encoding: 'utf8',
         stdio: ['ignore', 'pipe', 'pipe']
       });
