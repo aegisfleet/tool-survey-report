@@ -41,6 +41,7 @@ relationships:
   related_tools:
     - AutoGPT
     - Claude Code
+    - xurl
 ---
 
 # **CLI-Anything 調査レポート**
