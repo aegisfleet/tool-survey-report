@@ -2,7 +2,7 @@
 title: Higgsfield Genjutsu 調査レポート
 tool_name: Higgsfield Genjutsu
 tool_reading: ヒッグスフィールド ゲンジュツ
-category: AI動画生成
+category: AI動画生成プラットフォーム
 developer: Higgsfield, Inc.
 official_site: https://higgsfield.ai/ja/genjutsu
 date: '2026-10-22'
