@@ -1,59 +1,56 @@
 ---
-title: "VSCodium 調査レポート"
-tool_name: "VSCodium"
-tool_reading: "ブイエスコディウム"
-category: "IDE/エディタ"
-developer: "VSCodium Community"
-official_site: "https://vscodium.com/"
-date: "2026-12-02"
-last_updated: "2026-12-02"
+title: VSCodium 調査レポート
+tool_name: VSCodium
+tool_reading: ブイエスコディウム
+category: IDE/エディタ
+developer: VSCodium Community
+official_site: https://vscodium.com/
+date: '2026-12-02'
+last_updated: '2026-12-02'
 tags:
-  - "オープンソース"
-  - "開発者ツール"
-  - "IDE"
-  - "開発環境"
-description: "Microsoft製Visual Studio Codeのソースコードからテレメトリやプロプライエタリ要素を排除し、MITライセンスの下でコミュニティが自動ビルド・配布するオープンソースのコードエディタ。"
-
+  - オープンソース
+  - 開発者ツール
+  - IDE
+  - 開発環境
+description: Microsoft製Visual Studio Codeのソースコードからテレメトリやプロプライエタリ要素を排除し、MITライセンスの下でコミュニティが自動ビルド・配布するオープンソースのコードエディタ。
 quick_summary:
   has_free_plan: true
   is_oss: true
-  starting_price: "無料"
+  starting_price: 無料
   target_users:
-    - "開発者"
-    - "プライバシー重視のユーザー"
-    - "OSS推進組織"
-  latest_highlight: "2026年10月にVS Code 1.143.1準拠のv1.143.17232をリリース"
-  update_frequency: "高"
-
+    - 開発者
+    - プライバシー重視のユーザー
+    - OSS推進組織
+  latest_highlight: 2026年10月にVS Code 1.143.1準拠のv1.143.17232をリリース
+  update_frequency: 高
 evaluation:
   score: 86
   base_score: 70
   plus_points:
     - point: 8
-      reason: "VS Codeと同等の豊富な機能・拡張性・UI/UXを完全無料かつMITライセンスの純粋なOSSとして利用できる"
+      reason: VS Codeと同等の豊富な機能・拡張性・UI/UXを完全無料かつMITライセンスの純粋なOSSとして利用できる
     - point: 5
-      reason: "テレメトリやトラッキング、クラッシュレポート送信がデフォルトで無効化されており、プライバシーとセキュリティに優れる"
+      reason: テレメトリやトラッキング、クラッシュレポート送信がデフォルトで無効化されており、プライバシーとセキュリティに優れる
     - point: 5
-      reason: "Open VSX Registryとの統合や主要パッケージマネージャ対応（Homebrew、WinGet、Snap、Flatpak等）により導入が容易"
+      reason: Open VSX Registryとの統合や主要パッケージマネージャ対応（Homebrew、WinGet、Snap、Flatpak等）により導入が容易
     - point: 4
-      reason: "上流のVS Codeリリースに追従した活発なビルド・アップデート体制"
+      reason: 上流のVS Codeリリースに追従した活発なビルド・アップデート体制
   minus_points:
     - point: -4
-      reason: "Visual Studio Marketplaceが利用できず、一部のMicrosoft製プロプライエタリ拡張機能（Remote - SSHやC# Dev Kit等）が動作しない"
+      reason: Visual Studio Marketplaceが利用できず、一部のMicrosoft製プロプライエタリ拡張機能（Remote - SSHやC# Dev Kit等）が動作しない
     - point: -2
-      reason: "上流VS Codeのリリースからビルド・公開までに若干のタイムラグがある"
-  summary: "VS Codeの優れた開発体験をそのままにテレメトリとプロプライエタリ制約を排除した理想的なOSSエディタだが、Microsoft独自の拡張機能との互換性には留意が必要。"
-
+      reason: 上流VS Codeのリリースからビルド・公開までに若干のタイムラグがある
+  summary: VS Codeの優れた開発体験をそのままにテレメトリとプロプライエタリ制約を排除した理想的なOSSエディタだが、Microsoft独自の拡張機能との互換性には留意が必要。
 links:
-  github: "https://github.com/VSCodium/vscodium"
-  documentation: "https://github.com/VSCodium/vscodium/blob/master/docs/index.md"
+  github: https://github.com/VSCodium/vscodium
+  documentation: https://github.com/VSCodium/vscodium/blob/master/docs/index.md
 relationships:
   related_tools:
-    - "Visual Studio Code"
-    - "Open VSX"
-    - "Cursor"
-    - "IntelliJ IDEA"
-    - "Eclipse IDE"
+    - Visual Studio Code
+    - Open VSX
+    - Cursor
+    - IntelliJ IDEA
+    - Eclipse IDE
 ---
 
 # **VSCodium 調査レポート**
