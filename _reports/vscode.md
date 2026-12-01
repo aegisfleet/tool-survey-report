@@ -55,6 +55,7 @@ relationships:
     - GitLens
     - Edit
     - Delphi
+    - VSCodium
 ---
 # **Visual Studio Code 調査レポート**
 

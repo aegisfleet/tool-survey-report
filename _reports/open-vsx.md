@@ -42,6 +42,7 @@ relationships:
   related_tools:
     - Visual Studio Code
     - Eclipse IDE
+    - VSCodium
 ---
 
 # **Open VSX 調査レポート**
