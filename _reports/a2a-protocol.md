@@ -1,5 +1,5 @@
 ---
-category: エージェントプラットフォーム
+category: エージェントプロトコル
 date: '2026-02-03'
 description: 異なるプラットフォーム上のAIエージェント同士が相互に通信し、タスクを委任・連携するためのユニバーサルな標準プロトコル
 developer: The Linux Foundation
@@ -111,7 +111,7 @@ graph TD
     end
 
     ClientA -->|1. Discovery要求| CardB
-    CardB -->|2. エンドポイント・能力応答| ClientA
+    CardB -->|"2. エンドポイント・能力応答"| ClientA
     ClientA -->|3. sendMessage| ServerB
     ServerB -->|4. 処理委任| CoreB
     CoreB -->|5. 結果応答| ServerB
