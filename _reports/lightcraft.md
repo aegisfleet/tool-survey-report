@@ -1,59 +1,55 @@
 ---
-title: "LightCraft 調査レポート"
-tool_name: "LightCraft"
-tool_reading: "ライトクラフト"
-category: "画像編集"
-developer: "ArtCraft"
-official_site: "https://getartcraft.com/apps/lightcraft"
-date: "2026-12-01"
-last_updated: "2026-12-01"
+title: LightCraft 調査レポート
+tool_name: LightCraft
+tool_reading: ライトクラフト
+category: 画像編集
+developer: ArtCraft
+official_site: https://getartcraft.com/apps/lightcraft
+date: '2026-12-01'
+last_updated: '2026-12-01'
 tags:
-  - "オープンソース"
-  - "画像編集"
-  - "Rust"
-  - "エージェント"
-  - "デスクトップアプリ"
-description: "Pure Rustでゼロから構築された、高速・ローカルファーストの非破壊写真ライブラリ管理およびRAW現像アプリケーション。MCPサーバーを内蔵しAIエージェントからのエンドツーエンド操作にも対応。"
-
+  - オープンソース
+  - 画像編集
+  - Rust
+  - エージェント
+  - デスクトップアプリ
+description: Pure Rustでゼロから構築された、高速・ローカルファーストの非破壊写真ライブラリ管理およびRAW現像アプリケーション。MCPサーバーを内蔵しAIエージェントからのエンドツーエンド操作にも対応。
 quick_summary:
   has_free_plan: true
   is_oss: true
-  starting_price: "無料"
+  starting_price: 無料
   target_users:
-    - "写真家"
-    - "デザイナー"
-    - "AIエージェント開発者"
-  latest_highlight: "2026年11月28日にv0.22.0をリリース（craft-gainmap統合やXMP/サイドカーのセキュリティ強化）"
-  update_frequency: "高"
-
+    - 写真家
+    - デザイナー
+    - AIエージェント開発者
+  latest_highlight: 2026年11月28日にv0.22.0をリリース（craft-gainmap統合やXMP/サイドカーのセキュリティ強化）
+  update_frequency: 高
 evaluation:
   score: 79
   base_score: 70
   plus_points:
     - point: 5
-      reason: "MIT / Apache-2.0のオープンソースで完全無料、アカウント登録やテレメトリなしのローカルファースト設計"
+      reason: MIT / Apache-2.0のオープンソースで完全無料、アカウント登録やテレメトリなしのローカルファースト設計
     - point: 4
-      reason: "Pure Rust + wgpuによる32-bit float広色域パイプラインと高速なネイティブ動作（WASM対応含む）"
+      reason: Pure Rust + wgpuによる32-bit float広色域パイプラインと高速なネイティブ動作（WASM対応含む）
     - point: 4
-      reason: "組み込みMCPサーバー・CLI・JSON制御チャネルによりAIエージェントから全機能を自動操作可能"
+      reason: 組み込みMCPサーバー・CLI・JSON制御チャネルによりAIエージェントから全機能を自動操作可能
     - point: 3
-      reason: "日本語UI対応および2026年秋以降の極めて活発な開発・リリース頻度"
+      reason: 日本語UI対応および2026年秋以降の極めて活発な開発・リリース頻度
   minus_points:
     - point: -4
-      reason: "開発初期段階であり、UIの安定性や一部カメラのRAWカラープロファイル精度に課題が残る"
+      reason: 開発初期段階であり、UIの安定性や一部カメラのRAWカラープロファイル精度に課題が残る
     - point: -3
-      reason: "AIデノイズや顔認識など一部高度機能は外部モデルの別途セットアップが必要で、成熟度でDarktable等に劣る"
-  summary: "圧倒的な軽量さとMCP連携という先進性を備えた次世代OSS RAW現像ツールだが、プロ用途の成熟度・安定性は発展途上。"
-
+      reason: AIデノイズや顔認識など一部高度機能は外部モデルの別途セットアップが必要で、成熟度でDarktable等に劣る
+  summary: 圧倒的な軽量さとMCP連携という先進性を備えた次世代OSS RAW現像ツールだが、プロ用途の成熟度・安定性は発展途上。
 links:
-  github: "https://github.com/storytold/lightcraft"
-
+  github: https://github.com/storytold/lightcraft
 relationships:
-  parent: "Craft Apps"
+  parent: Craft Apps
   related_tools:
-    - "ArtCraft"
-    - "GIMP"
-    - "Affinity"
+    - ArtCraft
+    - GIMP
+    - Affinity
 ---
 
 # **LightCraft 調査レポート**
