@@ -40,6 +40,8 @@ evaluation:
 links:
   github: https://github.com/storytold
 relationships:
+  children:
+    - LightCraft
   related_tools:
     - ArtCraft
 ---
