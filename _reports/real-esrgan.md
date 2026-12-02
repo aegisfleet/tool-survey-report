@@ -48,6 +48,7 @@ relationships:
     - Stable Diffusion
     - PyTorch
     - Hugging Face
+    - SeedVR
 ---
 
 # **Real-ESRGAN 調査レポート**
