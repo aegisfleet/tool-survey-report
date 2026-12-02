@@ -1,65 +1,61 @@
 ---
-title: "Diagram Design 調査レポート"
-tool_name: "Diagram Design"
-tool_reading: "ダイアグラム・デザイン"
-category: "UI/UX/作図"
-developer: "Cathryn Lavery (LittleMight)"
-official_site: "https://diagramdesign.dev"
-date: "2026-12-03"
-last_updated: "2026-12-03"
+title: Diagram Design 調査レポート
+tool_name: Diagram Design
+tool_reading: ダイアグラム・デザイン
+category: UI/UX/作図
+developer: Cathryn Lavery (LittleMight)
+official_site: https://diagramdesign.dev
+date: '2026-12-03'
+last_updated: '2026-12-03'
 tags:
-  - "オープンソース"
-  - "AIエージェント"
-  - "開発者ツール"
-  - "作図ツール"
-  - "SVG"
-description: "Claude Code、Codex、Cursor、GitHub CopilotなどのAIエージェント向けに、ブランドカラーに適合した54種類のエディトリアル品質HTML+SVG図表を生成するオープンソースのエージェントスキル"
-
+  - オープンソース
+  - AIエージェント
+  - 開発者ツール
+  - 作図ツール
+  - SVG
+description: Claude Code、Codex、Cursor、GitHub CopilotなどのAIエージェント向けに、ブランドカラーに適合した54種類のエディトリアル品質HTML+SVG図表を生成するオープンソースのエージェントスキル
 quick_summary:
   has_free_plan: true
   is_oss: true
-  starting_price: "無料"
+  starting_price: 無料
   target_users:
-    - "開発者"
-    - "テクニカルライター"
-    - "デザイナー"
-  latest_highlight: "2026年12月にv2.6.192を公開（stdio MCPサーバー、パケット構造図・手順図追加、バグ報告支援スクリプトなど）"
-  update_frequency: "高"
-
+    - 開発者
+    - テクニカルライター
+    - デザイナー
+  latest_highlight: 2026年12月にv2.6.192を公開（stdio MCPサーバー、パケット構造図・手順図追加、バグ報告支援スクリプトなど）
+  update_frequency: 高
 evaluation:
   score: 82
   base_score: 70
   plus_points:
     - point: 5
-      reason: "54種類の図表タイプと4pxグリッド・1アクセントカラーによる高いエディトリアル品質"
+      reason: 54種類の図表タイプと4pxグリッド・1アクセントカラーによる高いエディトリアル品質
     - point: 4
-      reason: "Claude Code、Codex、Cursor、GitHub Copilotなど主要AIエージェントへの幅広い対応とネイティブプラグイン提供"
+      reason: Claude Code、Codex、Cursor、GitHub Copilotなど主要AIエージェントへの幅広い対応とネイティブプラグイン提供
     - point: 4
-      reason: "MITライセンスのOSSで完全無料、ローカル完結（ゼロサーバー・ゼロテレメトリ）"
+      reason: MITライセンスのOSSで完全無料、ローカル完結（ゼロサーバー・ゼロテレメトリ）
     - point: 3
-      reason: "既存図（draw.io、Mermaid、Excalidraw、PlantUML）の再描画インポートとCI自動検証機能"
+      reason: 既存図（draw.io、Mermaid、Excalidraw、PlantUML）の再描画インポートとCI自動検証機能
     - point: 3
-      reason: "極めて活発な開発・更新（v2.6.x系で継続的な機能追加と幾何・コントラスト検証の強化）"
+      reason: 極めて活発な開発・更新（v2.6.x系で継続的な機能追加と幾何・コントラスト検証の強化）
   minus_points:
     - point: -3
-      reason: "生成物は自己完結型HTML/SVGであり、draw.io等のようなGUIでの手動ドラッグ編集には非対応"
+      reason: 生成物は自己完結型HTML/SVGであり、draw.io等のようなGUIでの手動ドラッグ編集には非対応
     - point: -2
-      reason: "UI・ドキュメントは英語中心（ただしCJKフォントフォールバックや日本語プロンプトには対応）"
+      reason: UI・ドキュメントは英語中心（ただしCJKフォントフォールバックや日本語プロンプトには対応）
     - point: -2
-      reason: "PNG/PDFエクスポートやレンダリング確認にはPlaywrightとChromiumの追加セットアップが必要"
-  summary: "AIエージェントに洗練されたエディトリアル品質のHTML/SVG図表を描かせるための強力なオープンソーススキル。GUI手動編集はできないものの、ブランド適合やCI検証、既存図の再描画まで備えた完成度の高いツール。"
-
+      reason: PNG/PDFエクスポートやレンダリング確認にはPlaywrightとChromiumの追加セットアップが必要
+  summary: AIエージェントに洗練されたエディトリアル品質のHTML/SVG図表を描かせるための強力なオープンソーススキル。GUI手動編集はできないものの、ブランド適合やCI検証、既存図の再描画まで備えた完成度の高いツール。
 links:
-  github: "https://github.com/cathrynlavery/diagram-design"
-  documentation: "https://cathrynlavery.github.io/diagram-design/"
-
+  github: https://github.com/cathrynlavery/diagram-design
+  documentation: https://cathrynlavery.github.io/diagram-design/
 relationships:
   related_tools:
-    - "Agent Skills"
-    - "draw.io (diagrams.net)"
-    - "oh-my-mermaid"
-    - "Flint"
-    - "design.md"
+    - Agent Skills
+    - draw.io (diagrams.net)
+    - oh-my-mermaid
+    - Flint
+    - design.md
 ---
 
 # **Diagram Design 調査レポート**
