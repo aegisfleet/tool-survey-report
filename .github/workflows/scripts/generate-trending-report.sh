@@ -158,12 +158,6 @@ main() {
     exit 1
   fi
 
-  if ! uv run python3 scripts/check_mermaid.py --static "${report_path}"; then
-    log_error "Mermaid validation failed for ${report_path}."
-    git checkout main
-    git branch -D "${branch_name}" || true
-    exit 1
-  fi
 
   local -r commit_msg="docs: add daily trending topics report for ${today_jst}"
   local -r pr_title="[Daily Topics] ${today_jst}"

@@ -265,7 +265,7 @@
 
 **リンク切れ、Mermaid構文、およびリレーションシップ（relationships）の確認:**
 - **必須**: `pnpm install --frozen-lockfile` を実行した後、`pnpm run verify-report [ファイルパス]` （または `python3 scripts/run_checks.py [ファイルパス]`）を実行し、**リンク切れ（404エラー）、Markdown内のMermaid構文エラー、およびリレーションシップ整合性（上限超過・未存在のtool_name参照等）**がないことを確認する
-- **ブラウザを起動できない環境**: `uv run python3 scripts/check_mermaid.py --static [ファイルパス]` を必ず実行し、Mermaidの静的な構文エラー（`subgraph` ラベルの未引用記号など）がないことを確認する
+- **ブラウザを起動できない環境**: 新規作成ファイルだけでなく、`related_tools` 等の更新で編集した既存レポートを含む**すべての変更 `.md` ファイル**に対して `uv run python3 scripts/check_mermaid.py --static [ファイルパス]` を必ず実行し、Mermaidの静的な構文エラー（エッジラベル `-->|"ラベル"|`・ノードラベル・`subgraph` 表示名の未引用記号など）がないことを確認する。あわせて `node scripts/check_frontmatter.js --fix` でフロントマターを整形する
 - **Mermaid検証の限界に関する注意**: `scripts/check_mermaid.py` のブラウザ検証は `mermaid.parse()`（構文解析）のみを実行するため、「パースは成功するがレンダリングに失敗する」不具合（例: 逆向き矢印にインラインラベルを付ける `A <--|ラベル| B` 記法）を検出できない。Mermaid図を追加・変更した場合は、実際のサイト表示を目視確認し、図が正しく描画されていることを必ず確認する
 - 記載する全URLについて、ブラウザ等でアクセスし、ページが存在することを確認する
 - 「Page Not Found (404)」となるリンクは記載しない
@@ -474,7 +474,7 @@ relationships:
 - [ ] Section 2 に「代表的な利用フロー」が `swimlane-beta TB` のスイムレーンで記載されている（図内は日本語表記）
 - [ ] Mermaidの `subgraph` 表示名に `・` や全角記号、`(` `)` などを含める場合、引用符付き（`subgraph ID["表示名"]`）で記載され、かつID自体に記号を含めていない（IDはASCIIの識別子にする）
 - [ ] Mermaidの逆向き矢印の直後にインラインラベルを付ける記法（`A <--|ラベル| B`）を使用しておらず、逆向きの関係は始点・終点を入れ替えた順方向エッジ（`B -->|ラベル| A`）で記載されている（この記法はパースを通過しても描画時に図全体が壊れるため）
-- [ ] ブラウザ検証ができない環境では `uv run python3 scripts/check_mermaid.py --static [ファイルパス]` を実行し、静的検証を通過している
+- [ ] ブラウザ検証ができない環境では、新規・既存更新を含む**すべての変更 `.md` ファイル**で `uv run python3 scripts/check_mermaid.py --static [ファイルパス]` および `node scripts/check_frontmatter.js` を通過している
 - [ ] 動作原理・システム構成が明記され、必要に応じて構成図（Mermaid等、原則日本語表記）が作成されている
 - [ ] 料金プランが表形式で記載されている
 - [ ] 類似ツール比較が「機能比較表（星取表）」と「詳細比較」で構成されている
