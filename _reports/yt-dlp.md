@@ -43,6 +43,8 @@ links:
 relationships:
   related_tools:
     - FFmpeg
+    - GreenVideo
+    - NewPipe
 ---
 # **yt-dlp 調査レポート**
 
