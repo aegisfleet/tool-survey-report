@@ -46,6 +46,7 @@ links:
 relationships:
   related_tools:
     - Model Context Protocol
+    - Diagram Design
 ---
 
 # **Flint 調査レポート**

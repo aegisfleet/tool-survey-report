@@ -47,6 +47,7 @@ relationships:
   related_tools:
     - Claude Code
     - Repomix
+    - Diagram Design
 ---
 
 # **Oh-my-mermaid 調査レポート**
