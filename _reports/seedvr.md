@@ -1,61 +1,57 @@
 ---
-title: "SeedVR 調査レポート"
-tool_name: "SeedVR"
-tool_reading: "シードブイアール"
-category: "AI動画編集"
-developer: "ByteDance Seed"
-official_site: "https://iceclear.github.io/projects/seedvr2/"
-date: "2026-12-02"
-last_updated: "2026-12-02"
+title: SeedVR 調査レポート
+tool_name: SeedVR
+tool_reading: シードブイアール
+category: AI動画編集
+developer: ByteDance Seed
+official_site: https://iceclear.github.io/projects/seedvr2/
+date: '2026-12-02'
+last_updated: '2026-12-02'
 tags:
-  - "AI"
-  - "オープンソース"
-  - "生成AI"
-  - "ローカルAI"
-  - "Python"
-description: "ByteDance Seedチームが開発したDiffusion Transformer基盤の汎用動画修復・超解像モデル。後継のSeedVR2では敵対的ポストトレーニングによりワンステップ推論と任意解像度での高精細復元を実現。"
-
+  - AI
+  - オープンソース
+  - 生成AI
+  - ローカルAI
+  - Python
+description: ByteDance Seedチームが開発したDiffusion Transformer基盤の汎用動画修復・超解像モデル。後継のSeedVR2では敵対的ポストトレーニングによりワンステップ推論と任意解像度での高精細復元を実現。
 quick_summary:
   has_free_plan: true
   is_oss: true
-  starting_price: "無料"
+  starting_price: 無料
   target_users:
-    - "動画クリエイター"
-    - "AI研究者"
-    - "開発者"
-  latest_highlight: "2026年7月にComfyUIコアへネイティブ統合（PR #14424）され、カスタムノード不要で標準ワークフローから利用可能に"
-  update_frequency: "中"
-
+    - 動画クリエイター
+    - AI研究者
+    - 開発者
+  latest_highlight: '2026年7月にComfyUIコアへネイティブ統合（PR #14424）され、カスタムノード不要で標準ワークフローから利用可能に'
+  update_frequency: 中
 evaluation:
   score: 77
   base_score: 70
   plus_points:
     - point: 8
-      reason: "Adaptive Window Attentionとワンステップ敵対的ポストトレーニング（SeedVR2）により、任意解像度で時間的一貫性の高い動画修復を実現"
+      reason: Adaptive Window Attentionとワンステップ敵対的ポストトレーニング（SeedVR2）により、任意解像度で時間的一貫性の高い動画修復を実現
     - point: 5
-      reason: "Apache-2.0ライセンスのオープンソースとして公開され、3B/7Bモデルや量子化版をローカル環境で無料利用可能"
+      reason: Apache-2.0ライセンスのオープンソースとして公開され、3B/7Bモデルや量子化版をローカル環境で無料利用可能
     - point: 4
-      reason: "ComfyUIコアへのネイティブ統合やHugging Face、fal.ai等の外部API対応などエコシステムが充実"
+      reason: ComfyUIコアへのネイティブ統合やHugging Face、fal.ai等の外部API対応などエコシステムが充実
   minus_points:
     - point: -5
-      reason: "3B/7Bモデルのローカル推論には大容量VRAMが求められ、消費者向けGPUでは量子化やBlockSwap等の最適化が必須"
+      reason: 3B/7Bモデルのローカル推論には大容量VRAMが求められ、消費者向けGPUでは量子化やBlockSwap等の最適化が必須
     - point: -3
-      reason: "公式ドキュメントやリポジトリが英語のみであり、日本語の公式サポートや日本語UIが存在しない"
+      reason: 公式ドキュメントやリポジトリが英語のみであり、日本語の公式サポートや日本語UIが存在しない
     - point: -2
-      reason: "CLI利用時のflash-attn/apex等の環境構築や、低品質入力に対する前処理チューニングに技術的知識を要する"
-  summary: "従来のGAN系を大きく上回る生成能力と時間的一貫性を持つ最先端OSS動画修復モデルだが、ローカル実行時の高いVRAM要件とセットアップ負荷に留意が必要"
-
+      reason: CLI利用時のflash-attn/apex等の環境構築や、低品質入力に対する前処理チューニングに技術的知識を要する
+  summary: 従来のGAN系を大きく上回る生成能力と時間的一貫性を持つ最先端OSS動画修復モデルだが、ローカル実行時の高いVRAM要件とセットアップ負荷に留意が必要
 links:
-  github: "https://github.com/ByteDance-Seed/SeedVR"
-  documentation: "https://github.com/ByteDance-Seed/SeedVR/blob/main/readme.md"
-
+  github: https://github.com/ByteDance-Seed/SeedVR
+  documentation: https://github.com/ByteDance-Seed/SeedVR/blob/main/readme.md
 relationships:
   related_tools:
-    - "Real-ESRGAN"
-    - "Stable Diffusion"
-    - "PyTorch"
-    - "Hugging Face"
-    - "FFmpeg"
+    - Real-ESRGAN
+    - Stable Diffusion
+    - PyTorch
+    - Hugging Face
+    - FFmpeg
 ---
 
 # **SeedVR 調査レポート**
