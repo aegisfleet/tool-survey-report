@@ -94,7 +94,7 @@ relationships:
 ```mermaid
 flowchart LR
     A[AI Agent / Developer] -->|Flint Spec| B(Flint Core Library)
-    B -->|テーマ適用・自動レイアウト| C{バックエンドコンパイラ}
+    B -->|"テーマ適用・自動レイアウト"| C{バックエンドコンパイラ}
     C -->|JSON Spec| D[Vega-Lite]
     C -->|JSON Spec| E[ECharts]
     C -->|JSON Spec| F[Chart.js]
