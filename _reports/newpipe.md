@@ -45,6 +45,7 @@ relationships:
   related_tools:
     - SmartTube
     - yt-dlp
+    - GreenVideo
 ---
 
 # **NewPipe 調査レポート**
