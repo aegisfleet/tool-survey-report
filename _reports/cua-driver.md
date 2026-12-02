@@ -1,59 +1,56 @@
 ---
-title: "Cua Driver 調査レポート"
-tool_name: "Cua Driver"
-tool_reading: "クア ドライバー"
-category: "デスクトップ/GUIエージェント"
-developer: "Cua AI"
-official_site: "https://cua.ai"
-date: "2026-12-02"
-last_updated: "2026-12-02"
+title: Cua Driver 調査レポート
+tool_name: Cua Driver
+tool_reading: クア ドライバー
+category: デスクトップ/GUIエージェント
+developer: Cua AI
+official_site: https://cua.ai
+date: '2026-12-02'
+last_updated: '2026-12-02'
 tags:
-  - "AI"
-  - "エージェント"
-  - "オープンソース"
-  - "自動化"
-  - "開発者ツール"
-description: "macOS・Windows・Linuxのネイティブデスクトップアプリやブラウザを、ユーザーのマウスカーソルやフォーカスを奪わずバックグラウンドで操作可能にするOSSのComputer-Use基盤。"
-
+  - AI
+  - エージェント
+  - オープンソース
+  - 自動化
+  - 開発者ツール
+description: macOS・Windows・Linuxのネイティブデスクトップアプリやブラウザを、ユーザーのマウスカーソルやフォーカスを奪わずバックグラウンドで操作可能にするOSSのComputer-Use基盤。
 quick_summary:
   has_free_plan: true
   is_oss: true
-  starting_price: "無料"
+  starting_price: 無料
   target_users:
-    - "AIエージェント開発者"
-    - "自動化・QAエンジニア"
-    - "デスクトップアプリ開発者"
-  latest_highlight: "2026年12月にv0.71.1へ更新、type_textのliteralオプションやMCP --text-onlyモード、Gemini Computer Use公式パートナーガイドを公開"
-  update_frequency: "高"
-
+    - AIエージェント開発者
+    - 自動化・QAエンジニア
+    - デスクトップアプリ開発者
+  latest_highlight: 2026年12月にv0.71.1へ更新、type_textのliteralオプションやMCP --text-onlyモード、Gemini Computer Use公式パートナーガイドを公開
+  update_frequency: 高
 evaluation:
   score: 84
   base_score: 70
   plus_points:
     - point: 6
-      reason: "OSネイティブのアクセシビリティ層とスクリーンショットを併用し、フォーカスを奪わないバックグラウンドGUI操作を実現"
+      reason: OSネイティブのアクセシビリティ層とスクリーンショットを併用し、フォーカスを奪わないバックグラウンドGUI操作を実現
     - point: 5
-      reason: "macOS/Windows/Linuxのクロスプラットフォーム対応に加え、MCP・CLI・Python/TypeScript/Rust SDKとGemini連携を完備"
+      reason: macOS/Windows/Linuxのクロスプラットフォーム対応に加え、MCP・CLI・Python/TypeScript/Rust SDKとGemini連携を完備
     - point: 4
-      reason: "MITライセンスのOSSであり、Cua SpacesやLumeなど仮想環境・ベンチマークを含むエコシステムが充実"
+      reason: MITライセンスのOSSであり、Cua SpacesやLumeなど仮想環境・ベンチマークを含むエコシステムが充実
     - point: 3
-      reason: "ほぼ毎日の頻度で活発に開発・リリースが行われており、機能改善とバグ修正が極めて迅速"
+      reason: ほぼ毎日の頻度で活発に開発・リリースが行われており、機能改善とバグ修正が極めて迅速
   minus_points:
     - point: -2
-      reason: "UI・公式ドキュメント・サポートが英語中心であり、日本語での情報やコミュニティが限定的"
+      reason: UI・公式ドキュメント・サポートが英語中心であり、日本語での情報やコミュニティが限定的
     - point: -2
-      reason: "macOSのアクセシビリティ・画面収録権限設定や、アプリ側のアクセシビリティ実装差異による調整が必要"
-  summary: "バックグラウンドでの非破壊的GUI操作とクロスOS対応、MCP/Gemini連携を備えた次世代Computer-Use基盤として極めて高い完成度を誇る。"
-
+      reason: macOSのアクセシビリティ・画面収録権限設定や、アプリ側のアクセシビリティ実装差異による調整が必要
+  summary: バックグラウンドでの非破壊的GUI操作とクロスOS対応、MCP/Gemini連携を備えた次世代Computer-Use基盤として極めて高い完成度を誇る。
 links:
-  github: "https://github.com/trycua/cua"
-  documentation: "https://cua.ai/docs/cua-driver"
+  github: https://github.com/trycua/cua
+  documentation: https://cua.ai/docs/cua-driver
 relationships:
   related_tools:
-    - "Computer use（Gemini）"
-    - "agent-desktop"
-    - "UI-TARS Desktop"
-    - "Microsoft Scout"
+    - Computer use（Gemini）
+    - agent-desktop
+    - UI-TARS Desktop
+    - Microsoft Scout
 ---
 
 # **Cua Driver 調査レポート**
