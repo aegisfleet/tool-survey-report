@@ -47,6 +47,7 @@ links:
 relationships:
   parent: Gemini
   related_tools:
+    - Cua Driver
     - Browserbase
     - Microsoft Scout
     - UI-TARS Desktop
