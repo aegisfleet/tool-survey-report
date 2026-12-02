@@ -45,6 +45,7 @@ links:
   documentation: https://agent-browser.dev/desktop
 relationships:
   related_tools:
+    - Cua Driver
     - Microsoft Scout
     - UI-TARS Desktop
     - Casement
