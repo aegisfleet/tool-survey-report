@@ -49,6 +49,7 @@ relationships:
     - AFFiNE
     - Visual Studio Code
     - DeepTutor
+    - Syncthing
 ---
 
 # **Obsidian 調査レポート**
@@ -99,7 +100,7 @@ relationships:
 
 ```mermaid
 graph TD
-    User([ユーザー]) -->|操作・入力| UI[Obsidian UI]
+    User([ユーザー]) -->|"操作・入力"| UI[Obsidian UI]
     UI --> Editor[エディタ/レンダリングエンジン]
     Editor --> Plugins[コア & コミュニティ プラグイン]
     Editor --> FileIO[ファイル I/O]

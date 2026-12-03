@@ -42,4 +42,7 @@ evaluation:
 links:
   github: https://github.com/keepassxreboot/keepassxc
   documentation: https://keepassxc.org/docs/
+relationships:
+  related_tools:
+    - Syncthing
 ---
