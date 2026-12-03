@@ -46,8 +46,10 @@ build_create_prompt() {
    - Mermaidの \`subgraph\` 表示名に \`・\` や全角記号、\`(\` \`)\` などを含める場合は、必ず \`subgraph ID["表示名"]\` のように引用符で囲むこと。
    - Mermaidの逆向き矢印の直後にインラインラベルを付ける記法（\`A <--|ラベル| B\`）は使用しないこと。この記法は構文解析を通過してもレンダリング時に図全体が壊れるため、逆向きの関係は始点・終点を入れ替えた順方向エッジ（\`B -->|ラベル| A\`）で記述すること。
    - Mermaid静的検証（\`check_mermaid.py\`）は構文解析のみでレンダリング崩れを検出できないため、可能な限り実際の表示で図が崩れていないことを確認すること。
-7. **Mermaid静的検証**:
-   - 作成後に \`uv run python3 scripts/check_mermaid.py --static _reports/{tool-slug}.md\` を実行し、Mermaidの構文エラーがないことを確認すること。
+7. **Mermaid静的検証・フロントマター整形（全変更ファイル対象）**:
+   - エッジラベル（\`-->|"表示 (詳細)"|\`）、ノードラベル、\`subgraph\` 表示名に \`・\` \`,\` \`(\` \`)\` 等の記号を含める場合は必ずダブルクォートで囲むこと。
+   - 作成・更新した新規レポートだけでなく、\`related_tools\` 等の更新で変更した既存レポートを含む**すべての変更・追加 \`.md\` ファイル**（\`git status --porcelain _reports/ _trending/\` で確認）に対して \`uv run python3 scripts/check_mermaid.py --static <ファイルパス>\` を実行し、構文エラーがないことを確認すること。
+   - あわせて \`node scripts/check_frontmatter.js --fix\` を実行し、YAMLフロントマターのフォーマットを正規化すること。
 8. **ブラウザ検証（Playwright）のスキップ**:
    - 本環境（e2-micro）のリソース制約を考慮し、Playwrightなどのブラウザを起動する検証（\`--browser\`）は実行しないこと。
 9. **シークレット・認証情報の記載禁止**:
@@ -59,7 +61,7 @@ build_create_prompt() {
 ## 完了条件
 - \`_reports/\` 配下に新規レポートファイルが生成されていること。
 - フロントマターの \`date\` および \`last_updated\` は本日の日付（日本時間）\`${today_jst}\` に設定されていること。
-- \`uv run python3 scripts/check_mermaid.py --static _reports/{tool-slug}.md\` が成功していること。
+- 新規作成・既存更新を含む**すべての変更 \`.md\` ファイル**で \`uv run python3 scripts/check_mermaid.py --static\` および \`node scripts/check_frontmatter.js\` が成功していること。
 - \`_data/categories.yml\` の整合性が保たれていること。
 - レポート作成後、ユーザーへの質問や確認（「提出してよいですか？」など）は一切行わず、自律的に作業を確定・完了させること。
 EOF

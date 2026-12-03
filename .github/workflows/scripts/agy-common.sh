@@ -254,6 +254,106 @@ PYEOF
 }
 
 #######################################
+# Normalizes YAML frontmatter of staged Markdown files under _reports/ and _trending/
+# using scripts/check_frontmatter.js --fix when Node.js is available.
+# Re-stages only files that were already staged so unrelated files are never added.
+#######################################
+normalize_staged_frontmatter() {
+  if ! command -v node >/dev/null 2>&1 || [[ ! -f "scripts/check_frontmatter.js" ]]; then
+    return 0
+  fi
+
+  local -a staged_md=()
+  mapfile -t staged_md < <(git diff --cached --name-only --diff-filter=ACMR -- "${REPORTS_DIR}/*.md" "${TRENDING_DIR}/*.md" 2>/dev/null || true)
+  if [[ ${#staged_md[@]} -eq 0 ]]; then
+    return 0
+  fi
+
+  log_info "Normalizing YAML frontmatter for staged Markdown files..."
+  node scripts/check_frontmatter.js --fix >/dev/null 2>&1 || true
+
+  local f
+  for f in "${staged_md[@]}"; do
+    if [[ -f "${f}" ]]; then
+      git add "${f}"
+    fi
+  done
+}
+
+#######################################
+# Validates Mermaid syntax for all staged Markdown files using scripts/check_mermaid.py --static.
+# Outputs:
+#   Writes error details to stderr when validation fails
+# Returns:
+#   0 when all staged Markdown files pass, 1 otherwise
+#######################################
+validate_staged_mermaid() {
+  if [[ ! -f "scripts/check_mermaid.py" ]]; then
+    return 0
+  fi
+
+  local -a staged_md=()
+  mapfile -t staged_md < <(git diff --cached --name-only --diff-filter=ACMR -- '*.md' 2>/dev/null || true)
+  if [[ ${#staged_md[@]} -eq 0 ]]; then
+    return 0
+  fi
+
+  local -a py_cmd=("python3")
+  if command -v uv >/dev/null 2>&1; then
+    py_cmd=("uv" "run" "python3")
+  fi
+
+  local failed=0
+  local all_errors=""
+  local f out
+  for f in "${staged_md[@]}"; do
+    [[ -f "${f}" ]] || continue
+    if ! out="$("${py_cmd[@]}" scripts/check_mermaid.py --static "${f}" 2>&1)"; then
+      failed=1
+      all_errors+=$'
+'"### ${f}"$'
+'"${out}"$'
+'
+    fi
+  done
+
+  if [[ ${failed} -ne 0 ]]; then
+    log_error "Mermaid static validation failed:${all_errors}"
+    return 1
+  fi
+
+  log_info "Pre-push Mermaid static check passed (${#staged_md[@]} file(s))."
+  return 0
+}
+
+#######################################
+# Invokes Antigravity CLI once to fix Mermaid syntax errors reported by check_mermaid.py --static.
+# Arguments:
+#   error_details: Captured stderr/stdout from validate_staged_mermaid
+# Returns:
+#   0 if agy ran, non-zero otherwise
+#######################################
+self_heal_mermaid_with_agy() {
+  local -r error_details="$1"
+  local heal_prompt
+  heal_prompt="$(cat <<EOF
+あなたはツール調査レポートリポジトリのメンテナンス担当エージェントです。
+現在ステージングされているMarkdownファイルのMermaid静的構文チェック（\`scripts/check_mermaid.py --static\`）が以下のエラーで失敗しました。
+
+## エラー詳細
+${error_details}
+
+## 修正指示
+1. 上記で報告されたファイル・行のMermaid図のみを修正すること（レポート本文の意味や他のファイルは変更しないこと）。
+2. エッジラベル（例: \`-->|"表示 (詳細)"|\`）、ノードラベル（例: \`A["ツール (詳細)"]\`）、\`subgraph\` 表示名（例: \`subgraph ID["表示名"]\`）に \`・\` \`,\` \`(\` \`)\` \`/\` \`:\` 等の記号が含まれる場合は、必ずダブルクォート \`"..."\` で囲むこと。
+3. 修正後、\`uv run python3 scripts/check_mermaid.py --static <対象ファイル>\` を実行してすべて通過することを確認すること。
+4. ユーザーへの質問や確認は行わず、自律的に修正を完了させること。
+EOF
+)"
+  run_agy "${heal_prompt}" "agy_mermaid_heal_output.json"
+}
+
+#######################################
 # Commits changes in _reports/ and categories.yml, pushes to remote, and creates a PR.
 # Arguments:
 #   branch_name: Head branch name
@@ -277,6 +377,23 @@ commit_and_create_pr() {
 
   log_info "Staging report, trending, and category changes..."
   git add "${REPORTS_DIR}"/ "${CATEGORIES_FILE}" "${TRENDING_DIR}"/ 2>/dev/null || true
+
+  # Pre-push guard: normalize YAML frontmatter and validate Mermaid syntax across all staged .md files.
+  normalize_staged_frontmatter
+
+  local mermaid_err=""
+  if ! mermaid_err="$(validate_staged_mermaid 2>&1)"; then
+    log_warn "Mermaid validation failed; attempting one self-heal pass with Antigravity CLI..."
+    log_warn "${mermaid_err}"
+    if self_heal_mermaid_with_agy "${mermaid_err}"; then
+      git add "${REPORTS_DIR}"/ "${CATEGORIES_FILE}" "${TRENDING_DIR}"/ 2>/dev/null || true
+      normalize_staged_frontmatter
+    fi
+    if ! validate_staged_mermaid; then
+      log_error "Mermaid static validation still failing after self-heal; aborting before commit and push."
+      return 1
+    fi
+  fi
 
   # Pre-push guard: ensure Liquid syntax in Markdown body is wrapped in {% raw %}...{% endraw %}.
   if ! sanitize_staged_liquid_syntax; then
