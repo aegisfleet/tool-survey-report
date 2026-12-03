@@ -47,6 +47,7 @@ relationships:
   related_tools:
     - Claude Code
     - Repomix
+    - Diagram Design
 ---
 
 # **Oh-my-mermaid 調査レポート**
@@ -97,7 +98,7 @@ graph TD
     A[開発者] -->|"/omm-scan"| B[AIコーディングツール]
     B -->|コード解析| C[ソースコード]
     B -->|生成| D[.omm/ ディレクトリ]
-    D -->|description.md, diagram.mmd 等| E[ローカルファイルシステム]
+    D -->|"description.md, diagram.mmd 等"| E[ローカルファイルシステム]
     A -->|omm view| F[インタラクティブ・ビューア]
     F -->|読み込み| E
 ```

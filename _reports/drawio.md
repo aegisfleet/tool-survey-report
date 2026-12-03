@@ -50,6 +50,7 @@ relationships:
   related_tools:
     - Miro
     - Scanopy
+    - Diagram Design
 ---
 
 # **draw.io (diagrams.net) 調査レポート**
