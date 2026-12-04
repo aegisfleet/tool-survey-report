@@ -45,6 +45,7 @@ relationships:
     - Claude Code
     - Figma
     - OpenPencil
+    - Penpot
 ---
 
 # **Open CoDesign 調査レポート**
