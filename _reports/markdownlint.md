@@ -40,6 +40,9 @@ links:
   github: https://github.com/DavidAnson/markdownlint
   deepwiki: https://deepwiki.com/DavidAnson/markdownlint
   documentation: https://github.com/DavidAnson/markdownlint/tree/main/doc
+relationships:
+  related_tools:
+    - LanguageTool
 ---
 
 # **markdownlint 調査レポート**

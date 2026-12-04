@@ -50,7 +50,7 @@ relationships:
     - Visual Studio Code
     - DeepTutor
     - Syncthing
-    - AppFlowy
+    - LanguageTool
 ---
 
 # **Obsidian 調査レポート**
