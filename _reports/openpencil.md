@@ -45,6 +45,7 @@ relationships:
   related_tools:
     - Figma
     - Open CoDesign
+    - Penpot
 ---
 # **OpenPencil 調査レポート**
 

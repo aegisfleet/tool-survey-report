@@ -54,6 +54,7 @@ relationships:
     - Remotion
     - OpenCut
     - Blender
+    - Kdenlive
 ---
 # **DaVinci Resolve 調査レポート**
 

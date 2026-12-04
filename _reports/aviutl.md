@@ -48,6 +48,7 @@ relationships:
     - Remotion
     - OpenCut
     - Blender
+    - Kdenlive
 ---
 
 # **AviUtl 調査レポート**

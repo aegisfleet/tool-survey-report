@@ -52,6 +52,7 @@ relationships:
     - Code Wiki
     - NocoDB
     - AFFiNE
+    - AppFlowy
 ---
 
 # **Notion 調査レポート**
