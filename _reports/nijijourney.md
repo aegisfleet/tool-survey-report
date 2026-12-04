@@ -41,6 +41,7 @@ links:
   documentation: https://nijijourney.com/help-center
 relationships:
   related_tools:
+    - ComfyUI
     - Stable Diffusion
 ---
 # **Niji Journey 調査レポート**
