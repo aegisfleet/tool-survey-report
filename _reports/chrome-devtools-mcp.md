@@ -49,6 +49,7 @@ relationships:
     - OpenCode Browse
     - Browserbase
     - Playwright CLI
+    - Playwright MCP
     - Playwright
     - Selenium
 ---
