@@ -54,6 +54,7 @@ relationships:
   children:
     - Playwright Test Agents
     - Playwright CLI
+    - Playwright MCP
   related_tools:
     - Cypress
     - Selenium
@@ -118,8 +119,8 @@ relationships:
 
 ```mermaid
 graph LR
-    A[Playwright Test Runner] -->|起動・管理| B(Worker Process 1)
-    A -->|起動・管理| C(Worker Process N)
+    A[Playwright Test Runner] -->|"起動・管理"| B(Worker Process 1)
+    A -->|"起動・管理"| C(Worker Process N)
     B -->|WebSocket| D[Browser Chromium/Firefox/WebKit]
     D --> E[Browser Context 1]
     D --> F[Browser Context 2]
