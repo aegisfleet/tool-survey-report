@@ -51,6 +51,7 @@ relationships:
     - Notion
     - Miro
     - Obsidian
+    - AppFlowy
 ---
 
 # **AFFiNE 調査レポート**
