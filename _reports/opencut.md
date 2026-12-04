@@ -53,6 +53,7 @@ relationships:
     - Apple Creator Studio
     - Remotion
     - AutoClip
+    - Kdenlive
 ---
 
 # **OpenCut 調査レポート**
@@ -101,13 +102,13 @@ relationships:
 
 ```mermaid
 flowchart TD
-    User([ユーザー]) -->|操作・動画素材追加| UI[エディタUI / GPUI]
-    UI -->|編集コマンド・タイムライン情報| Core[Rust Core]
-    Core <-->|デコード/エンコード処理| FFmpeg[FFmpeg / FFmpeg.wasm]
-    Core <-->|ファイルアクセス/キャッシュ| LocalStorage[(ローカルストレージ)]
-    FFmpeg -->|動画プレビュー・レンダリング| UI
+    User([ユーザー]) -->|"操作・動画素材追加"| UI[エディタUI / GPUI]
+    UI -->|"編集コマンド・タイムライン情報"| Core[Rust Core]
+    Core <-->|"デコード/エンコード処理"| FFmpeg[FFmpeg / FFmpeg.wasm]
+    Core <-->|"ファイルアクセス/キャッシュ"| LocalStorage[(ローカルストレージ)]
+    FFmpeg -->|"動画プレビュー・レンダリング"| UI
 
-    subgraph Client Device ["クライアントデバイス (オフライン処理)"]
+    subgraph Client_Device["クライアントデバイス (オフライン処理)"]
         UI
         Core
         FFmpeg
