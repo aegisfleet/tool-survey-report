@@ -40,6 +40,9 @@ links:
   github: https://github.com/tailscale/tailscale
   codewiki: https://codewiki.google/github.com/tailscale/tailscale
   documentation: https://tailscale.com/docs
+relationships:
+  related_tools:
+    - Syncthing
 ---
 
 # **Tailscale 調査レポート**
