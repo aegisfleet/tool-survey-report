@@ -54,6 +54,7 @@ relationships:
     - Phone Harness
     - OpenClaw
     - Claude Code
+    - Orkas
 ---
 
 # **Hermes Agent 調査レポート**

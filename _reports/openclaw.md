@@ -53,6 +53,7 @@ relationships:
     - Claude Code
     - Hermes WebUI
     - Hermes Agent
+    - Orkas
 ---
 
 # **OpenClaw 調査レポート**

@@ -50,6 +50,7 @@ relationships:
     - Claude Code
     - Claude for Chrome
     - Microsoft Scout
+    - Orkas
 ---
 
 # **Claude Cowork 調査レポート**

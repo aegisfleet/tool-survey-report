@@ -44,6 +44,7 @@ relationships:
   related_tools:
     - Devin
     - OpenHands
+    - Orkas
 ---
 
 # **Manus 調査レポート**
