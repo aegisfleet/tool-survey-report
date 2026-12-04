@@ -37,6 +37,10 @@ evaluation:
 links:
   github: https://github.com/Anil-matcha/Open-Generative-AI
   deepwiki: https://deepwiki.com/Anil-matcha/Open-Generative-AI
+relationships:
+  related_tools:
+    - ComfyUI
+    - Stable Diffusion
 ---
 
 # **Open Generative AI 調査レポート**

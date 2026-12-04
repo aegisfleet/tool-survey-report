@@ -47,6 +47,7 @@ links:
   documentation: https://platform.stability.ai/docs
 relationships:
   related_tools:
+    - ComfyUI
     - Niji Journey
     - Hugging Face
     - Qwen-Image-Layered
