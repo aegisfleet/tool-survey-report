@@ -49,6 +49,7 @@ relationships:
     - Jira
     - GitHub
     - Symphony
+    - Super Productivity
 ---
 
 # **Linear 調査レポート**
