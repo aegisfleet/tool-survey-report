@@ -51,6 +51,7 @@ relationships:
     - DeepTutor
     - Syncthing
     - LanguageTool
+    - Super Productivity
 ---
 
 # **Obsidian 調査レポート**
