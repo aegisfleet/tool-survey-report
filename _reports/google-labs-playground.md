@@ -43,6 +43,7 @@ relationships:
   related_tools:
     - Vertex AI Studio
     - TextFX
+    - Pillowfort
 ---
 
 # **Google Labs Playground 調査レポート**
