@@ -45,6 +45,7 @@ relationships:
     - Agent Lightning
     - LangChain
     - Microsoft Copilot Studio
+    - GitHub Copilot SDK
 ---
 
 # **Microsoft Agent Framework 調査レポート**
@@ -97,7 +98,7 @@ graph TD
     WF -->|タスク委譲| AH[Agent Harness]
     AH <-->|プロンプト & 応答| LLM((LLM Provider<br>Azure/OpenAI等))
     AH -->|ツール実行| Tools[Local Tools / CodeAct]
-    AH -->|状態・履歴保存| Memory[(Memory/Session)]
+    AH -->|"状態・履歴保存"| Memory[(Memory/Session)]
     AH <-->|スキル取得| Skills[Agent Skills]
     AH <-->|外部連携| MCP[MCP Servers]
 ```

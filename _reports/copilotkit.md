@@ -53,6 +53,7 @@ relationships:
     - AG-UI
     - LangChain
     - CrewAI
+    - GitHub Copilot SDK
 ---
 
 # **CopilotKit 調査レポート**
