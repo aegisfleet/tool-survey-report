@@ -50,6 +50,7 @@ relationships:
     - LangChain
     - Microsoft Agent Framework
     - Microsoft Copilot Studio
+    - GitHub Copilot SDK
 ---
 # **Dify 調査レポート**
 
@@ -133,7 +134,7 @@ graph TD
     API -->|タスク登録| Redis[(Redis <br> キャッシュ/MQ)]
     Redis -->|タスク実行| Worker[Celery ワーカー <br> 非同期処理]
     API -->|状態保存| DB[(PostgreSQL <br> メタデータ)]
-    Worker -->|クエリ・保存| VDB[(ベクトルDB <br> Weaviate/Qdrant等)]
+    Worker -->|"クエリ・保存"| VDB[(ベクトルDB <br> Weaviate/Qdrant等)]
     Worker <-->|API通信| LLM(外部LLMプロバイダー <br> OpenAI, Anthropic等)
     Worker <-->|ツール呼び出し| External(外部ツール/プラグイン)
 ```

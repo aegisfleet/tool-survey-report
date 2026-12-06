@@ -48,6 +48,7 @@ relationships:
   children:
     - GitHub Copilot CLI
     - GitHub Copilot app
+    - GitHub Copilot SDK
   related_tools:
     - Cursor
     - GitLab Duo
