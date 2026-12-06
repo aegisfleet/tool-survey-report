@@ -2,7 +2,7 @@
 title: Google Learning 調査レポート
 tool_name: Google Learning
 tool_reading: グーグル ラーニング
-category: ナレッジベース/Wiki
+category: AI学習・教育支援
 developer: Google
 official_site: https://learning.google/
 date: '2026-02-23'
