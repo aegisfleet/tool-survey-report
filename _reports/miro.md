@@ -2,7 +2,7 @@
 title: Miro 調査レポート
 tool_name: Miro
 tool_reading: ミロ
-category: UI/UX/作図
+category: 作図/ホワイトボード
 developer: Miro
 official_site: https://miro.com/
 date: '2026-01-26'

@@ -2,7 +2,7 @@
 title: Diagram Design 調査レポート
 tool_name: Diagram Design
 tool_reading: ダイアグラム・デザイン
-category: UI/UX/作図
+category: 作図/ホワイトボード
 developer: Cathryn Lavery (LittleMight)
 official_site: https://diagramdesign.dev
 date: '2026-12-03'

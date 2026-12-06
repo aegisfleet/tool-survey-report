@@ -2,7 +2,7 @@
 title: FFmpeg 調査レポート
 tool_name: FFmpeg
 tool_reading: エフエフエムペグ
-category: 動画編集
+category: 動画生成/マルチメディア処理
 developer: FFmpeg Project
 official_site: https://ffmpeg.org/
 date: '2026-11-29'

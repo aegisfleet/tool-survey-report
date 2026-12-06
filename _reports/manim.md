@@ -2,7 +2,7 @@
 title: Manim 調査レポート
 tool_name: Manim
 tool_reading: マニム / マニム コミュニティ
-category: 動画編集
+category: 動画生成/マルチメディア処理
 developer: Manim Community
 official_site: https://www.manim.community/
 date: '2026-11-29'
