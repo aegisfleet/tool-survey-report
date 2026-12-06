@@ -49,6 +49,7 @@ relationships:
     - AviUtl
     - Affinity
     - Manim
+    - Forma
 ---
 # **Blender 調査レポート**
 
