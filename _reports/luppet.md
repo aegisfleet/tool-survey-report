@@ -38,6 +38,7 @@ links:
 relationships:
   related_tools:
     - Webcam Motion Capture
+    - OpenLive3D
 ---
 
 # **LuppetX 調査レポート**

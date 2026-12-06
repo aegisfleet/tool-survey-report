@@ -36,7 +36,9 @@ evaluation:
   summary: 手軽にVTuber活動を始めたい初心者に最適な完全無料ツール
 links:
   documentation: https://info.userlocal.jp/vtuber_tool
-relationships: {}
+relationships:
+  related_tools:
+    - OpenLive3D
 ---
 
 # **Webcam VTuber 調査レポート**
