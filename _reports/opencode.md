@@ -53,6 +53,7 @@ relationships:
     - Playwright Test Agents
     - Craft Anything
     - TAKT
+    - Freehand
 ---
 # **OpenCode 調査レポート**
 

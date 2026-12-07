@@ -54,6 +54,7 @@ relationships:
     - SkillsMP
     - Agentic Workflows
     - Grok CLI
+    - Freehand
 ---
 
 # **OpenAI Codex CLI 調査レポート**
