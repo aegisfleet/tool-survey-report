@@ -6,7 +6,7 @@ category: エージェントスキル集
 developer: Google Labs
 official_site: https://github.com/google-labs-code/stitch-skills
 date: '2026-11-16'
-last_updated: '2026-11-16'
+last_updated: '2026-12-07'
 tags:
   - AI
   - オープンソース
@@ -42,7 +42,7 @@ evaluation:
   summary: Google Stitchのデザイン生成能力を主要AIコーディングエージェントへ直結させ、AST検証付きコード変換とデザインシステム統制を実現する実用性の高い公式スキル集
 links:
   github: https://github.com/google-labs-code/stitch-skills
-  documentation: https://stitch.withgoogle.com/docs/mcp/setup/
+  documentation: https://stitch.google.com/docs/mcp/setup/
 relationships:
   parent: Google Stitch
   related_tools:
@@ -64,8 +64,8 @@ relationships:
 * **公式サイト**: [https://github.com/google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills)
 * **関連リンク**:
   * GitHub: [https://github.com/google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills)
-  * ドキュメント（Stitch MCP Setup）: [https://stitch.withgoogle.com/docs/mcp/setup/](https://stitch.withgoogle.com/docs/mcp/setup/)
-  * Google Stitch 公式サイト: [https://stitch.withgoogle.com/](https://stitch.withgoogle.com/)
+  * ドキュメント（Stitch MCP Setup）: [https://stitch.google.com/docs/mcp/setup/](https://stitch.google.com/docs/mcp/setup/)
+  * Google Stitch 公式サイト: [https://stitch.google.com/](https://stitch.google.com/)
 * **カテゴリ**: エージェントスキル/標準仕様
 * **概要**: Stitch Skillsは、Google Labsが公開しているAIエージェント向けの公式スキルおよびプラグインライブラリです。オープン標準である[Agent Skills](https://agentskills.io)仕様に準拠しており、Google StitchのMCP（Model Context Protocol）サーバーと連携してUIデザイン生成、デザインシステム（`DESIGN.md`）管理、およびReact・React Native・Viteダッシュボードなどへのコード変換をAIコーディングエージェント上で直接実行可能にします。
 
@@ -197,7 +197,7 @@ flowchart TD
   ```
 
 * **初期設定**:
-  1. [Google Stitch MCP Setup](https://stitch.withgoogle.com/docs/mcp/setup/)に従い、Google Stitch設定画面からAPIキーを発行するか、`gcloud auth login`でStitch APIを有効化します。
+  1. [Google Stitch MCP Setup](https://stitch.google.com/docs/mcp/setup/)に従い、Google Stitch設定画面からAPIキーを発行するか、`gcloud auth login`でStitch APIを有効化します。
   2. エージェントのMCP設定ファイル（`mcp.json`や`opencode.json`など）にStitch MCPエンドポイントを登録し、環境変数`STITCH_API_KEY`にプレースホルダーではなくご自身のキーを設定します。
 
   ```json
@@ -256,7 +256,7 @@ Stitch Skills自体はApache-2.0ライセンスのオープンソースソフト
 
 ## **10. サポート体制**
 
-* **ドキュメント**: GitHubリポジトリの`README.md`および各スキル配下の`SKILL.md`、`resources/`、`examples/`に詳細な手順とチェックリストが整備されています。Stitch MCPの接続手順は[Google Stitch公式ドキュメント](https://stitch.withgoogle.com/docs/mcp/setup/)で提供されています。
+* **ドキュメント**: GitHubリポジトリの`README.md`および各スキル配下の`SKILL.md`、`resources/`、`examples/`に詳細な手順とチェックリストが整備されています。Stitch MCPの接続手順は[Google Stitch公式ドキュメント](https://stitch.google.com/docs/mcp/setup/)で提供されています。
 * **コミュニティ**: GitHubのIssuesおよびPull Requestsを通じてバグ報告や新規スキルのコントリビューションが活発に行われています（コントリビューションガイド`CONTRIBUTING.md`完備）。
 * **公式サポート**: 実験的プロジェクト（Google Labs）のため、メール・電話・チャットによる有償公式サポート窓口はありません。脆弱性報告のみGitHub Security Advisoryで受け付けています（報奨金プログラム対象外）。
 
