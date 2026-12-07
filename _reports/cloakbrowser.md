@@ -2,7 +2,7 @@
 title: CloakBrowser 調査レポート
 tool_name: CloakBrowser
 tool_reading: クロークブラウザ
-category: ブラウザ操作エージェント
+category: ヘッドレスブラウザ/ブラウザ基盤
 developer: CloakHQ
 official_site: https://cloakbrowser.dev/
 date: '2026-12-07'

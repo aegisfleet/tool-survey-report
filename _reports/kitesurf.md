@@ -2,7 +2,7 @@
 title: Kitesurf 調査レポート
 tool_name: Kitesurf
 tool_reading: カイトサーフ
-category: ブラウザ操作エージェント
+category: ヘッドレスブラウザ/ブラウザ基盤
 developer: Cloudflare
 official_site: https://kitesurf.cloudflare.app/
 date: '2026-08-11'
