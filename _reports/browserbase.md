@@ -2,7 +2,7 @@
 title: Browserbase 調査レポート
 tool_name: Browserbase
 tool_reading: ブラウザーベース
-category: ブラウザ操作エージェント
+category: ヘッドレスブラウザ/ブラウザ基盤
 developer: Browserbase Inc.
 official_site: https://www.browserbase.com/
 date: '2026-06-26'
