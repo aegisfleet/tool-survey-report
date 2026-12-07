@@ -42,6 +42,7 @@ relationships:
     - AutoGPT
     - Claude Code
     - xurl
+    - OpenCLI
 ---
 
 # **CLI-Anything 調査レポート**
@@ -85,7 +86,7 @@ relationships:
 ```mermaid
 graph TD
     A[AIエージェント<br/>Claude Code等] -->|コマンド入力| B(CLI-Anything<br/>REPL / CLI)
-    B -->|解析・実行| C{各ツールの<br/>Harness / Wrapper}
+    B -->|"解析・実行"| C{各ツールの<br/>Harness / Wrapper}
     C -->|API連携/スクリプト| D[ターゲットソフトウェア<br/>Blender, GIMP等]
     D -->|実行結果| C
     C -->|JSON整形| B

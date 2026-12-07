@@ -46,6 +46,7 @@ relationships:
     - Browserbase
     - Playwright
     - Selenium
+    - OpenCLI
 ---
 
 # **Browser Harness 調査レポート**
