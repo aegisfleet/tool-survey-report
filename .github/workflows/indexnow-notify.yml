@@ -1,0 +1,48 @@
+name: IndexNow Batch Notification
+
+on:
+  schedule:
+    # Run twice daily at 09:00 JST (00:00 UTC) and 21:00 JST (12:00 UTC)
+    - cron: '0 0,12 * * *'
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: 'Lookback window in hours for changed reports and trending pages'
+        required: false
+        default: '13'
+        type: string
+      dry_run:
+        description: 'Print target URLs without sending requests to IndexNow'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-notify
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    name: Submit Changed URLs to IndexNow
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Submit recently changed URLs to IndexNow
+        env:
+          INPUT_HOURS: ${{ github.event.inputs.hours || '13' }}
+          INPUT_DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        run: |
+          args=(--hours "${INPUT_HOURS}")
+          if [ "${INPUT_DRY_RUN}" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          python3 scripts/submit_indexnow.py "${args[@]}"
