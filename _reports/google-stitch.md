@@ -4,9 +4,9 @@ tool_name: Google Stitch
 tool_reading: グーグルステッチ
 category: UI/UX/作図
 developer: Google
-official_site: https://stitch.withgoogle.com/
+official_site: https://stitch.google.com/
 date: '2026-02-22'
-last_updated: '2026-11-12'
+last_updated: '2026-12-07'
 tags:
   - AI
   - Gemini
@@ -45,7 +45,7 @@ evaluation:
       reason: UIおよび音声対話機能の日本語最適化は発展途上で英語主体の利用が推奨される
   summary: 無限キャンバスとMCPサーバーの統合により、アイデア出しからエージェント連携開発までを高速化する次世代デザインプロトタイピング基盤。
 links:
-  documentation: https://stitch.withgoogle.com/
+  documentation: https://stitch.google.com/
 relationships:
   parent: Gemini
   children:
@@ -68,9 +68,9 @@ relationships:
 * **ツール名**: Google Stitch (旧称: Galileo AI)
 * **ツールの読み方**: グーグルステッチ
 * **開発元**: Google (Google Labs)
-* **公式サイト**: [https://stitch.withgoogle.com/](https://stitch.withgoogle.com/)
+* **公式サイト**: [https://stitch.google.com/](https://stitch.google.com/)
 * **関連リンク**:
-  * 公式サイト: [https://stitch.withgoogle.com/](https://stitch.withgoogle.com/)
+  * 公式サイト: [https://stitch.google.com/](https://stitch.google.com/)
   * Google Labs: [https://labs.google/](https://labs.google/)
   * Gemini CLI Extension: [https://github.com/gemini-cli-extensions/stitch](https://github.com/gemini-cli-extensions/stitch)
 * **カテゴリ**: UI/UX/作図
@@ -231,7 +231,7 @@ flowchart TD
   * モダンWebブラウザ（Google Chrome推奨）
   * （MCP / CLI連携を行う場合）Gemini CLI または MCP対応クライアント（Claude Code, Cursor等）
 * **インストール/導入**:
-  * Webブラウザから [stitch.withgoogle.com](https://stitch.withgoogle.com/) にアクセスし、Googleアカウントでサインイン。
+  * Webブラウザから [stitch.google.com](https://stitch.google.com/) にアクセスし、Googleアカウントでサインイン。
   * CLIから利用する場合は、公式拡張をインストール：
 
     ```bash
@@ -438,7 +438,7 @@ flowchart TD
 * **2026-03-18**: **AIネイティブ無限キャンバス（Infinite Canvas）への全面刷新**: 単一画面の生成から、最大5画面以上の相互接続された画面フローを一度に生成・編集可能なコラボレーションワークスペースへフルリニューアル。
 * **2025-11-10**: **マルチモーダル入力の強化とFigma Auto Layoutエクスポートの改善**: 手書きスケッチや既存スクリーンショットからのUI生成精度向上と、レイヤー構造を維持したFigmaコピー＆ペースト機能のアップデート。
 
-(出典: [Google Labs Stitch Updates](https://stitch.withgoogle.com/), [Google AI Blog](https://blog.google/technology/ai/), [Gemini CLI Extensions Repository](https://github.com/gemini-cli-extensions/stitch))
+(出典: [Google Labs Stitch Updates](https://stitch.google.com/), [Google AI Blog](https://blog.google/technology/ai/), [Gemini CLI Extensions Repository](https://github.com/gemini-cli-extensions/stitch))
 
 ## **17. 類似ツールとの比較**
 
