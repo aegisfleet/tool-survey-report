@@ -39,6 +39,7 @@ relationships:
   related_tools:
     - Webcam Motion Capture
     - OpenLive3D
+    - Webcam VTuber
 ---
 
 # **LuppetX 調査レポート**
