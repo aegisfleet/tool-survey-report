@@ -48,6 +48,7 @@ relationships:
     - CrewAI
     - Chrome DevTools for agents
     - Playwright CLI
+    - CloakBrowser
 ---
 
 # **Browserbase 調査レポート**

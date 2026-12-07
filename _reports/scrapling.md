@@ -46,6 +46,7 @@ relationships:
   related_tools:
     - Playwright
     - Parallel
+    - CloakBrowser
 ---
 # **Scrapling 調査レポート**
 
