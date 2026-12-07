@@ -46,6 +46,7 @@ relationships:
     - Ferret-UI
     - Claude Code
     - Claude Cowork
+    - OpenCLI
 ---
 
 # **Claude for Chrome 調査レポート**
@@ -94,12 +95,12 @@ relationships:
 
 ```mermaid
 graph TD
-    User([ユーザー]) -->|指示・目標| Ext[Claude for Chrome<br/>拡張機能]
-    Ext -->|DOM情報・コンテキスト| Class[Safety Classifier<br/>安全分類器]
+    User([ユーザー]) -->|"指示・目標"| Ext[Claude for Chrome<br/>拡張機能]
+    Ext -->|"DOM情報・コンテキスト"| Class[Safety Classifier<br/>安全分類器]
     Class -->|検証済みのデータ| Claude[Claude モデル<br/>Opus 5 / Sonnet 5等]
     Claude -->|アクション生成| Probe[Probe<br/>プロンプトインジェクション検知]
     Probe -->|検証済みアクション| Ext
-    Ext -->|クリック・入力| Web[対象のWebサイト<br/>SaaS / ダッシュボード等]
+    Ext -->|"クリック・入力"| Web[対象のWebサイト<br/>SaaS / ダッシュボード等]
     Web -->|結果のDOM| Ext
 ```
 
