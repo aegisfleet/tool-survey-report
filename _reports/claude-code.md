@@ -56,6 +56,7 @@ relationships:
     - OpenClaw
     - Grok Build
     - Playwright CLI
+    - Freehand
 ---
 
 # **Claude Code 調査レポート**
@@ -111,9 +112,9 @@ relationships:
 
 ```mermaid
 graph TD
-    User([ユーザー]) -->|指示・承認| CLI[Claude Code クライアント<br>CLI / IDE拡張]
-    CLI <-->|プロンプト・ツール呼び出し| ClaudeAPI[Anthropic Claude API<br>Claude 4.5 / Opus 5]
-    CLI <-->|ファイル操作・コマンド実行| LocalEnv[ローカル開発環境<br>ファイルシステム / Bash]
+    User([ユーザー]) -->|"指示・承認"| CLI[Claude Code クライアント<br>CLI / IDE拡張]
+    CLI <-->|"プロンプト・ツール呼び出し"| ClaudeAPI[Anthropic Claude API<br>Claude 4.5 / Opus 5]
+    CLI <-->|"ファイル操作・コマンド実行"| LocalEnv[ローカル開発環境<br>ファイルシステム / Bash]
     CLI <-->|MCPプロトコル| MCPServer[MCP サーバー]
     MCPServer <-->|外部連携| ExternalApp[外部サービス<br>GitHub, DBなど]
 ```

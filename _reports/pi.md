@@ -45,6 +45,7 @@ relationships:
     - Jouzu
   related_tools:
     - Cline
+    - Freehand
 ---
 
 # **Pi 調査レポート**
