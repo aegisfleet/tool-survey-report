@@ -49,6 +49,7 @@ relationships:
     - Devin Desktop
     - GitHub Copilot
     - Plannotator
+    - icm-architect
 ---
 
 # **cc-sdd 調査レポート**

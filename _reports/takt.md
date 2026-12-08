@@ -49,6 +49,7 @@ relationships:
     - GitHub Copilot CLI
     - Plannotator
     - Superpowers
+    - icm-architect
 ---
 
 # **TAKT 調査レポート**

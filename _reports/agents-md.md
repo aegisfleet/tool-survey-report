@@ -41,6 +41,7 @@ links:
 relationships:
   related_tools:
     - Cline
+    - icm-architect
 ---
 
 # **AGENTS.md 調査レポート**
@@ -87,12 +88,12 @@ relationships:
 
 ```mermaid
 flowchart TD
-    Dev[開発者] -->|作成・更新| File["AGENTS.md
+    Dev[開発者] -->|"作成・更新"| File["AGENTS.md
 (リポジトリ内)"]
     Agent["AIコーディングエージェント
 (Cline, Aider等)"] -->|自動読み込み| File
-    File -->|コンテキスト・指示の提供| Agent
-    Agent -->|文脈に沿った実行| Target[ソースコード・コマンド実行]
+    File -->|"コンテキスト・指示の提供"| Agent
+    Agent -->|文脈に沿った実行| Target["ソースコード・コマンド実行"]
 ```
 
 ## **5. 開始手順・セットアップ**
