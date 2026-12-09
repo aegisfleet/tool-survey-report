@@ -51,6 +51,7 @@ relationships:
     - GitLab Duo
     - Amazon Q Developer
     - Open Code Review
+    - PR-Agent
 ---
 
 # **Qodo 調査レポート**

@@ -51,6 +51,7 @@ relationships:
     - Qodo
     - Open Code Review
     - Plannotator
+    - PR-Agent
 ---
 
 # **CodeRabbit 調査レポート**
@@ -132,7 +133,7 @@ flowchart TD
     F --> H[LLM 分析エンジン]
     G --> H
     I[(プロジェクト設定 / Learnings)] --> H
-    H -->|ノイズ削減・提案生成| J[フィードバック生成]
+    H -->|"ノイズ削減・提案生成"| J[フィードバック生成]
     J -->|API| B
     B -->|コメント通知| A
 ```
