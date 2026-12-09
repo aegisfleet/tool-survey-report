@@ -52,6 +52,7 @@ relationships:
     - Homebrew
     - Proxmox VE
     - dockur/windows
+    - Parallels Desktop for Mac
 ---
 
 # **Ubuntu 調査レポート**
