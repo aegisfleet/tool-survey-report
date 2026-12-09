@@ -41,6 +41,9 @@ evaluation:
   summary: 透明性の高いオープンソース設計と強力な暗号化により、高いセキュリティ要件を満たす包括的なパスワード管理ツール。
 links:
   github: https://github.com/bitwarden/server
+relationships:
+  related_tools:
+    - Infisical
 ---
 
 # **Bitwarden 調査レポート**

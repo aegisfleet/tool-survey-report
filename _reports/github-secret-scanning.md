@@ -43,6 +43,8 @@ links:
   documentation: https://docs.github.com/ja/code-security/secret-scanning/about-secret-scanning
 relationships:
   parent: GitHub
+  related_tools:
+    - Infisical
 ---
 
 # **GitHub Secret Scanning 調査レポート**
