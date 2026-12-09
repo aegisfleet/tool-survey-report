@@ -59,6 +59,7 @@ relationships:
     - Model Context Protocol
     - Browserbase
     - Browser Harness
+    - e2e
 ---
 
 # **Playwright MCP 調査レポート**
