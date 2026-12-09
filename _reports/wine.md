@@ -46,6 +46,7 @@ relationships:
     - Podman
     - Ubuntu
     - WSL
+    - larp
 ---
 # **Wine (WineHQ) 調査レポート**
 
@@ -113,7 +114,7 @@ flowchart TD
     end
 
     WinApp -->|API呼び出し| WineLibraries
-    WineLibraries <-->|IPC・同期処理| WineServer
+    WineLibraries <-->|"IPC・同期処理"| WineServer
     WineLibraries -->|システムコール変換| POSIX
     WineLibraries -->|描画命令変換| Graphics
 ```
