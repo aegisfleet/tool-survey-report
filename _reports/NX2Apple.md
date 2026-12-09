@@ -42,7 +42,8 @@ links:
   documentation: https://github.com/LNPANDY/NX2Apple#readme
 relationships:
   children: []
-  related_tools: []
+  related_tools:
+    - larp
 ---
 
 # **NX2Apple 調査レポート**
