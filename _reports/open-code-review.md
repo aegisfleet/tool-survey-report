@@ -46,6 +46,7 @@ relationships:
     - Claude Code
     - Qodo
     - Bito
+    - PR-Agent
 ---
 
 # **Open Code Review 調査レポート**
