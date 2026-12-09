@@ -43,6 +43,7 @@ links:
 relationships:
   related_tools:
     - GitHub Secret Scanning
+    - Infisical
 ---
 
 # **Secretlint 調査レポート**
