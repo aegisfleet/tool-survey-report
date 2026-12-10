@@ -49,6 +49,7 @@ relationships:
     - Ollama
     - Foundry Local
     - Thunderbolt
+    - Magnitude
 ---
 
 # **LM Studio 調査レポート**
@@ -103,13 +104,13 @@ relationships:
 
 ```mermaid
 graph TD;
-    User["ユーザー (Bionic GUI/CLI)"] -->|チャット・プロンプト| Agent["Bionic エージェント"]
+    User["ユーザー (Bionic GUI/CLI)"] -->|"チャット・プロンプト"| Agent["Bionic エージェント"]
     Agent -->|ローカル推論| Local["ローカルモデル (llama.cpp / MLX)"]
     Agent -->|セキュア通信| LMLink["LM Link (Tailscale VPN)"]
     LMLink --> Remote["リモートマシンのモデル"]
     Agent -->|APIリクエスト| Cloud["LM Studio Secure Cloud (ZDR)"]
 
-    Agent -->|ファイル操作・実行| FS["ローカルファイルシステム / プロジェクト"]
+    Agent -->|"ファイル操作・実行"| FS["ローカルファイルシステム / プロジェクト"]
     Agent -->|外部ツール| MCP["MCP サーバー"]
 
     style User fill:#e6f3ff,stroke:#0066cc,stroke-width:2px;

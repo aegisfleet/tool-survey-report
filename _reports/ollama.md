@@ -54,6 +54,7 @@ relationships:
     - LM Studio
     - Foundry Local
     - Thunderbolt
+    - Magnitude
 ---
 
 # **Ollama 調査レポート**
