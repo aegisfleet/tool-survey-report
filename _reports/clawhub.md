@@ -45,6 +45,7 @@ relationships:
   related_tools:
     - npm
     - uv
+    - SkillsMP
 ---
 
 # **ClawHub 調査レポート**
