@@ -57,6 +57,7 @@ relationships:
     - Grok Build
     - Playwright CLI
     - Freehand
+    - SkillsMP
 ---
 
 # **Claude Code 調査レポート**

@@ -50,6 +50,7 @@ relationships:
     - Waza
     - Agent Plugins
     - Modern Web Guidance
+    - SkillsMP
 ---
 
 # **Agent Skills 調査レポート**
