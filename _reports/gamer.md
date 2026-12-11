@@ -47,6 +47,7 @@ links:
   documentation: https://arxiv.org/abs/2611.18397
 relationships:
   related_tools:
+    - Lumine 2
     - UI-TARS Desktop
     - Computer use（Gemini）
     - Microsoft Scout
