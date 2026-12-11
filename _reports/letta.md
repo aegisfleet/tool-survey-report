@@ -48,6 +48,7 @@ relationships:
     - AutoGPT
     - LangChain
     - Claude-Mem
+    - Hindsight
 ---
 
 # **Letta 調査レポート**
