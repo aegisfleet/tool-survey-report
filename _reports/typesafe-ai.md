@@ -39,6 +39,7 @@ links:
   documentation: https://docs.typesafe.ai/
 relationships:
   related_tools:
+    - Ollaya
     - OpenAI Frontier
     - Claude
 ---

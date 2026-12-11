@@ -50,6 +50,7 @@ links:
   documentation: https://ollama.com/docs
 relationships:
   related_tools:
+    - Ollaya
     - UI-TARS Desktop
     - LM Studio
     - Foundry Local

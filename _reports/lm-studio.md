@@ -46,6 +46,7 @@ links:
   documentation: https://lmstudio.ai/docs/welcome
 relationships:
   related_tools:
+    - Ollaya
     - Ollama
     - Foundry Local
     - Thunderbolt
