@@ -48,6 +48,7 @@ links:
 relationships:
   related_tools:
     - Computer use（Gemini）
+    - Lumine 2
     - agent-desktop
     - UI-TARS Desktop
     - Microsoft Scout
