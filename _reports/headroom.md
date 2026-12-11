@@ -53,6 +53,7 @@ relationships:
     - GitHub Copilot CLI
     - TokenEconomizer
     - RTK
+    - Hindsight
 ---
 
 # **Headroom 調査レポート**
