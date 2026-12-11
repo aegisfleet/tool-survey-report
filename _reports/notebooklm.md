@@ -51,6 +51,7 @@ relationships:
     - Perplexity
     - LilysAI
     - DeepTutor
+    - Open Notebook
 ---
 # **NotebookLM 調査レポート**
 
