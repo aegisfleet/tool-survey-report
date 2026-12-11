@@ -43,6 +43,7 @@ links:
   documentation: https://learn.microsoft.com/windows/wsl/
 relationships:
   related_tools:
+    - Ubuntu
     - dockur/windows
     - Wine
     - wslc-compose-go
