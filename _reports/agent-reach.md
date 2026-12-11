@@ -39,6 +39,9 @@ evaluation:
 links:
   github: https://github.com/Panniantong/Agent-Reach
   codewiki: https://codewiki.google/github.com/Panniantong/Agent-Reach
+relationships:
+  related_tools:
+    - imozuru
 ---
 
 # **Agent Reach 調査レポート**
