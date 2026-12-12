@@ -44,6 +44,8 @@ evaluation:
   summary: AIエージェントに一次資料の徹底的な裏付けと検証済みの洞察構築を強制する、完成度と独自性に優れたオープンソース・リサーチスキル群。
 links:
   github: https://github.com/MaryCache/imozuru
+videos:
+  youtube: https://youtu.be/wXXeWg5i86E
 relationships:
   related_tools:
     - Claude Code
