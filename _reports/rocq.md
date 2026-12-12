@@ -45,7 +45,8 @@ links:
   documentation: https://rocq-prover.org/docs
 relationships:
   children: []
-  related_tools: []
+  related_tools:
+    - Anneal
 ---
 
 # **Rocq 調査レポート**
