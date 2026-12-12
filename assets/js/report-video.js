@@ -8,33 +8,34 @@
    * Extract a valid 11-character YouTube video ID from common YouTube URL formats.
    * Supports youtu.be/<id>, youtube.com/watch?v=<id>, /shorts/<id>, /embed/<id>.
    */
-  function extractYouTubeId(rawUrl) {
-    if (!rawUrl || typeof rawUrl !== 'string') return '';
-    const trimmed = rawUrl.trim();
-    if (!trimmed) return '';
-    if (VIDEO_ID_PATTERN.test(trimmed)) return trimmed;
+  const YOUTUBE_HOSTS = new Set(['youtube.com', 'm.youtube.com', 'youtube-nocookie.com']);
+  const PATH_PREFIXES = new Set(['shorts', 'embed', 'live']);
 
-    let parsed;
+  function parseUrlSafe(value) {
     try {
-      parsed = new URL(trimmed);
+      return new URL(value);
     } catch {
-      return '';
+      return null;
     }
+  }
 
+  function extractIdFromParsedUrl(parsed) {
     const host = parsed.hostname.replace(/^www\./, '').toLowerCase();
-    let candidate = '';
+    const segments = parsed.pathname.split('/').filter(Boolean);
+    if (host === 'youtu.be') return segments[0] || '';
+    if (!YOUTUBE_HOSTS.has(host)) return '';
+    if (segments[0] === 'watch') return parsed.searchParams.get('v') || '';
+    if (PATH_PREFIXES.has(segments[0])) return segments[1] || '';
+    return '';
+  }
 
-    if (host === 'youtu.be') {
-      candidate = parsed.pathname.split('/').filter(Boolean)[0] || '';
-    } else if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'youtube-nocookie.com') {
-      const segments = parsed.pathname.split('/').filter(Boolean);
-      if (segments[0] === 'watch') {
-        candidate = parsed.searchParams.get('v') || '';
-      } else if (segments[0] === 'shorts' || segments[0] === 'embed' || segments[0] === 'live') {
-        candidate = segments[1] || '';
-      }
-    }
-
+  function extractYouTubeId(rawUrl) {
+    if (typeof rawUrl !== 'string') return '';
+    const trimmed = rawUrl.trim();
+    if (VIDEO_ID_PATTERN.test(trimmed)) return trimmed;
+    const parsed = parseUrlSafe(trimmed);
+    if (!parsed) return '';
+    const candidate = extractIdFromParsedUrl(parsed);
     return VIDEO_ID_PATTERN.test(candidate) ? candidate : '';
   }
 
