@@ -45,6 +45,7 @@ links:
 relationships:
   related_tools:
     - Suno
+    - ACE Music
 ---
 
 # **YuE 調査レポート**
