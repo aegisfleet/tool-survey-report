@@ -42,6 +42,7 @@ relationships:
   parent: Blender
   related_tools:
     - Blender
+    - Kenney
 ---
 
 # **Blendkit 調査レポート**
