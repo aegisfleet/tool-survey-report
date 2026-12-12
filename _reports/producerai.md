@@ -35,6 +35,7 @@ evaluation:
 relationships:
   related_tools:
     - Suno
+    - ACE Music
 ---
 # **ProducerAI 調査レポート**
 

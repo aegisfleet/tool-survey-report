@@ -48,6 +48,7 @@ relationships:
     - Waves Place
     - VoxCPM
     - VibeVoice
+    - ACE Music
 ---
 # **ElevenLabs 調査レポート**
 

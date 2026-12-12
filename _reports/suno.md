@@ -46,6 +46,7 @@ relationships:
     - ElevenLabs
     - ProducerAI
     - YuE
+    - ACE Music
 ---
 # **Suno 調査レポート**
 
