@@ -89,6 +89,7 @@ jobs:
           node tests/js/test_search_modal.js
           node tests/js/test_strip_emoji.js
           node tests/js/test_trending_logic.js
+          node tests/js/test_report_video.js
           node tests/js/test_workflow_security.js
 
       - name: Run frontend quality checks

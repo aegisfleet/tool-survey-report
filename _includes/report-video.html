@@ -1,0 +1,84 @@
+{%- assign yt_landscape = page.videos.youtube | default: '' | strip -%}
+{%- assign yt_shorts = page.videos.youtube_shorts | default: '' | strip -%}
+{%- if yt_landscape != '' or yt_shorts != '' -%}
+<section
+  class="report-video-card"
+  aria-label="動画で解説"
+  data-youtube-url="{{ yt_landscape | escape }}"
+  data-shorts-url="{{ yt_shorts | escape }}"
+  data-tool-name="{{ page.tool_name | default: page.title | escape }}"
+>
+  <div class="report-video-header">
+    <div class="report-video-title-group">
+      <span class="report-video-eyebrow">VIDEO BRIEF</span>
+      <h2 class="report-video-heading">動画で3分解説</h2>
+    </div>
+
+    <div class="report-video-controls">
+      {%- if yt_landscape != '' and yt_shorts != '' -%}
+      <div class="report-video-toggle" role="group" aria-label="動画フォーマット切替">
+        <button
+          type="button"
+          class="report-video-toggle-btn is-active"
+          data-video-mode="landscape"
+          aria-pressed="true"
+        >
+          横動画 (16:9)
+        </button>
+        <button
+          type="button"
+          class="report-video-toggle-btn"
+          data-video-mode="shorts"
+          aria-pressed="false"
+        >
+          ショート (9:16)
+        </button>
+      </div>
+      {%- endif -%}
+
+      <a
+        href="{% if yt_landscape != '' %}{{ yt_landscape | escape }}{% else %}{{ yt_shorts | escape }}{% endif %}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="report-video-external"
+        data-video-external-link
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <line x1="10" y1="14" x2="21" y2="3"></line>
+        </svg>
+        <span>YouTube で開く</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="report-video-stage-wrap">
+    <div class="report-video-stage is-landscape" data-video-stage>
+      <button
+        type="button"
+        class="report-video-facade"
+        data-video-play
+        aria-label="{{ page.tool_name | default: page.title | escape }} の解説動画を再生"
+      >
+        <img
+          class="report-video-thumb"
+          data-video-thumb
+          src=""
+          alt="{{ page.tool_name | default: page.title | escape }} 解説動画サムネイル"
+          loading="lazy"
+          decoding="async"
+        >
+        <span class="report-video-scrim" aria-hidden="true"></span>
+        <span class="report-video-play-btn" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+          </svg>
+        </span>
+        <span class="report-video-play-caption" data-video-caption>クリックして再生</span>
+      </button>
+    </div>
+  </div>
+</section>
+<script src="{{ '/assets/js/report-video.js' | relative_url }}" defer></script>
+{%- endif -%}
