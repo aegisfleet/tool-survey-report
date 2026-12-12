@@ -45,8 +45,8 @@ links:
   github: https://github.com/aws/aws-emulator
   documentation: https://docs.aws.amazon.com/ja_jp/emulator/
 videos:
-  youtube: https://youtu.be/lmydiXHSLjg
-  youtube_shorts: https://youtu.be/zJbbDmBT-jU
+  youtube: https://youtu.be/VBD0CLeAYNo
+  youtube_shorts: https://youtu.be/clzvgm066MM
 relationships:
   related_tools:
     - LocalStack
