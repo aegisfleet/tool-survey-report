@@ -46,7 +46,7 @@ links:
   documentation: https://docs.aws.amazon.com/ja_jp/emulator/
 videos:
   youtube: https://youtu.be/VBD0CLeAYNo
-  youtube_shorts: https://youtu.be/5h095pzCUQs
+  youtube_shorts: https://youtu.be/rSGZfyqmTS0
 relationships:
   related_tools:
     - LocalStack
