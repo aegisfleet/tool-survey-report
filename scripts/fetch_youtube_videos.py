@@ -6,7 +6,6 @@ from __future__ import annotations
 import json
 import re
 import sys
-import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -24,10 +23,18 @@ MAX_ITEMS_PER_LIST = 12
 JST = timezone(timedelta(hours=9))
 USER_AGENT = "Mozilla/5.0 (compatible; tool-survey-report-bot/1.0; +https://github.com/aegisfleet/tool-survey-report)"
 
-ATOM_NS = "http://www.w3.org/2005/Atom"
-YT_NS = "http://www.youtube.com/xml/schemas/2015"
-MEDIA_NS = "http://search.yahoo.com/mrss/"
 VALID_VIDEO_ID_RE = re.compile(r"^[A-Za-z0-9_-]{6,20}$")
+
+
+def _local_name(tag: str) -> str:
+    return tag.rsplit("}", 1)[-1]
+
+
+def _find_child(parent: ET.Element, name: str) -> ET.Element | None:
+    for child in parent:
+        if _local_name(child.tag) == name:
+            return child
+    return None
 
 
 def parse_iso_datetime(value: str) -> datetime:
@@ -40,52 +47,63 @@ def parse_iso_datetime(value: str) -> datetime:
     return dt
 
 
+def _extract_thumbnail_url(entry: ET.Element, video_id: str) -> str:
+    default_url = f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg"
+    media_group = _find_child(entry, "group")
+    if media_group is None:
+        return default_url
+    thumb_el = _find_child(media_group, "thumbnail")
+    if thumb_el is None:
+        return default_url
+    candidate = (thumb_el.attrib.get("url") or "").strip()
+    return candidate if candidate.startswith("https://") else default_url
+
+
+def _parse_entry(entry: ET.Element) -> tuple[datetime, dict[str, str]] | None:
+    video_id_el = _find_child(entry, "videoId")
+    title_el = _find_child(entry, "title")
+    published_el = _find_child(entry, "published")
+    if video_id_el is None or title_el is None or published_el is None:
+        return None
+
+    video_id = (video_id_el.text or "").strip()
+    title = (title_el.text or "").strip()
+    published_raw = (published_el.text or "").strip()
+    if not VALID_VIDEO_ID_RE.match(video_id) or not title or not published_raw:
+        return None
+
+    dt = parse_iso_datetime(published_raw)
+    dt_jst = dt.astimezone(JST)
+
+    return (
+        dt,
+        {
+            "id": video_id,
+            "title": title,
+            "url": f"https://youtu.be/{video_id}",
+            "published": dt.astimezone(timezone.utc).isoformat(),
+            "published_date": dt_jst.strftime("%Y.%m.%d"),
+            "thumbnail": _extract_thumbnail_url(entry, video_id),
+        },
+    )
+
+
 def parse_playlist_feed(xml_text: str, max_items: int = MAX_ITEMS_PER_LIST) -> list[dict[str, str]]:
     root = ET.fromstring(xml_text)
     items: list[tuple[datetime, dict[str, str]]] = []
     seen_ids: set[str] = set()
 
-    for entry in root.findall(f"{{{ATOM_NS}}}entry"):
-        video_id_el = entry.find(f"{{{YT_NS}}}videoId")
-        title_el = entry.find(f"{{{ATOM_NS}}}title")
-        published_el = entry.find(f"{{{ATOM_NS}}}published")
-        if video_id_el is None or title_el is None or published_el is None:
+    for child in root:
+        if _local_name(child.tag) != "entry":
             continue
-
-        video_id = (video_id_el.text or "").strip()
-        title = (title_el.text or "").strip()
-        published_raw = (published_el.text or "").strip()
-        if not video_id or not VALID_VIDEO_ID_RE.match(video_id) or not title or not published_raw:
+        parsed = _parse_entry(child)
+        if parsed is None:
             continue
+        video_id = parsed[1]["id"]
         if video_id in seen_ids:
             continue
         seen_ids.add(video_id)
-
-        dt = parse_iso_datetime(published_raw)
-        dt_jst = dt.astimezone(JST)
-
-        thumb_url = f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg"
-        media_group = entry.find(f"{{{MEDIA_NS}}}group")
-        if media_group is not None:
-            thumb_el = media_group.find(f"{{{MEDIA_NS}}}thumbnail")
-            if thumb_el is not None:
-                candidate = (thumb_el.attrib.get("url") or "").strip()
-                if candidate.startswith("https://"):
-                    thumb_url = candidate
-
-        items.append(
-            (
-                dt,
-                {
-                    "id": video_id,
-                    "title": title,
-                    "url": f"https://youtu.be/{video_id}",
-                    "published": dt.astimezone(timezone.utc).isoformat(),
-                    "published_date": dt_jst.strftime("%Y.%m.%d"),
-                    "thumbnail": thumb_url,
-                },
-            )
-        )
+        items.append(parsed)
 
     items.sort(key=lambda pair: pair[0], reverse=True)
     return [item for _, item in items[:max_items]]
@@ -121,7 +139,7 @@ def main() -> int:
 
     try:
         payload = build_videos_payload()
-    except (urllib.error.URLError, TimeoutError, ET.ParseError, OSError, ValueError) as exc:
+    except (ET.ParseError, OSError, ValueError) as exc:
         if output_path.exists():
             print(
                 f"Warning: Failed to refresh YouTube RSS ({exc}); keeping existing {output_path}.",

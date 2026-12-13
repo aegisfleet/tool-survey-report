@@ -1951,7 +1951,7 @@ function setupBlueskySection() {
   });
 }
 
-  function initYoutubeVideosSection() {
+function initYoutubeVideosSection() {
   const section = document.getElementById('youtube-videos-section');
   if (!section) return;
 
