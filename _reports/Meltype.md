@@ -44,6 +44,9 @@ links:
   github: https://github.com/yksr-melt/Meltype
   deepwiki: https://deepwiki.com/yksr-melt/Meltype
   documentation: https://github.com/yksr-melt/Meltype/blob/main/docs/USAGE.md
+videos:
+  youtube: https://youtu.be/T1e4uI-aTE8
+  youtube_shorts: https://youtu.be/POJIB3_UN4w
 relationships:
   related_tools:
     - OpenHinoVoice
