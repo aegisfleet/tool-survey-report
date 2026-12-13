@@ -504,7 +504,7 @@ layout: default
         </a>
       </div>
       <div class="trends-grid">
-        {% assign recent_trends = site.trending | sort: 'date' | reverse | slice: 0, 3 %}
+        {% assign recent_trends = site.trending | sort: 'date' | reverse | slice: 0, 6 %}
         {% for trend in recent_trends %}
         <a href="{{ trend.url | relative_url }}" class="trend-card">
           {% if forloop.first %}
