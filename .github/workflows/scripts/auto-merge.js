@@ -283,21 +283,19 @@ function stripFencedCodeBlocks(body) {
 
   for (const line of lines) {
     if (!inFence) {
-      const openMatch = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
-      if (openMatch) {
-        const marker = openMatch[1];
-        const info = openMatch[2];
-        if (marker[0] !== '`' || !info.includes('`')) {
-          inFence = true;
-          fenceChar = marker[0];
-          fenceLen = marker.length;
-          continue;
-        }
+      const openMatch = /^ {0,3}(`{3,}|~{3,})/.exec(line);
+      const marker = openMatch?.[1];
+      const info = openMatch ? line.slice(openMatch[0].length) : '';
+      if (marker && (!marker.startsWith('`') || !info.includes('`'))) {
+        inFence = true;
+        fenceChar = marker[0];
+        fenceLen = marker.length;
+        continue;
       }
       kept.push(line);
     } else {
       const closeMatch = /^ {0,3}(`{3,}|~{3,})[ \t]*$/.exec(line);
-      if (closeMatch && closeMatch[1][0] === fenceChar && closeMatch[1].length >= fenceLen) {
+      if (closeMatch?.[1].startsWith(fenceChar) && closeMatch[1].length >= fenceLen) {
         inFence = false;
       }
     }
@@ -327,7 +325,7 @@ function decodeHtmlEntities(value) {
       const cp = Number.parseInt(hex, 16);
       return Number.isFinite(cp) && cp > 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : '';
     })
-    .replace(/&#([0-9]+);?/g, (_, dec) => {
+    .replace(/&#(\d+);?/g, (_, dec) => {
       const cp = Number.parseInt(dec, 10);
       return Number.isFinite(cp) && cp > 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : '';
     })
@@ -335,7 +333,7 @@ function decodeHtmlEntities(value) {
 }
 
 /**
- * Returns the dangerous URI scheme label if the URI is javascript:, vbscript:, or data:text/html.
+ * Returns the dangerous URI scheme label if the URI uses javascript:, vbscript:, or data:.
  * @param {string} rawUri Raw URI string
  * @returns {string|null} Matched scheme label or null
  */
@@ -345,8 +343,42 @@ function getDangerousUriScheme(rawUri) {
   const normalized = decoded.replace(/[\u0000-\u0020\u007f]/g, '').toLowerCase();
   if (normalized.startsWith('javascript:')) return 'javascript:';
   if (normalized.startsWith('vbscript:')) return 'vbscript:';
-  if (/^data:text\/html(?:[;,]|$)/.test(normalized)) return 'data:text/html';
+  if (normalized.startsWith('data:')) return 'data:';
   return null;
+}
+
+function skipWs(text, index) {
+  let i = index;
+  while (i < text.length && /\s/.test(text[i])) i++;
+  return i;
+}
+
+function readAttrValue(text, index) {
+  let i = skipWs(text, index);
+  const ch = text[i];
+  if (ch === '"' || ch === "'") {
+    i++;
+    const valStart = i;
+    while (i < text.length && text[i] !== ch) i++;
+    const value = text.slice(valStart, i);
+    return { value, nextIndex: text[i] === ch ? i + 1 : i };
+  }
+  const valStart = i;
+  while (i < text.length && !/[\s>]/.test(text[i])) i++;
+  return { value: text.slice(valStart, i), nextIndex: i };
+}
+
+function readSingleAttr(text, index) {
+  let i = index;
+  const attrStart = i;
+  while (i < text.length && !/[\s=/>]/.test(text[i])) i++;
+  const name = text.slice(attrStart, i);
+  i = skipWs(text, i);
+  if (text[i] !== '=') {
+    return { attr: name ? { name, value: '' } : null, nextIndex: i };
+  }
+  const { value, nextIndex } = readAttrValue(text, i + 1);
+  return { attr: name ? { name, value } : null, nextIndex };
 }
 
 /**
@@ -356,9 +388,7 @@ function getDangerousUriScheme(rawUri) {
  * @returns {{tagName: string, attrs: Array<{name: string, value: string}>, endIndex: number}|null}
  */
 function parseHtmlTagAt(text, startIndex) {
-  let i = startIndex + 1;
-  if (i < text.length && text[i] === '/') i++;
-
+  let i = text[startIndex + 1] === '/' ? startIndex + 2 : startIndex + 1;
   const nameStart = i;
   if (i >= text.length || !/[a-zA-Z]/.test(text[i])) return null;
   while (i < text.length && /[a-zA-Z0-9-]/.test(text[i])) i++;
@@ -369,42 +399,68 @@ function parseHtmlTagAt(text, startIndex) {
 
   const attrs = [];
   while (i < text.length) {
-    while (i < text.length && /\s/.test(text[i])) i++;
+    i = skipWs(text, i);
     if (i >= text.length) return null;
-    if (text[i] === '>') {
-      return { tagName, attrs, endIndex: i + 1 };
-    }
-    if (text[i] === '/' && text[i + 1] === '>') {
-      return { tagName, attrs, endIndex: i + 2 };
-    }
+    if (text[i] === '>') return { tagName, attrs, endIndex: i + 1 };
+    if (text[i] === '/' && text[i + 1] === '>') return { tagName, attrs, endIndex: i + 2 };
 
-    const attrStart = i;
-    while (i < text.length && !/[\s=/>]/.test(text[i])) i++;
-    const attrName = text.slice(attrStart, i);
-    while (i < text.length && /\s/.test(text[i])) i++;
-
-    let attrValue = '';
-    if (i < text.length && text[i] === '=') {
-      i++;
-      while (i < text.length && /\s/.test(text[i])) i++;
-      if (i < text.length && (text[i] === '"' || text[i] === "'")) {
-        const quote = text[i++];
-        const valStart = i;
-        while (i < text.length && text[i] !== quote) i++;
-        attrValue = text.slice(valStart, i);
-        if (i < text.length && text[i] === quote) i++;
-      } else {
-        const valStart = i;
-        while (i < text.length && !/[\s>]/.test(text[i])) i++;
-        attrValue = text.slice(valStart, i);
-      }
-    }
-
-    if (attrName) {
-      attrs.push({ name: attrName, value: attrValue });
-    }
+    const { attr, nextIndex } = readSingleAttr(text, i);
+    if (attr) attrs.push(attr);
+    i = nextIndex === i ? i + 1 : nextIndex;
   }
   return null;
+}
+
+function stripYamlFrontmatter(content) {
+  if (!content.startsWith('---\n') && !content.startsWith('---\r\n')) {
+    return content;
+  }
+  const startOffset = content.startsWith('---\r\n') ? 5 : 4;
+  const { index, length } = findFrontmatterEndMarker(content, startOffset);
+  return index === -1 ? content : content.substring(index + length);
+}
+
+function findInlineCodeSpanEnd(text, startIndex, tickCount) {
+  const closeRe = new RegExp(`(?<!\\\`)${'`'.repeat(tickCount)}(?!\\\`)`);
+  const rest = text.slice(startIndex + tickCount);
+  const closeMatch = closeRe.exec(rest);
+  if (!closeMatch || rest.slice(0, closeMatch.index).includes('\n\n')) {
+    return -1;
+  }
+  return startIndex + tickCount + closeMatch.index + tickCount;
+}
+
+function collectHtmlTagIssues(tag, issues) {
+  const lowerTag = tag.tagName.toLowerCase();
+  if (DANGEROUS_HTML_TAGS.has(lowerTag)) {
+    issues.add(`禁止されたHTMLタグ: <${lowerTag}>`);
+  }
+  for (const attr of tag.attrs) {
+    const lowerAttr = attr.name.toLowerCase();
+    if (/^on[a-z]+$/.test(lowerAttr)) {
+      issues.add(`インラインイベントハンドラ属性: ${lowerAttr}=`);
+    }
+    const scheme = URI_CHECKED_ATTRS.has(lowerAttr) && attr.value ? getDangerousUriScheme(attr.value) : null;
+    if (scheme) {
+      issues.add(`危険なURIスキーム: ${scheme}`);
+    }
+  }
+}
+
+function collectMarkdownLinkIssues(nonCodeText, issues) {
+  const patterns = [
+    /\]\(\s*(?:<([^>\n]+)>|([^\s)]+))/g,
+    /^[ \t]{0,3}\[[^\]\n]+\]:[ \t]*(?:<([^>\n]+)>|([^\s]+))/gm
+  ];
+  for (const re of patterns) {
+    let match;
+    while ((match = re.exec(nonCodeText)) !== null) {
+      const scheme = getDangerousUriScheme(match[1] || match[2]);
+      if (scheme) {
+        issues.add(`危険なMarkdownリンクURIスキーム: ${scheme}`);
+      }
+    }
+  }
 }
 
 /**
@@ -415,16 +471,7 @@ function parseHtmlTagAt(text, startIndex) {
  * @returns {Array<string>} List of detected security issues
  */
 function findDangerousHtmlIssues(content) {
-  let body = content;
-  if (body.startsWith('---\n') || body.startsWith('---\r\n')) {
-    const startOffset = body.startsWith('---\r\n') ? 5 : 4;
-    const { index, length } = findFrontmatterEndMarker(body, startOffset);
-    if (index !== -1) {
-      body = body.substring(index + length);
-    }
-  }
-
-  const withoutFences = stripFencedCodeBlocks(body);
+  const withoutFences = stripFencedCodeBlocks(stripYamlFrontmatter(content));
   const issues = new Set();
   const nonCodeChunks = [];
   let i = 0;
@@ -432,14 +479,10 @@ function findDangerousHtmlIssues(content) {
   while (i < withoutFences.length) {
     if (withoutFences[i] === '`') {
       let tickCount = 0;
-      while (i + tickCount < withoutFences.length && withoutFences[i + tickCount] === '`') {
-        tickCount++;
-      }
-      const closeRe = new RegExp(`(?<!\\\`)${'`'.repeat(tickCount)}(?!\\\`)`);
-      const rest = withoutFences.slice(i + tickCount);
-      const closeMatch = closeRe.exec(rest);
-      if (closeMatch && !rest.slice(0, closeMatch.index).includes('\n\n')) {
-        i += tickCount + closeMatch.index + tickCount;
+      while (withoutFences[i + tickCount] === '`') tickCount++;
+      const spanEnd = findInlineCodeSpanEnd(withoutFences, i, tickCount);
+      if (spanEnd !== -1) {
+        i = spanEnd;
         continue;
       }
       nonCodeChunks.push(withoutFences.slice(i, i + tickCount));
@@ -447,52 +490,18 @@ function findDangerousHtmlIssues(content) {
       continue;
     }
 
-    if (withoutFences[i] === '<') {
-      const tag = parseHtmlTagAt(withoutFences, i);
-      if (tag) {
-        const lowerTag = tag.tagName.toLowerCase();
-        if (DANGEROUS_HTML_TAGS.has(lowerTag)) {
-          issues.add(`禁止されたHTMLタグ: <${lowerTag}>`);
-        }
-        for (const attr of tag.attrs) {
-          const lowerAttr = attr.name.toLowerCase();
-          if (/^on[a-z]+$/.test(lowerAttr)) {
-            issues.add(`インラインイベントハンドラ属性: ${lowerAttr}=`);
-          }
-          if (URI_CHECKED_ATTRS.has(lowerAttr) && attr.value) {
-            const scheme = getDangerousUriScheme(attr.value);
-            if (scheme) {
-              issues.add(`危険なURIスキーム: ${scheme}`);
-            }
-          }
-        }
-        i = tag.endIndex;
-        continue;
-      }
+    const tag = withoutFences[i] === '<' ? parseHtmlTagAt(withoutFences, i) : null;
+    if (tag) {
+      collectHtmlTagIssues(tag, issues);
+      i = tag.endIndex;
+      continue;
     }
 
     nonCodeChunks.push(withoutFences[i]);
     i++;
   }
 
-  const nonCodeText = nonCodeChunks.join('');
-  const inlineMdLinkRe = /\]\(\s*(?:<([^>\n]+)>|([^\s)]+))/g;
-  let match;
-  while ((match = inlineMdLinkRe.exec(nonCodeText)) !== null) {
-    const scheme = getDangerousUriScheme(match[1] || match[2]);
-    if (scheme) {
-      issues.add(`危険なMarkdownリンクURIスキーム: ${scheme}`);
-    }
-  }
-
-  const refMdLinkRe = /^[ \t]{0,3}\[[^\]\n]+\]:[ \t]*(?:<([^>\n]+)>|([^\s]+))/gm;
-  while ((match = refMdLinkRe.exec(nonCodeText)) !== null) {
-    const scheme = getDangerousUriScheme(match[1] || match[2]);
-    if (scheme) {
-      issues.add(`危険なMarkdownリンクURIスキーム: ${scheme}`);
-    }
-  }
-
+  collectMarkdownLinkIssues(nonCodeChunks.join(''), issues);
   return Array.from(issues);
 }
 
@@ -587,12 +596,12 @@ async function autoFixYamlFormat(owner, repo, prNumber, github, core, pr) {
       if (ghToken) {
         const basicAuth = Buffer.from(`x-access-token:${ghToken}`).toString('base64');
         execFileSync(
-          'git',
+          '/usr/bin/git',
           ['-c', `http.https://github.com/.extraheader=AUTHORIZATION: basic ${basicAuth}`, 'push', 'origin', `HEAD:${headBranch}`],
           cwd
         );
       } else {
-        execFileSync('git', ['push', 'origin', `HEAD:${headBranch}`], cwd);
+        execFileSync('/usr/bin/git', ['push', 'origin', `HEAD:${headBranch}`], cwd);
       }
 
       core.info('Changes have been pushed. Waiting 3 seconds for GitHub to update PR state...');
