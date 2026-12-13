@@ -469,115 +469,11 @@ layout: default
       </div>
 
       {%- if yt_data.landscape.size > 0 -%}
-      <div class="youtube-videos-grid" data-yt-panel="landscape">
-        {%- for video in yt_data.landscape limit: 6 -%}
-        {%- assign matched_report = nil -%}
-        {%- for rep in site.reports -%}
-          {%- if rep.videos.youtube contains video.id or rep.videos.youtube_shorts contains video.id -%}
-            {%- assign matched_report = rep -%}
-            {%- break -%}
-          {%- endif -%}
-        {%- endfor -%}
-        <article class="youtube-video-card">
-          <div class="youtube-thumb-stage" data-yt-stage data-video-id="{{ video.id | escape }}" data-video-title="{{ video.title | escape }}">
-            <button type="button" class="youtube-thumb-btn" aria-label="{{ video.title | escape }} を再生">
-              <img
-                src="{{ video.thumbnail | escape }}"
-                alt="{{ video.title | escape }}"
-                class="youtube-thumb-img"
-                loading="lazy"
-                decoding="async"
-                width="480"
-                height="270"
-              >
-              <span class="youtube-thumb-scrim" aria-hidden="true"></span>
-              <span class="youtube-play-badge" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
-                </svg>
-              </span>
-            </button>
-            {%- if forloop.first -%}
-            <span class="youtube-badge-new">NEW</span>
-            {%- endif -%}
-          </div>
-          <div class="youtube-card-body">
-            <div class="youtube-card-meta">
-              <time class="youtube-card-date" datetime="{{ video.published | escape }}">{{ video.published_date }}</time>
-            </div>
-            <h3 class="youtube-card-title">
-              <a href="{{ video.url | escape }}" target="_blank" rel="noopener noreferrer">{{ video.title | escape }}</a>
-            </h3>
-            <div class="youtube-card-footer">
-              <a href="{{ video.url | escape }}" target="_blank" rel="noopener noreferrer" class="youtube-watch-link">
-                <span>YouTubeで見る</span>
-              </a>
-              {%- if matched_report -%}
-              <a href="{{ matched_report.url | relative_url }}" class="youtube-report-link">
-                <span>📄 レポートを読む →</span>
-              </a>
-              {%- endif -%}
-            </div>
-          </div>
-        </article>
-        {%- endfor -%}
-      </div>
+      {% include youtube-video-grid.html videos=yt_data.landscape panel="landscape" hidden=false %}
       {%- endif -%}
 
       {%- if yt_data.shorts.size > 0 -%}
-      <div class="youtube-videos-grid" data-yt-panel="shorts" hidden>
-        {%- for video in yt_data.shorts limit: 6 -%}
-        {%- assign matched_report = nil -%}
-        {%- for rep in site.reports -%}
-          {%- if rep.videos.youtube contains video.id or rep.videos.youtube_shorts contains video.id -%}
-            {%- assign matched_report = rep -%}
-            {%- break -%}
-          {%- endif -%}
-        {%- endfor -%}
-        <article class="youtube-video-card">
-          <div class="youtube-thumb-stage" data-yt-stage data-video-id="{{ video.id | escape }}" data-video-title="{{ video.title | escape }}">
-            <button type="button" class="youtube-thumb-btn" aria-label="{{ video.title | escape }} を再生">
-              <img
-                src="{{ video.thumbnail | escape }}"
-                alt="{{ video.title | escape }}"
-                class="youtube-thumb-img"
-                loading="lazy"
-                decoding="async"
-                width="480"
-                height="270"
-              >
-              <span class="youtube-thumb-scrim" aria-hidden="true"></span>
-              <span class="youtube-play-badge" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
-                </svg>
-              </span>
-            </button>
-            {%- if forloop.first -%}
-            <span class="youtube-badge-new">NEW</span>
-            {%- endif -%}
-          </div>
-          <div class="youtube-card-body">
-            <div class="youtube-card-meta">
-              <time class="youtube-card-date" datetime="{{ video.published | escape }}">{{ video.published_date }}</time>
-            </div>
-            <h3 class="youtube-card-title">
-              <a href="{{ video.url | escape }}" target="_blank" rel="noopener noreferrer">{{ video.title | escape }}</a>
-            </h3>
-            <div class="youtube-card-footer">
-              <a href="{{ video.url | escape }}" target="_blank" rel="noopener noreferrer" class="youtube-watch-link">
-                <span>YouTubeで見る</span>
-              </a>
-              {%- if matched_report -%}
-              <a href="{{ matched_report.url | relative_url }}" class="youtube-report-link">
-                <span>📄 レポートを読む →</span>
-              </a>
-              {%- endif -%}
-            </div>
-          </div>
-        </article>
-        {%- endfor -%}
-      </div>
+      {% include youtube-video-grid.html videos=yt_data.shorts panel="shorts" hidden=true %}
       {%- endif -%}
     </section>
     {%- endif -%}
