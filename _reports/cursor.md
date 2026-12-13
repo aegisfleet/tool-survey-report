@@ -56,6 +56,7 @@ relationships:
     - Visual Studio Code
     - IntelliJ IDEA
     - Kiro
+    - Google Antigravity
 ---
 # **Cursor 調査レポート**
 

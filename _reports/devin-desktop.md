@@ -53,6 +53,7 @@ relationships:
     - Cline
     - Roo Code
     - Claude Code
+    - Google Antigravity
 ---
 # **Devin Desktop 調査レポート**
 
