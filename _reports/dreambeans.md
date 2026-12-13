@@ -42,7 +42,7 @@ relationships:
   parent: Gemini
   related_tools:
     - Google Illuminate
-    - NotebookLM
+    - Gemini Notebook
     - ChatGPT
 ---
 # **Dreambeans 調査レポート**

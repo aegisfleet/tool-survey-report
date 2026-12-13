@@ -46,7 +46,7 @@ relationships:
     - ChatGPT
     - Genspark
     - Felo
-    - NotebookLM
+    - Gemini Notebook
     - Google Disco
     - RustXNG
     - Parallel

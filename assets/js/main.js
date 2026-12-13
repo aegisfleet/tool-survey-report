@@ -297,7 +297,7 @@ function showSearchSuggestions(searchTerm, inputElement) {
   }
 
   // Add some example suggestions (in a real implementation, this would be dynamic)
-  const exampleSuggestions = ['Jenkins レポート', 'NotebookLM 調査', 'システム分析'].filter((suggestion) =>
+  const exampleSuggestions = ['Jenkins レポート', 'Gemini Notebook 調査', 'システム分析'].filter((suggestion) =>
     suggestion.toLowerCase().includes(searchTerm.toLowerCase()),
   );
 

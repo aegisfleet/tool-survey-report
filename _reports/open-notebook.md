@@ -13,7 +13,7 @@ tags:
   - 生成AI
   - ローカルAI
   - 大規模言語モデル
-description: Google NotebookLMのオープンソース代替として開発された、プライバシー重視・マルチAIプロバイダー対応のセルフホスト型AIリサーチ＆ノートプラットフォーム。
+description: Gemini Notebook（旧NotebookLM）のオープンソース代替として開発された、プライバシー重視・マルチAIプロバイダー対応のセルフホスト型AIリサーチ＆ノートプラットフォーム。
 quick_summary:
   has_free_plan: true
   is_oss: true
@@ -43,14 +43,14 @@ evaluation:
       reason: 公式のマネージドクラウド版がなく、運用・バックアップ・アップデートはユーザー自身の管理が必要
     - point: -2
       reason: ローカルLLMやOCR（Docling）を併用する場合、相応のメモリ・GPUリソースを要求する
-  summary: データ主権とマルチモデル対応を重視するユーザーにとって、Google NotebookLMの最も有力なオープンソース代替ツール。
+  summary: データ主権とマルチモデル対応を重視するユーザーにとって、Gemini Notebook（旧NotebookLM）の最も有力なオープンソース代替ツール。
 links:
   github: https://github.com/lfnovo/open-notebook
   deepwiki: https://deepwiki.com/lfnovo/open-notebook
   documentation: https://www.open-notebook.ai/basics
 relationships:
   related_tools:
-    - NotebookLM
+    - Gemini Notebook
     - Obsidian
     - AFFiNE
     - Ollama
@@ -69,7 +69,7 @@ relationships:
   * DeepWiki: [https://deepwiki.com/lfnovo/open-notebook](https://deepwiki.com/lfnovo/open-notebook)
   * ドキュメント: [https://www.open-notebook.ai/basics](https://www.open-notebook.ai/basics)
 * **カテゴリ**: 特定用途AIアシスタント
-* **概要**: Open Notebookは、Google NotebookLMのオープンソース代替として開発されたセルフホスト型のAIリサーチ＆知識整理プラットフォームである。PDF・Webページ・動画・音声などの多様なソースをローカルまたは自社サーバー上のSurrealDBへ取り込み、OpenAI・Anthropic・Google・Ollamaなど20以上のAIプロバイダーを自由に組み合わせて根拠付きの対話やマルチスピーカーのポッドキャスト生成を行える。
+* **概要**: Open Notebookは、Gemini Notebook（旧NotebookLM）のオープンソース代替として開発されたセルフホスト型のAIリサーチ＆知識整理プラットフォームである。PDF・Webページ・動画・音声などの多様なソースをローカルまたは自社サーバー上のSurrealDBへ取り込み、OpenAI・Anthropic・Google・Ollamaなど20以上のAIプロバイダーを自由に組み合わせて根拠付きの対話やマルチスピーカーのポッドキャスト生成を行える。
 
 ## **2. 目的と主な利用シーン**
 
@@ -190,7 +190,7 @@ flowchart LR
 
 * **完全なデータ所有権とプライバシー**: セルフホストにより機密ドキュメントや研究ノートが第三者の学習データやクラウドストレージに保存される心配がなく、ローカルLLMと組み合わせれば完全オフライン環境でも運用できる。
 * **ベンダーロックインのないモデル選択**: 言語モデル・Embedding・音声認識・音声合成をそれぞれ別々のプロバイダーから組み合わせられ、コスト最適化や最新モデルへの即座の乗り換えが可能。
-* **NotebookLMを超えるポッドキャスト＆変換の柔軟性**: 2話者固定のNotebookLMに対し、1〜4人の話者・カスタムプロファイル・プロンプト変換を自由にカスタマイズでき、自動化用のフルREST APIも備える。
+* **Gemini Notebookを超えるポッドキャスト＆変換の柔軟性**: 2話者固定のGemini Notebookに対し、1〜4人の話者・カスタムプロファイル・プロンプト変換を自由にカスタマイズでき、自動化用のフルREST APIも備える。
 * **非常に活発なOSSコミュニティ**: 2026年12月時点でGitHubスター数42,700超を獲得しており、セキュリティ修正や新プロバイダー対応のリリースが高頻度で行われている。
 
 ## **7. 弱み・注意点 (Cons)**
@@ -267,7 +267,7 @@ flowchart LR
 * **調査対象**: Reddit（`r/selfhosted`, `r/LocalLLaMA`）、Product Hunt、GitHubコミュニティの議論（なお、G2、Capterra、ITreviewには2026年12月時点で登録なし）。
 * **総合評価**: 定量スコアの集計サイトへの登録はないものの、GitHubスター数42,700超およびセルフホスト系コミュニティで高い評価を獲得している。
 * **ポジティブな評価**:
-  * 「Googleのクラウドに機密資料を預けずに、NotebookLMと同等以上のリサーチ体験と音声生成をローカルで実現できる」（Reddit `r/selfhosted` より要約）
+  * 「Googleのクラウドに機密資料を預けずに、Gemini Notebookと同等以上のリサーチ体験と音声生成をローカルで実現できる」（Reddit `r/selfhosted` より要約）
   * 「タスクごとに異なるLLMプロバイダーやローカルのOllamaを自由に切り替えられる点が非常に柔軟」（Product Hunt / コミュニティより要約）
   * 「1〜4人の話者を設定できるポッドキャスト機能やカスタム変換により、単なるRAGチャット以上の価値がある」（技術コミュニティレビューより要約）
 * **ネガティブな評価 / 改善要望**:
@@ -292,7 +292,7 @@ flowchart LR
 
 ### **17.1 機能比較表 (星取表)**
 
-| 機能カテゴリ | 機能項目 | Open Notebook | NotebookLM | Obsidian | AFFiNE |
+| 機能カテゴリ | 機能項目 | Open Notebook | Gemini Notebook | Obsidian | AFFiNE |
 |:---:|:---|:---:|:---:|:---:|:---:|
 | **基本機能** | 資料に基づくRAGチャット | ◎<br><small>20+プロバイダー対応</small> | ◎<br><small>高精度グラウンディング</small> | △<br><small>プラグイン導入で対応</small> | ◯<br><small>AI BYOK対応</small> |
 | **基本機能** | ポッドキャスト・音声生成 | ◎<br><small>1〜4話者・MP3保存可</small> | ◎<br><small>高品質な音声概説</small> | ×<br><small>非対応</small> | ×<br><small>非対応</small> |
@@ -307,15 +307,15 @@ flowchart LR
 | ツール名 | 特徴 | 強み | 弱み | 選択肢となるケース |
 |---------|------|------|------|------------------|
 | **Open Notebook** | セルフホスト型AIリサーチ＆ポッドキャスト基盤 | データ主権、20+AI対応、1〜4話者ポッドキャスト、REST API | Docker等の導入手間、公式クラウド版なし | - |
-| **NotebookLM** | Google製AIリサーチアシスタント | 登録即利用の手軽さ、高精度なグラウンディング、日本語音声概説 | Googleクラウド依存、API非公開、モデル選択不可 | サーバー管理なしで手軽に高精度な資料分析・音声解説を使いたい場合 |
+| **Gemini Notebook** | Google製AIリサーチアシスタント（旧NotebookLM） | 登録即利用の手軽さ、高精度なグラウンディング、日本語音声概説 | Googleクラウド依存、API非公開、モデル選択不可 | サーバー管理なしで手軽に高精度な資料分析・音声解説を使いたい場合 |
 | **Obsidian** | ローカルMarkdown中心のナレッジベース | 高速動作、膨大なプラグイン群、グラフビュー・Bases機能 | AI機能や音声生成は標準搭載ではなく外部プラグイン依存 | テキスト執筆や長期的・構造的な個人PKM（知識管理）を重視する場合 |
 | **AFFiNE** | ドキュメントとホワイトボード統合型OSS | ローカルファースト設計、作図・カンバン・AI BYOKを一体化 | 資料横断のRAG検索やポッドキャスト生成機能は弱い | チームでの視覚的ブレストやNotion/Miro代替を求める場合 |
 
 ## **18. 総評**
 
 * **総合的な評価**:
-  * Open Notebookは、Google NotebookLMが切り開いた「ソース根拠に基づくAIリサーチと音声ブリーフィング」という体験を、完全なデータ主権とマルチモデル対応のもとで再構築した極めて完成度の高いOSSプロジェクトである。Next.js + FastAPI + SurrealDBというモダンな技術基盤と、`esperanto` / `content-core` による高い拡張性により、個人利用からAPI連携を組み込んだ業務自動化まで幅広く対応できる。
+  * Open Notebookは、Gemini Notebook（旧NotebookLM）が切り開いた「ソース根拠に基づくAIリサーチと音声ブリーフィング」という体験を、完全なデータ主権とマルチモデル対応のもとで再構築した極めて完成度の高いOSSプロジェクトである。Next.js + FastAPI + SurrealDBというモダンな技術基盤と、`esperanto` / `content-core` による高い拡張性により、個人利用からAPI連携を組み込んだ業務自動化まで幅広く対応できる。
 * **推奨されるチームやプロジェクト**:
   * 社外秘資料や未公開研究データを外部クラウドへ送信できないR&Dチーム、学術研究者、法務・コンサルティング担当者、およびOllama等のローカルLLMや最新APIモデルを自在に組み合わせてリサーチワークフローを自動化したい開発者に強く推奨できる。
 * **選択時のポイント**:
-  * 手軽さと導入ゼロを最優先する場合は **NotebookLM**、Markdownベースの長期的知識蓄積には **Obsidian**、作図を含むチームコラボレーションには **AFFiNE** が適している。一方、「機密性を守りながら多様なAIモデルとAPIでリサーチ・音声生成を自由自在に制御したい」という要件においては、Open Notebookが第一の選択肢となる。
+  * 手軽さと導入ゼロを最優先する場合は **Gemini Notebook**、Markdownベースの長期的知識蓄積には **Obsidian**、作図を含むチームコラボレーションには **AFFiNE** が適している。一方、「機密性を守りながら多様なAIモデルとAPIでリサーチ・音声生成を自由自在に制御したい」という要件においては、Open Notebookが第一の選択肢となる。

@@ -47,7 +47,7 @@ relationships:
   parent: Google Cloud
   children:
     - Google Antigravity
-    - NotebookLM
+    - Gemini Notebook
     - Code Wiki
     - Gemini Skills
     - Computer use（Gemini）

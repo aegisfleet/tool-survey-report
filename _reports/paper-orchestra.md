@@ -53,7 +53,7 @@ relationships:
     - CrewAI
     - Deep Agents
     - Google Illuminate
-    - NotebookLM
+    - Gemini Notebook
 ---
 
 # **PaperOrchestra 調査レポート**

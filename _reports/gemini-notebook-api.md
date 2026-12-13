@@ -33,7 +33,7 @@ evaluation:
     - point: 4
       reason: Webページ、YouTube動画、長文テキスト（最大50万語）の自動パース・永続インジェストをAPI1本で実行可能
     - point: 3
-      reason: Public Preview期間中は無料で利用でき、Googleアカウントの既存NotebookLM環境とシームレスに同期
+      reason: Public Preview期間中は無料で利用でき、Googleアカウントの既存Gemini Notebook環境とシームレスに同期
   minus_points:
     - point: -2
       reason: プレビュー時点ではパーソナルGoogleアカウント限定でありGoogle Workspace組織アカウントに未対応
@@ -45,7 +45,7 @@ links:
 relationships:
   parent: Gemini
   related_tools:
-    - NotebookLM
+    - Gemini Notebook
     - Gemini API CLI
     - Chrome DevTools for agents
 ---
@@ -68,7 +68,7 @@ relationships:
 ## **2. 目的と主な利用シーン**
 
 * **解決する課題**:
-  * これまでWebブラウザ上の手動操作（GUI）に限定されていたNotebookLMの情報蓄積・管理プロセスを自動化し、プログラムや外部スクリプトからの連携を可能にする。
+  * これまでWebブラウザ上の手動操作（GUI）に限定されていたGemini Notebook（旧NotebookLM）の情報蓄積・管理プロセスを自動化し、プログラムや外部スクリプトからの連携を可能にする。
   * Claude CodeやCursorなどのAIコーディングエージェントがWeb検索や調査で得た有益な情報源（技術仕様、公式ドキュメント、YouTube解説動画）を個人の永続ナレッジとしてストックする手段を提供する。
   * 自前でRAG（検索拡張生成）パイプライン（Webスクレイピング、テキスト抽出、チャンキング等）を構築・保守する労力を大幅に削減する。
 * **想定利用者**:
@@ -77,7 +77,7 @@ relationships:
   * 膨大な技術情報や論文、YouTube動画を系統的にストック・整理したいリサーチャー
 * **利用シーン**:
   * **エージェントによる自動調査ストック**: コーディングエージェントがタスク調査時に参照した公式ドキュメントやリポジトリURLを、プロジェクト専用ノートブックへ自動追加。
-  * **YouTube技術動画・Web記事のバッチ収集**: 気になった技術トピックに関する複数の動画URLや解説記事をAPI経由で一括インジェストし、後からNotebookLMのWeb画面で閲覧・学習。
+  * **YouTube技術動画・Web記事のバッチ収集**: 気になった技術トピックに関する複数の動画URLや解説記事をAPI経由で一括インジェストし、後からGemini NotebookのWeb画面で閲覧・学習。
   * **チーム・個人向け知識リポジトリのプログラム管理**: 日報、Markdown仕様書、技術メモをCI/CDやスクリプトから自動送信して最新のナレッジコンテナを維持。
 
 ### **2.1 代表的な利用フロー**
@@ -86,7 +86,7 @@ relationships:
 swimlane-beta TB
   subgraph User["ユーザー（開発者）"]
     A[調査タスクやトピックを指示]
-    G[NotebookLM Web画面で確認]
+    G[Gemini Notebook Web画面で確認]
   end
   subgraph Agent["AIコーディングエージェント"]
     B[必要なWebや動画URLを特定]
@@ -105,7 +105,7 @@ swimlane-beta TB
   F --> G
 ```
 
-* **代表的な流れ**: ユーザーがAIコーディングエージェント（Claude Code等）に調査タスクを指示すると、エージェントはリモートMCP経由でGemini Notebook APIを呼び出してノートブックを作成し、調査対象のWebページやYouTube URLをソースとして投入する。APIバックエンドが非同期にパースとインジェストを完了させ、ユーザーは蓄積されたナレッジをエージェント経由またはNotebookLMのWeb UI上で活用できる。
+* **代表的な流れ**: ユーザーがAIコーディングエージェント（Claude Code等）に調査タスクを指示すると、エージェントはリモートMCP経由でGemini Notebook APIを呼び出してノートブックを作成し、調査対象のWebページやYouTube URLをソースとして投入する。APIバックエンドが非同期にパースとインジェストを完了させ、ユーザーは蓄積されたナレッジをエージェント経由またはGemini NotebookのWeb UI上で活用できる。
 
 ## **3. 主要機能**
 
@@ -119,8 +119,8 @@ swimlane-beta TB
   * ソース登録直後は `PROCESSING` 状態となり、Google側のインジェストパイプラインが完了すると `ACTIVE`（利用可能）または `FAILED`（エラー）へ遷移。APIポーリングによる進捗追跡に対応。
 * **公式リモートMCP（Model Context Protocol）サーバー**:
   * `https://notebook.googleapis.com/mcp` にてStreamable HTTP（JSON-RPC 2.0）エンドポイントを提供。7つのMCPツール（`create_notebook`, `get_notebook`, `list_notebooks`, `update_notebook`, `create_source`, `get_source`, `list_sources`）を公開。
-* **Googleアカウント・NotebookLM（Web版）との完全同期**:
-  * APIで作成・登録したノートブックやソースは、公式Webアプリ（`https://notebooklm.google.com`）の同一アカウント画面に即時反映され、Web UIからの質問応答や音声概説（Audio Overview）の視聴が可能。
+* **Googleアカウント・Gemini Notebook（Web版）との完全同期**:
+  * APIで作成・登録したノートブックやソースは、公式Webアプリ（`https://notebook.google.com`）の同一アカウント画面に即時反映され、Web UIからの質問応答や音声概説（Audio Overview）の視聴が可能。
 * **エージェント向けクイックセットアップの提供**:
   * Claude CodeやCursor向けの自動セットアップ用プロンプトが公式ドキュメントに掲載されており、ADC（Application Default Credentials）と連携した導入を瞬時に完了可能。
 
@@ -151,7 +151,7 @@ flowchart TD
   end
 
   subgraph Storage["Google データストレージ"]
-    UserDataStore[("ユーザー別ノートブック・ソースDB<br/>(NotebookLM Web共通)")]
+    UserDataStore[("ユーザー別ノートブック・ソースDB<br/>(Gemini Notebook Web共通)")]
   end
 
   DevUser --> CodingAgent
@@ -172,7 +172,7 @@ flowchart TD
   * **クライアント層**: AIコーディングエージェント（Claude Code、Cursorなど）やPythonスクリプトからリクエストを発行。MCP経由の場合はJSON-RPC 2.0形式のツール呼び出し、通常クライアントはRESTリクエストを送信。
   * **認証・プロジェクトゲートウェイ**: Google OAuth 2.0 Bearerトークンと `x-goog-user-project` ヘッダーを検証。APIの有効化状態およびレートリミットを検査。
   * **非同期インジェストパイプライン**: Web URLやYouTube動画が投入されると、バックグラウンドワーカーがコンテンツ取得・クレンジング・字幕抽出を実行し、処理状態を `PROCESSING` から `ACTIVE` へ更新。
-  * **共有データストア**: データはGoogleアカウントのNotebookLM基盤に格納され、ブラウザからWeb版NotebookLMを開くと同期されたノートブックが閲覧できる。
+  * **共有データストア**: データはGoogleアカウントのGemini Notebook基盤に格納され、ブラウザからWeb版Gemini Notebookを開くと同期されたノートブックが閲覧できる。
 * **特筆すべき要素技術**:
   * **Model Context Protocol (MCP) 2026-07-28仕様のHTTPトランスポート**: ローカルでMCPサーバープロセスを立ち上げる必要がなく、`https://notebook.googleapis.com/mcp` に対して標準HTTP POSTを行うだけでツール実行が可能。
   * **OAuth 2.0 スコープ分離**: 読み書き権限（`https://www.googleapis.com/auth/notebook`）と読み取り専用権限（`https://www.googleapis.com/auth/notebook.readonly`）を明確に分離。
@@ -266,7 +266,7 @@ flowchart TD
   * 開発者が自前でスクレイピングやYouTube字幕APIの認証・抽出ロジックを実装することなく、URLを投げるだけでクリーンなテキストとしてインジェストされる。
 * **長文ドキュメント（最大50万語）の受け入れ能力**:
   * プレーンテキストやMarkdownソースは1ソースあたり最大50万語（約1MBインライン）まで受け入れ可能で、巨大なコードベースや仕様書も一括投入できる。
-* **NotebookLM Web環境とのシームレスな同期**:
+* **Gemini Notebook Web環境とのシームレスな同期**:
   * APIから自動投入したソースを、後からGoogle公式の美しいWeb UIで閲覧したり、話題の「音声概説（ポッドキャスト風要約）」をワンクリックで生成させたりするハイブリッド運用が可能。
 * **Public Preview期間中の完全無料提供**:
   * プレビュー期間中はAPI利用料が無料であり、手軽にプロトタイピングやエージェント連携ワークフローを検証できる。
@@ -309,7 +309,7 @@ Gemini Notebook APIは、Public Preview（プレビュー期間中）は**完全
 * **主なユースケース**:
   * **自律型エージェントのリサーチ成果蓄積**: 自律型AIエージェントがタスク遂行中に巡回した有益なURLやGitHubドキュメントをGemini Notebook API経由でプロジェクト用ノートブックに自動アーカイブ。
   * **Cursor / Claude Codeと連動した開発支援ナレッジ構築**: 開発者が「このライブラリのドキュメントをノートブックに保存しておいて」とエージェントに指示するだけで、MCPツールが自動インジェストを実行。
-  * **動画学習・セミナー情報の集約**: カンファレンス動画やテック系YouTubeチャンネルのURLリストをスクリプトで一括登録し、移動中にNotebookLMで音声解説を聞く個人学習ワークフロー。
+  * **動画学習・セミナー情報の集約**: カンファレンス動画やテック系YouTubeチャンネルのURLリストをスクリプトで一括登録し、移動中にGemini Notebookで音声解説を聞く個人学習ワークフロー。
 * **対象業界**:
   * ソフトウェア・ITサービス、研究機関・学術分野、個人開発者・テクニカルライター
 
@@ -332,7 +332,7 @@ Gemini Notebook APIは、Public Preview（プレビュー期間中）は**完全
   * リモートMCPサーバー（`https://notebook.googleapis.com/mcp`）
 * **外部サービス連携**:
   * **MCPクライアント**: Claude Code、Cursor、Windsurf、その他Model Context Protocol対応のIDE・エージェント基盤。
-  * **Googleエコシステム**: NotebookLM（Web版）、YouTube（動画・字幕連携）、Google Cloud Project（IAM・ADC統合）。
+  * **Googleエコシステム**: Gemini Notebook（Web版）、YouTube（動画・字幕連携）、Google Cloud Project（IAM・ADC統合）。
   * **外部Web**: 公開HTTPSプロトコル対応のWebサイト全般（ログイン壁・ペイウォールのないページ）。
 
 ### **11.2 技術スタックとの相性**
@@ -383,7 +383,7 @@ Gemini Notebook APIは、Public Preview（プレビュー期間中）は**完全
 * **調査対象**: Google Issue Tracker、X (Twitter)、Reddit (r/Bard, r/ClaudeAI)、各種開発者コミュニティ
 * **総合評価**: 4.2 / 5.0（Public Preview版としての高い期待値と完成度）
 * **ポジティブな評価**:
-  * 「Claude CodeやCursorから直接NotebookLMにナレッジを投げ込めるのが圧倒的に便利。自前でRAGを組む必要がなくなった」
+  * 「Claude CodeやCursorから直接Gemini Notebookにナレッジを投げ込めるのが圧倒的に便利。自前でRAGを組む必要がなくなった」
   * 「リモートMCPサーバーがGoogle公式からStreamable HTTPで提供されたのが素晴らしい。ローカルでNodeサーバーを立ち上げる手間がない」
   * 「YouTubeのURLを渡すだけで字幕を自動パースしてくれるのが強力で、動画教材のアーカイブが爆速になった」
 * **ネガティブな評価 / 改善要望**:
@@ -405,7 +405,7 @@ Gemini Notebook APIは、Public Preview（プレビュー期間中）は**完全
 
 ### **17.1 機能比較表 (星取表)**
 
-| 機能カテゴリ | 機能項目 | Gemini Notebook API | NotebookLM (Web版) | OpenAI Vector Stores API | Mem0 |
+| 機能カテゴリ | 機能項目 | Gemini Notebook API | Gemini Notebook (Web版) | OpenAI Vector Stores API | Mem0 |
 |:---:|:---|:---:|:---:|:---:|:---:|
 | **インターフェース** | プログラムAPI提供 | ◎<br><small>REST & リモートMCP</small> | ×<br><small>Web UIのみ</small> | ◎<br><small>REST API & SDK</small> | ◎<br><small>Python / REST API</small> |
 | **エージェント統合** | MCPネイティブ対応 | ◎<br><small>Google公式リモートMCP</small> | ×<br><small>非対応</small> | △<br><small>コミュニティ実装</small> | ◯<br><small>公式MCPサーバーあり</small> |
@@ -413,25 +413,25 @@ Gemini Notebook APIは、Public Preview（プレビュー期間中）は**完全
 | **ライフサイクル** | ノート/ソース削除 | ×<br><small>ロードマップ予定</small> | ◎<br><small>UIから削除可能</small> | ◎<br><small>完全なCRUD対応</small> | ◎<br><small>削除・更新対応</small> |
 | **出力生成** | Q&A / 要約のAPI取得 | △<br><small>ロードマップ予定</small> | ◎<br><small>UI上でチャット・音声生成</small> | ◎<br><small>Assistants APIで回答取得</small> | ◎<br><small>コンテキスト検索可能</small> |
 | **料金・制限** | 無料枠・プレビュー | ◎<br><small>プレビュー中完全無料</small> | ◎<br><small>無料枠あり</small> | △<br><small>ストレージ・トークン従量課金</small> | ◯<br><small>無料枠＋SaaS課金</small> |
-| **UI連携** | 公式Webアプリ同期 | ◎<br><small>NotebookLMと完全同期</small> | ◎<br><small>本体</small> | ×<br><small>管理画面のみ</small> | △<br><small>ダッシュボードあり</small> |
+| **UI連携** | 公式Webアプリ同期 | ◎<br><small>Gemini Notebookと完全同期</small> | ◎<br><small>本体</small> | ×<br><small>管理画面のみ</small> | △<br><small>ダッシュボードあり</small> |
 
 ### **17.2 詳細比較**
 
 | ツール名 | 特徴 | 強み | 弱み | 選択肢となるケース |
 |---------|------|------|------|------------------|
-| **Gemini Notebook API** | Google公式のノートブック管理＆リモートMCPサーバー | URLを投げるだけのWeb/YouTube自動パース、Web版NotebookLMとの完全同期 | 削除APIや情報取得APIが未提供、Workspaceアカウント未対応 | AIエージェントからNotebookLMに自動で知識を蓄積したい場合 |
-| **NotebookLM (Web版)** | 高度なグラウンディングAIリサーチアシスタント | 洗練されたUI、音声概説（ポッドキャスト生成）、手動での柔軟な整理 | プログラムからのバッチ処理やエージェント直結が不可 | 人間が主導して論文や資料を精読・整理し音声で学びたい場合 |
+| **Gemini Notebook API** | Google公式のノートブック管理＆リモートMCPサーバー | URLを投げるだけのWeb/YouTube自動パース、Web版Gemini Notebookとの完全同期 | 削除APIや情報取得APIが未提供、Workspaceアカウント未対応 | AIエージェントからGemini Notebookに自動で知識を蓄積したい場合 |
+| **Gemini Notebook (Web版)** | 高度なグラウンディングAIリサーチアシスタント | 洗練されたUI、音声概説（ポッドキャスト生成）、手動での柔軟な整理 | プログラムからのバッチ処理やエージェント直結が不可 | 人間が主導して論文や資料を精読・整理し音声で学びたい場合 |
 | **OpenAI Vector Stores** | Assistants APIに統合されたベクトル検索エンジン | ファイル削除やベクトル検索、Q&A回答生成がAPIで完結 | WebやYouTubeの自動パース機能がなく自前前処理が必要 | アプリ内に完全なQ&AチャットやRAG検索ロジックを組み込みたい場合 |
 | **Mem0** | AIエージェント向けの長期記憶・パーソナライズ基盤 | ユーザーごとの嗜好や記憶の継続的学習・抽出 | ドキュメント全体の構造化保持や音声化には不向き | チャットボットやエージェントに対話履歴・個人設定を記憶させたい場合 |
 
 ## **18. 総評**
 
 * **総合的な評価**:
-  * Gemini Notebook APIは、大ヒットとなった「NotebookLM」の知識収集・グラウンディング基盤を外部のAIエージェントや開発環境に開放する画期的なAPI基盤である。特筆すべきは公式リモートMCPサーバーの標準提供であり、Claude CodeやCursorなどの主要コーディング環境から設定のみで即座に知識蓄積を行える点は、開発者の日常業務に直結する大きな価値を持つ。
+  * Gemini Notebook APIは、「Gemini Notebook（旧NotebookLM）」の知識収集・グラウンディング基盤を外部のAIエージェントや開発環境に開放する画期的なAPI基盤である。特筆すべきは公式リモートMCPサーバーの標準提供であり、Claude CodeやCursorなどの主要コーディング環境から設定のみで即座に知識蓄積を行える点は、開発者の日常業務に直結する大きな価値を持つ。
   * 現状はPublic Previewであり、削除エンドポイントの欠如やWorkspaceアカウントの制限、ノートブックからの回答取得APIの未実装など未完成な部分を残すものの、ロードマップに明記された機能群が実装されれば、エージェント時代のデファクトなナレッジバックエンドとなるポテンシャルを秘めている。
 * **推奨されるチームやプロジェクト**:
   * CursorやClaude Codeをフル活用して日常的に技術調査を行うソフトウェアエンジニア
-  * Web上の膨大なドキュメントやYouTube動画を構造化してNotebookLMにまとめたいリサーチャー
+  * Web上の膨大なドキュメントやYouTube動画を構造化してGemini Notebookにまとめたいリサーチャー
   * 自律型リサーチエージェントを開発し、収集データの永続化先を探している開発チーム
 * **選択時のポイント**:
-  * 既存のRAGソリューション（OpenAI Vector StoresやPinecone等）とは異なり、「Web版NotebookLMとデータが同期する」点が最大の特徴である。AIエージェントに自動収集させたナレッジを、後から人間がWeb画面で美しく閲覧・検証したり、音声解説で聴きたい場合には唯一無二の選択肢となる。
+  * 既存のRAGソリューション（OpenAI Vector StoresやPinecone等）とは異なり、「Web版Gemini Notebookとデータが同期する」点が最大の特徴である。AIエージェントに自動収集させたナレッジを、後から人間がWeb画面で美しく閲覧・検証したり、音声解説で聴きたい場合には唯一無二の選択肢となる。

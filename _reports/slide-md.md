@@ -57,7 +57,7 @@ relationships:
 * **関連リンク**:
   * GitHub: [https://github.com/sho-ai-magic/slide.md](https://github.com/sho-ai-magic/slide.md)
 * **カテゴリ**: デザインツール
-* **概要**: AI（Claude Design、NotebookLM、Google Slides等）にスライドを生成させる際の、デザイン指示（色、フォント、レイアウト等）を「設計書ファイル」として一度定義し、使い回すためのフォーマット。Claude Code用のスキルパッケージも提供されている。
+* **概要**: AI（Claude Design、Gemini Notebook（旧NotebookLM）、Google Slides等）にスライドを生成させる際の、デザイン指示（色、フォント、レイアウト等）を「設計書ファイル」として一度定義し、使い回すためのフォーマット。Claude Code用のスキルパッケージも提供されている。
 
 ## **2. 目的と主な利用シーン**
 
@@ -144,7 +144,7 @@ relationships:
 * **外部サービス連携**:
   * **Claude Code**: スキルとして統合して利用可能。
   * **Claude Design**: 最終的なスライド生成の推奨ツールとして連携が想定されている。
-  * **NotebookLM / Google Slides**: その他の生成AI・プレゼンツールとも設計書（Markdown）を介して連携可能。
+  * **Gemini Notebook / Google Slides**: その他の生成AI・プレゼンツールとも設計書（Markdown）を介して連携可能。
 
 ### **10.2 技術スタックとの相性**
 

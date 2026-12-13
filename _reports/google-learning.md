@@ -42,7 +42,7 @@ links:
   documentation: https://learning.google/
 relationships:
   children:
-    - NotebookLM
+    - Gemini Notebook
   related_tools:
     - Google Cloud
     - Gemini

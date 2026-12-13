@@ -109,7 +109,7 @@ swimlane-beta TB
 
 ## **3. 主要機能**
 
-* **ビルトインサイトアダプター**: Twitter/X、Reddit、Hacker News、LinkedIn、YouTube、Claude、Gemini、NotebookLM、Amazon、Bilibili、知乎（Zhihu）、小紅書（Xiaohongshu）など多数のWebサービス向けに事前定義されたコマンドを提供し、1コマンドで構造化データを取得・操作可能。
+* **ビルトインサイトアダプター**: Twitter/X、Reddit、Hacker News、LinkedIn、YouTube、Claude、Gemini、Gemini Notebook（旧NotebookLM）、Amazon、Bilibili、知乎（Zhihu）、小紅書（Xiaohongshu）など多数のWebサービス向けに事前定義されたコマンドを提供し、1コマンドで構造化データを取得・操作可能。
 * **汎用ブラウザプリミティブ（`opencli browser`）**: アダプターが存在しない任意のWebサイトに対しても、`open`、`state`、`click`、`type`、`fill`、`select`、`keys`、`wait`、`extract`、`screenshot`、`network` などのプリミティブで「観察 → 操作 → 観察」のループを実行可能。
 * **Chromeログインセッションのリアルタイム再利用**: Browser Bridge拡張機能を通じてローカルChromeのCookie・認証状態をそのまま利用するため、APIキー発行や認証ファイルの保存なしでログイン必須サイトを操作可能。マルチプロファイル（`opencli profile`）の切り替えにも対応。
 * **AIエージェント向けスキル統合**: `npx skills add jackwener/opencli` により、`opencli-browser`（汎用操作）、`opencli-adapter-author`（アダプター自動作成）、`opencli-autofix`（破損アダプター修復）、`opencli-usage`（コマンド参照）の各スキルをClaude CodeやCursorへ導入可能。
@@ -241,7 +241,7 @@ flowchart LR
 * **API / SDK**: Node.js / TypeScript向けのプログラマブルエクスポート（`@jackwener/opencli/registry`, `pipeline`, `browser/cdp`, `browser/page` 等）およびCLIのJSON出力契約（`{"ok": true, "data": ...}`）を提供。
 * **外部サービス連携**:
   * **AIコーディングエージェント**: Claude Code、Cursor、OpenClaw等（`skills` パッケージ経由で統合）
-  * **ビルトイン対応プラットフォーム**: Twitter/X、Reddit、Hacker News、LinkedIn、YouTube、Amazon、Upwork、Claude、Gemini、NotebookLM、Midjourney、Bilibili、知乎、小紅書、豆瓣、Pixiv等
+  * **ビルトイン対応プラットフォーム**: Twitter/X、Reddit、Hacker News、LinkedIn、YouTube、Amazon、Upwork、Claude、Gemini、Gemini Notebook、Midjourney、Bilibili、知乎、小紅書、豆瓣、Pixiv等
   * **コミュニティプラグイン**: Albato、GitHub Trending、高徳地図（Amap）、Taobao、VK、X Article Publisher等
   * **メディア処理**: `yt-dlp`（動画ダウンロード連携）
 
