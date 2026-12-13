@@ -51,6 +51,7 @@ relationships:
     - Claude Code
     - OpenHands
     - Symphony
+    - DSH Go
 ---
 
 # **dsh-superagent-prototype 調査レポート**

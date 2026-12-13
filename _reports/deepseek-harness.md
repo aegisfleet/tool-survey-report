@@ -46,6 +46,7 @@ relationships:
   parent: DeepSeek
   children:
     - dsh-superagent-prototype
+    - DSH Go
   related_tools:
     - OpenHands
     - Devin

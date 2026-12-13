@@ -57,6 +57,7 @@ relationships:
     - agent-desktop
     - Claude Code
     - Hermes Agent
+    - DSH Go
 ---
 
 # **Phone Harness 調査レポート**
