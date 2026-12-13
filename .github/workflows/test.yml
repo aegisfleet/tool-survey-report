@@ -19,6 +19,7 @@ on:
       - 'pyproject.toml'
       - 'uv.lock'
       - '.github/workflows/test.yml'
+      - '.github/workflows/scripts/auto-merge.js'
   pull_request:
     branches: [main]
     paths:
@@ -35,6 +36,7 @@ on:
       - 'pyproject.toml'
       - 'uv.lock'
       - '.github/workflows/test.yml'
+      - '.github/workflows/scripts/auto-merge.js'
 
 jobs:
   python-tests:
@@ -43,6 +45,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
@@ -69,6 +73,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -91,6 +97,7 @@ jobs:
           node tests/js/test_trending_logic.js
           node tests/js/test_report_video.js
           node tests/js/test_workflow_security.js
+          node tests/js/test_auto_merge_security.js
 
       - name: Run frontend quality checks
         run: pnpm run lint:frontend

@@ -260,6 +260,99 @@ ${detail}
 }
 
 /**
+ * Scans Markdown body (excluding YAML frontmatter and code blocks/spans) for
+ * dangerous raw HTML tags, inline event handlers, or scriptable URI schemes.
+ * Allows benign formatting tags such as <br>, <small>, <details>, and <summary>.
+ * @param {string} content Markdown file content
+ * @returns {Array<string>} List of detected security issues
+ */
+function findDangerousHtmlIssues(content) {
+  let body = content;
+  if (body.startsWith('---\n') || body.startsWith('---\r\n')) {
+    const startOffset = body.startsWith('---\r\n') ? 5 : 4;
+    const { index, length } = findFrontmatterEndMarker(body, startOffset);
+    if (index !== -1) {
+      body = body.substring(index + length);
+    }
+  }
+
+  // Strip fenced code blocks and inline code spans so code examples are not flagged
+  const stripped = body
+    .replace(/^[ \t]*```[\s\S]*?^[ \t]*```[ \t]*$/gm, '')
+    .replace(/^[ \t]*~~~[\s\S]*?^[ \t]*~~~[ \t]*$/gm, '')
+    .replace(/`[^`\n]+`/g, '');
+
+  const issues = new Set();
+
+  const dangerousTagRe = /<\s*(script|iframe|object|embed|applet|form|input|button|textarea|select|svg|math|style|link|meta|base|frame|frameset)(?=[\s/>])/gi;
+  let match;
+  while ((match = dangerousTagRe.exec(stripped)) !== null) {
+    issues.add(`禁止されたHTMLタグ: <${match[1].toLowerCase()}>`);
+  }
+
+  const eventHandlerRe = /<[a-zA-Z][^>]*\b(on[a-z]+)\s*=/gi;
+  while ((match = eventHandlerRe.exec(stripped)) !== null) {
+    issues.add(`インラインイベントハンドラ属性: ${match[1].toLowerCase()}=`);
+  }
+
+  const dangerousAttrUriRe = /(?:href|src|action|formaction|data|poster)\s*=\s*["']?\s*(javascript|vbscript|data\s*:\s*text\/html)\s*:/gi;
+  while ((match = dangerousAttrUriRe.exec(stripped)) !== null) {
+    issues.add(`危険なURIスキーム: ${match[1].toLowerCase().replace(/\s+/g, '')}:`);
+  }
+
+  const dangerousMdUriRe = /\]\(\s*(javascript|vbscript|data\s*:\s*text\/html)\s*:/gi;
+  while ((match = dangerousMdUriRe.exec(stripped)) !== null) {
+    issues.add(`危険なMarkdownリンクURIスキーム: ${match[1].toLowerCase().replace(/\s+/g, '')}:`);
+  }
+
+  return Array.from(issues);
+}
+
+/**
+ * Validates that modified Markdown files do not contain dangerous raw HTML or scriptable URIs.
+ * @param {Array<string>} files List of changed files in the PR
+ * @param {string} owner Repo owner
+ * @param {string} repo Repo name
+ * @param {number} prNumber PR number
+ * @param {object} github GitHub Octokit client
+ * @param {object} core GitHub Actions Core helper
+ */
+async function validateSafeHtml(files, owner, repo, prNumber, github, core) {
+  const mdFiles = files.filter(f => f.endsWith('.md') && fs.existsSync(getPath(f)));
+  if (mdFiles.length === 0) {
+    return;
+  }
+
+  core.info(`Validating safe HTML in ${mdFiles.length} Markdown file(s)...`);
+  const failedFiles = [];
+
+  for (const file of mdFiles) {
+    const content = fs.readFileSync(getPath(file), 'utf8');
+    const issues = findDangerousHtmlIssues(content);
+    if (issues.length > 0) {
+      failedFiles.push({ file, issues });
+    } else {
+      core.info(`  ✅ Safe HTML check OK: ${file}`);
+    }
+  }
+
+  if (failedFiles.length > 0) {
+    const detailsText = failedFiles
+      .map(({ file, issues }) => `### ${file}\n${issues.map(i => `- ${i}`).join('\n')}`)
+      .join('\n\n');
+    const errorMsg = `❌ 危険な生HTML/スクリプト検証エラー\n\n${detailsText}`;
+    core.error(errorMsg);
+    await github.rest.issues.createComment({
+      owner,
+      repo,
+      issue_number: prNumber,
+      body: `${errorMsg}\n\n自動マージを中止しました。危険なHTMLタグ・イベントハンドラ・スクリプトURIを除去してください。`
+    });
+    throw new Error(`Safe HTML validation failed for: ${failedFiles.map(f => f.file).join(', ')}`);
+  }
+}
+
+/**
  * Automatically fixes YAML formatting in frontmatter and pushes the changes.
  * @param {string} owner Repo owner
  * @param {string} repo Repo name
@@ -299,7 +392,17 @@ async function autoFixYamlFormat(owner, repo, prNumber, github, core, pr) {
     if (status.trim().length > 0) {
       execSync('git commit -m "Auto-fix YAML formatting in frontmatter [skip ci]"', cwd);
       const headBranch = pr.head.ref;
-      execFileSync('git', ['push', 'origin', `HEAD:${headBranch}`], cwd);
+      const ghToken = process.env.GH_TOKEN;
+      if (ghToken) {
+        const basicAuth = Buffer.from(`x-access-token:${ghToken}`).toString('base64');
+        execFileSync(
+          'git',
+          ['-c', `http.https://github.com/.extraheader=AUTHORIZATION: basic ${basicAuth}`, 'push', 'origin', `HEAD:${headBranch}`],
+          cwd
+        );
+      } else {
+        execFileSync('git', ['push', 'origin', `HEAD:${headBranch}`], cwd);
+      }
 
       core.info('Changes have been pushed. Waiting 3 seconds for GitHub to update PR state...');
       await new Promise(resolve => setTimeout(resolve, 3000));
@@ -389,6 +492,9 @@ module.exports = async ({ github, context, core }) => {
   // 2.5. Validate Mermaid syntax of Markdown files
   await validateMermaidSyntax(files, owner, repo, prNumber, github, core);
 
+  // 2.6. Validate safe HTML (block <script>, event handlers, javascript: URIs outside code blocks)
+  await validateSafeHtml(files, owner, repo, prNumber, github, core);
+
   // 3. Format fixing if required
   if (needsFix) {
     await autoFixYamlFormat(owner, repo, prNumber, github, core, pr);
@@ -472,3 +578,5 @@ module.exports = async ({ github, context, core }) => {
     throw err;
   }
 };
+
+module.exports.findDangerousHtmlIssues = findDangerousHtmlIssues;
