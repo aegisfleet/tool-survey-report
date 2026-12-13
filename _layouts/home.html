@@ -44,11 +44,13 @@ layout: default
             <span>レポート一覧</span>
             <span class="hero-shortcut-count">{{ site.reports.size }}</span>
           </a>
-          {%- if site.data.youtube_videos and site.data.youtube_videos.landscape.size > 0 -%}
+          {%- if site.data.youtube_videos -%}
+          {%- if site.data.youtube_videos.landscape.size > 0 or site.data.youtube_videos.shorts.size > 0 -%}
           <a href="#youtube-videos-section" class="hero-shortcut-btn hero-shortcut-videos">
             <span class="hero-shortcut-emoji" aria-hidden="true">🎬</span>
             <span>解説動画</span>
           </a>
+          {%- endif -%}
           {%- endif -%}
           <a href="#daily-trends" class="hero-shortcut-btn hero-shortcut-trends">
             <span class="hero-shortcut-emoji" aria-hidden="true">📈</span>
@@ -417,7 +419,12 @@ layout: default
     </section>
 
     {%- assign yt_data = site.data.youtube_videos -%}
-    {%- if yt_data and (yt_data.landscape.size > 0 or yt_data.shorts.size > 0) -%}
+    {%- if yt_data -%}
+    {%- if yt_data.landscape.size > 0 or yt_data.shorts.size > 0 -%}
+    {%- assign yt_has_landscape = false -%}
+    {%- if yt_data.landscape.size > 0 -%}{%- assign yt_has_landscape = true -%}{%- endif -%}
+    {%- assign yt_initial_playlist_url = yt_data.shorts_playlist_url -%}
+    {%- if yt_has_landscape -%}{%- assign yt_initial_playlist_url = yt_data.landscape_playlist_url -%}{%- endif -%}
     <!-- 新着解説動画（YouTube再生リスト連動） -->
     <section class="youtube-videos-section" id="youtube-videos-section" aria-labelledby="youtube-videos-title">
       <div class="youtube-videos-header">
@@ -454,7 +461,7 @@ layout: default
           </div>
           {%- endif -%}
           <a
-            href="{{ yt_data.landscape_playlist_url | default: 'https://www.youtube.com/@pochitools' | escape }}"
+            href="{{ yt_initial_playlist_url | default: 'https://www.youtube.com/@pochitools' | escape }}"
             target="_blank"
             rel="noopener noreferrer"
             class="youtube-playlist-link"
@@ -473,9 +480,10 @@ layout: default
       {%- endif -%}
 
       {%- if yt_data.shorts.size > 0 -%}
-      {% include youtube-video-grid.html videos=yt_data.shorts panel="shorts" hidden=true %}
+      {% include youtube-video-grid.html videos=yt_data.shorts panel="shorts" hidden=yt_has_landscape %}
       {%- endif -%}
     </section>
+    {%- endif -%}
     {%- endif -%}
 
     <!-- トレンドレポート -->

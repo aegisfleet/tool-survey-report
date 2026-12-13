@@ -2437,7 +2437,7 @@
         transition: background-color 0.2s ease, color 0.2s ease;
 
         &.is-active {
-            background: $primary-color;
+            background: #c2410c;
             color: #ffffff;
         }
     }
@@ -2585,7 +2585,7 @@
         position: absolute;
         top: 0;
         right: 0;
-        background: $primary-color;
+        background: #c2410c;
         color: #ffffff;
         padding: 3px 10px;
         font-size: 0.68rem;

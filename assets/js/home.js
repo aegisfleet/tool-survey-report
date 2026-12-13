@@ -1951,6 +1951,16 @@ function setupBlueskySection() {
   });
 }
 
+function restoreYoutubePanelStages(panel, savedStages) {
+  const stages = panel.querySelectorAll('[data-yt-stage]');
+  stages.forEach((stage) => {
+    const originalNodes = savedStages.get(stage);
+    if (!originalNodes) return;
+    stage.replaceChildren(...originalNodes);
+    savedStages.delete(stage);
+  });
+}
+
 function initYoutubeVideosSection() {
   const section = document.getElementById('youtube-videos-section');
   if (!section) return;
@@ -1958,6 +1968,7 @@ function initYoutubeVideosSection() {
   const tabs = section.querySelectorAll('[data-yt-tab]');
   const panels = section.querySelectorAll('[data-yt-panel]');
   const playlistLink = document.getElementById('youtube-playlist-link');
+  const savedStages = new WeakMap();
 
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
@@ -1968,7 +1979,11 @@ function initYoutubeVideosSection() {
         btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
       });
       panels.forEach((panel) => {
-        panel.hidden = panel.dataset.ytPanel !== mode;
+        const shouldHide = panel.dataset.ytPanel !== mode;
+        if (shouldHide) {
+          restoreYoutubePanelStages(panel, savedStages);
+        }
+        panel.hidden = shouldHide;
       });
       if (playlistLink && tab.dataset.playlistUrl) {
         playlistLink.href = tab.dataset.playlistUrl;
@@ -1984,6 +1999,10 @@ function initYoutubeVideosSection() {
     const videoId = stage?.dataset.videoId;
     if (!stage || !videoId || !/^[A-Za-z0-9_-]{6,20}$/.test(videoId)) return;
 
+    if (!savedStages.has(stage)) {
+      savedStages.set(stage, Array.from(stage.childNodes));
+    }
+
     const iframe = document.createElement('iframe');
     iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
     iframe.title = stage.dataset.videoTitle || 'YouTube video player';
@@ -1991,8 +2010,7 @@ function initYoutubeVideosSection() {
       'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
     iframe.allowFullscreen = true;
 
-    stage.innerHTML = '';
-    stage.appendChild(iframe);
+    stage.replaceChildren(iframe);
   });
 }
 
