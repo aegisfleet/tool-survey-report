@@ -45,6 +45,7 @@ relationships:
     - ChatGPT
     - Microsoft 365 Copilot
     - Gemini
+    - Muse
 ---
 
 # **Agent i 調査レポート**

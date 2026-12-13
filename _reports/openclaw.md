@@ -54,6 +54,7 @@ relationships:
     - Hermes WebUI
     - Hermes Agent
     - Orkas
+    - Muse
 ---
 
 # **OpenClaw 調査レポート**
