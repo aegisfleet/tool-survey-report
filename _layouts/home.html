@@ -44,6 +44,12 @@ layout: default
             <span>レポート一覧</span>
             <span class="hero-shortcut-count">{{ site.reports.size }}</span>
           </a>
+          {%- if site.data.youtube_videos and site.data.youtube_videos.landscape.size > 0 -%}
+          <a href="#youtube-videos-section" class="hero-shortcut-btn hero-shortcut-videos">
+            <span class="hero-shortcut-emoji" aria-hidden="true">🎬</span>
+            <span>解説動画</span>
+          </a>
+          {%- endif -%}
           <a href="#daily-trends" class="hero-shortcut-btn hero-shortcut-trends">
             <span class="hero-shortcut-emoji" aria-hidden="true">📈</span>
             <span>最新トレンド</span>
@@ -409,6 +415,172 @@ layout: default
         </button>
       </div>
     </section>
+
+    {%- assign yt_data = site.data.youtube_videos -%}
+    {%- if yt_data and (yt_data.landscape.size > 0 or yt_data.shorts.size > 0) -%}
+    <!-- 新着解説動画（YouTube再生リスト連動） -->
+    <section class="youtube-videos-section" id="youtube-videos-section" aria-labelledby="youtube-videos-title">
+      <div class="youtube-videos-header">
+        <div class="section-heading-with-icon">
+          <div class="section-icon-box" aria-hidden="true">🎬</div>
+          <div>
+            <h2 id="youtube-videos-title">新着解説動画</h2>
+            <p class="youtube-videos-desc">YouTubeチャンネルで公開中のAI・開発ツール解説（公開順）</p>
+          </div>
+        </div>
+        <div class="youtube-videos-actions">
+          {%- if yt_data.landscape.size > 0 and yt_data.shorts.size > 0 -%}
+          <div class="youtube-format-tabs" role="tablist" aria-label="動画フォーマット切替">
+            <button
+              type="button"
+              class="youtube-format-tab is-active"
+              role="tab"
+              aria-selected="true"
+              data-yt-tab="landscape"
+              data-playlist-url="{{ yt_data.landscape_playlist_url | escape }}"
+            >
+              本編 (16:9)
+            </button>
+            <button
+              type="button"
+              class="youtube-format-tab"
+              role="tab"
+              aria-selected="false"
+              data-yt-tab="shorts"
+              data-playlist-url="{{ yt_data.shorts_playlist_url | escape }}"
+            >
+              Shorts (9:16)
+            </button>
+          </div>
+          {%- endif -%}
+          <a
+            href="{{ yt_data.landscape_playlist_url | default: 'https://www.youtube.com/@pochitools' | escape }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="youtube-playlist-link"
+            id="youtube-playlist-link"
+          >
+            <span>再生リストを見る</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      {%- if yt_data.landscape.size > 0 -%}
+      <div class="youtube-videos-grid" data-yt-panel="landscape">
+        {%- for video in yt_data.landscape limit: 6 -%}
+        {%- assign matched_report = nil -%}
+        {%- for rep in site.reports -%}
+          {%- if rep.videos.youtube contains video.id or rep.videos.youtube_shorts contains video.id -%}
+            {%- assign matched_report = rep -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+        <article class="youtube-video-card">
+          <div class="youtube-thumb-stage" data-yt-stage data-video-id="{{ video.id | escape }}" data-video-title="{{ video.title | escape }}">
+            <button type="button" class="youtube-thumb-btn" aria-label="{{ video.title | escape }} を再生">
+              <img
+                src="{{ video.thumbnail | escape }}"
+                alt="{{ video.title | escape }}"
+                class="youtube-thumb-img"
+                loading="lazy"
+                decoding="async"
+                width="480"
+                height="270"
+              >
+              <span class="youtube-thumb-scrim" aria-hidden="true"></span>
+              <span class="youtube-play-badge" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                </svg>
+              </span>
+            </button>
+            {%- if forloop.first -%}
+            <span class="youtube-badge-new">NEW</span>
+            {%- endif -%}
+          </div>
+          <div class="youtube-card-body">
+            <div class="youtube-card-meta">
+              <time class="youtube-card-date" datetime="{{ video.published | escape }}">{{ video.published_date }}</time>
+            </div>
+            <h3 class="youtube-card-title">
+              <a href="{{ video.url | escape }}" target="_blank" rel="noopener noreferrer">{{ video.title | escape }}</a>
+            </h3>
+            <div class="youtube-card-footer">
+              <a href="{{ video.url | escape }}" target="_blank" rel="noopener noreferrer" class="youtube-watch-link">
+                <span>YouTubeで見る</span>
+              </a>
+              {%- if matched_report -%}
+              <a href="{{ matched_report.url | relative_url }}" class="youtube-report-link">
+                <span>📄 レポートを読む →</span>
+              </a>
+              {%- endif -%}
+            </div>
+          </div>
+        </article>
+        {%- endfor -%}
+      </div>
+      {%- endif -%}
+
+      {%- if yt_data.shorts.size > 0 -%}
+      <div class="youtube-videos-grid" data-yt-panel="shorts" hidden>
+        {%- for video in yt_data.shorts limit: 6 -%}
+        {%- assign matched_report = nil -%}
+        {%- for rep in site.reports -%}
+          {%- if rep.videos.youtube contains video.id or rep.videos.youtube_shorts contains video.id -%}
+            {%- assign matched_report = rep -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+        <article class="youtube-video-card">
+          <div class="youtube-thumb-stage" data-yt-stage data-video-id="{{ video.id | escape }}" data-video-title="{{ video.title | escape }}">
+            <button type="button" class="youtube-thumb-btn" aria-label="{{ video.title | escape }} を再生">
+              <img
+                src="{{ video.thumbnail | escape }}"
+                alt="{{ video.title | escape }}"
+                class="youtube-thumb-img"
+                loading="lazy"
+                decoding="async"
+                width="480"
+                height="270"
+              >
+              <span class="youtube-thumb-scrim" aria-hidden="true"></span>
+              <span class="youtube-play-badge" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                </svg>
+              </span>
+            </button>
+            {%- if forloop.first -%}
+            <span class="youtube-badge-new">NEW</span>
+            {%- endif -%}
+          </div>
+          <div class="youtube-card-body">
+            <div class="youtube-card-meta">
+              <time class="youtube-card-date" datetime="{{ video.published | escape }}">{{ video.published_date }}</time>
+            </div>
+            <h3 class="youtube-card-title">
+              <a href="{{ video.url | escape }}" target="_blank" rel="noopener noreferrer">{{ video.title | escape }}</a>
+            </h3>
+            <div class="youtube-card-footer">
+              <a href="{{ video.url | escape }}" target="_blank" rel="noopener noreferrer" class="youtube-watch-link">
+                <span>YouTubeで見る</span>
+              </a>
+              {%- if matched_report -%}
+              <a href="{{ matched_report.url | relative_url }}" class="youtube-report-link">
+                <span>📄 レポートを読む →</span>
+              </a>
+              {%- endif -%}
+            </div>
+          </div>
+        </article>
+        {%- endfor -%}
+      </div>
+      {%- endif -%}
+    </section>
+    {%- endif -%}
 
     <!-- トレンドレポート -->
     <section class="daily-trends" id="daily-trends">

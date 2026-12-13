@@ -1,0 +1,97 @@
+{
+  "updated_at": "2026-12-13T22:42:11.732808+09:00",
+  "landscape_playlist_url": "https://www.youtube.com/playlist?list=PLXVgReDnqtlg",
+  "shorts_playlist_url": "https://www.youtube.com/playlist?list=PLN_9hnY8ZxHs",
+  "landscape": [
+    {
+      "id": "ViS8MQfVlQs",
+      "title": "【ツール解説】Open Notebook｜Gemini NotebookのOSS代替・完全ローカル対応",
+      "url": "https://youtu.be/ViS8MQfVlQs",
+      "published": "2026-12-13T13:19:50+00:00",
+      "published_date": "2026.12.13",
+      "thumbnail": "https://i3.ytimg.com/vi/ViS8MQfVlQs/hqdefault.jpg"
+    },
+    {
+      "id": "Gfl7zhLkxQU",
+      "title": "【ツール解説】Muse｜専用VMでWeb操作も決済も代行するMetaのAI",
+      "url": "https://youtu.be/Gfl7zhLkxQU",
+      "published": "2026-12-13T10:44:56+00:00",
+      "published_date": "2026.12.13",
+      "thumbnail": "https://i4.ytimg.com/vi/Gfl7zhLkxQU/hqdefault.jpg"
+    },
+    {
+      "id": "T1e4uI-aTE8",
+      "title": "【ツール解説】Meltype（メルタイプ）｜半角全角キー不要で日英を自動判定するローカルIME",
+      "url": "https://youtu.be/T1e4uI-aTE8",
+      "published": "2026-12-13T08:03:01+00:00",
+      "published_date": "2026.12.13",
+      "thumbnail": "https://i1.ytimg.com/vi/T1e4uI-aTE8/hqdefault.jpg"
+    },
+    {
+      "id": "3SHA1k54LyE",
+      "title": "【ツール解説】e2e（イーツーイー）｜AI×ゼロ課金リプレイの次世代E2Eテスト",
+      "url": "https://youtu.be/3SHA1k54LyE",
+      "published": "2026-12-13T05:17:46+00:00",
+      "published_date": "2026.12.13",
+      "thumbnail": "https://i4.ytimg.com/vi/3SHA1k54LyE/hqdefault.jpg"
+    },
+    {
+      "id": "VBD0CLeAYNo",
+      "title": "【ツール解説】AWS Emulator｜Docker不要・単一バイナリでAWS環境をローカル再現",
+      "url": "https://youtu.be/VBD0CLeAYNo",
+      "published": "2026-12-12T12:45:51+00:00",
+      "published_date": "2026.12.12",
+      "thumbnail": "https://i3.ytimg.com/vi/VBD0CLeAYNo/hqdefault.jpg"
+    },
+    {
+      "id": "wXXeWg5i86E",
+      "title": "【ツール解説】imozuru（イモヅル）｜AIに一次資料の裏付けを強制するリサーチスキル",
+      "url": "https://youtu.be/wXXeWg5i86E",
+      "published": "2026-12-12T10:03:04+00:00",
+      "published_date": "2026.12.12",
+      "thumbnail": "https://i4.ytimg.com/vi/wXXeWg5i86E/hqdefault.jpg"
+    }
+  ],
+  "shorts": [
+    {
+      "id": "2UI69XGj1jA",
+      "title": "Open Notebook｜Gemini NotebookのOSS代替 #Shorts",
+      "url": "https://youtu.be/2UI69XGj1jA",
+      "published": "2026-12-13T13:19:45+00:00",
+      "published_date": "2026.12.13",
+      "thumbnail": "https://i3.ytimg.com/vi/2UI69XGj1jA/hqdefault.jpg"
+    },
+    {
+      "id": "N4DZs51Yg5M",
+      "title": "Muse｜専用VMでWeb操作も決済も代行！日本でも無料 #Shorts",
+      "url": "https://youtu.be/N4DZs51Yg5M",
+      "published": "2026-12-13T10:44:47+00:00",
+      "published_date": "2026.12.13",
+      "thumbnail": "https://i3.ytimg.com/vi/N4DZs51Yg5M/hqdefault.jpg"
+    },
+    {
+      "id": "POJIB3_UN4w",
+      "title": "Meltype｜半角全角キー不要！日英自動判定ローカルIME #Shorts",
+      "url": "https://youtu.be/POJIB3_UN4w",
+      "published": "2026-12-13T08:03:06+00:00",
+      "published_date": "2026.12.13",
+      "thumbnail": "https://i1.ytimg.com/vi/POJIB3_UN4w/hqdefault.jpg"
+    },
+    {
+      "id": "GjsNf8PViV8",
+      "title": "e2e｜初回だけAI・2回目以降ゼロ課金のE2Eテスト！ #Shorts",
+      "url": "https://youtu.be/GjsNf8PViV8",
+      "published": "2026-12-13T05:17:56+00:00",
+      "published_date": "2026.12.13",
+      "thumbnail": "https://i4.ytimg.com/vi/GjsNf8PViV8/hqdefault.jpg"
+    },
+    {
+      "id": "rSGZfyqmTS0",
+      "title": "AWS Emulator｜Docker不要でAWSをローカル再現！ #Shorts",
+      "url": "https://youtu.be/rSGZfyqmTS0",
+      "published": "2026-12-12T13:11:36+00:00",
+      "published_date": "2026.12.12",
+      "thumbnail": "https://i3.ytimg.com/vi/rSGZfyqmTS0/hqdefault.jpg"
+    }
+  ]
+}
