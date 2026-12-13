@@ -1950,3 +1950,56 @@ function setupBlueskySection() {
     }, 300);
   });
 }
+
+function initYoutubeVideosSection() {
+  const section = document.getElementById('youtube-videos-section');
+  if (!section) return;
+
+  const tabs = section.querySelectorAll('[data-yt-tab]');
+  const panels = section.querySelectorAll('[data-yt-panel]');
+  const playlistLink = document.getElementById('youtube-playlist-link');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const mode = tab.dataset.ytTab;
+      tabs.forEach((btn) => {
+        const isActive = btn === tab;
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.ytPanel !== mode;
+      });
+      if (playlistLink && tab.dataset.playlistUrl) {
+        playlistLink.href = tab.dataset.playlistUrl;
+      }
+    });
+  });
+
+  section.addEventListener('click', (event) => {
+    const thumbBtn = event.target.closest?.('.youtube-thumb-btn');
+    if (!thumbBtn) return;
+
+    const stage = thumbBtn.closest('[data-yt-stage]');
+    const videoId = stage?.dataset.videoId;
+    if (!stage || !videoId || !/^[A-Za-z0-9_-]{6,20}$/.test(videoId)) return;
+
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
+    iframe.title = stage.dataset.videoTitle || 'YouTube video player';
+    iframe.allow =
+      'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.allowFullscreen = true;
+
+    stage.innerHTML = '';
+    stage.appendChild(iframe);
+  });
+}
+
+if (typeof document !== 'undefined') {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initYoutubeVideosSection);
+  } else {
+    initYoutubeVideosSection();
+  }
+}

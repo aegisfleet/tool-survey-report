@@ -11,6 +11,10 @@ on:
   push:
     branches: ["main"]
 
+  # Refresh YouTube playlist feeds periodically
+  schedule:
+    - cron: '17 */6 * * *'
+
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
@@ -42,6 +46,8 @@ jobs:
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Fetch YouTube playlist videos
+        run: python3 scripts/fetch_youtube_videos.py
       - name: Build with Jekyll
         # Outputs to the './_site' directory by default
         run: bundle exec jekyll build --baseurl "${PAGES_BASE_PATH}"
