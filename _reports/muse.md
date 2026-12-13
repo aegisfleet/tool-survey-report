@@ -39,6 +39,9 @@ evaluation:
   summary: プライバシー保護を重視したVM隔離アーキテクチャと高い自律実行力を備え、アプリ・SNS・専用端末から日常やビジネスのタスクを代行できるパーソナルAIエージェント。
 links:
   documentation: https://introducing.muse.ai
+videos:
+  youtube: https://youtu.be/Gfl7zhLkxQU
+  youtube_shorts: https://youtu.be/N4DZs51Yg5M
 relationships:
   children:
     - Muse Code
