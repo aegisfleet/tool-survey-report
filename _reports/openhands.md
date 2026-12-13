@@ -47,7 +47,6 @@ relationships:
     - Devin
     - AutoGPT
     - Open Agents
-    - Cursor
     - GitHub Copilot
     - Manus
     - DeepSeek Harness
