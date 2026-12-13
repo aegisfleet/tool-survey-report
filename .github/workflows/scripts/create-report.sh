@@ -80,19 +80,10 @@ EOF
 #######################################
 validate_target_url() {
   local -r url="$1"
-  local -r sq="'"
-  local -r dq='"'
-  local -r bt='`'
-  local -r bad_chars_re="[[:space:]\$\${bt}\\\\${dq}${sq}<>]"
-  local -r https_url_re="^https://[A-Za-z0-9._~:/?#\\[\\]@!&()*+,;=%-]+$"
+  local -r https_url_re='^https://[][A-Za-z0-9._~:/?#@!&()*+,;=%-]+$'
 
-  if [[ "${url}" =~ ${bad_chars_re} ]] || [[ "${url}" == *$'\n'* ]] || [[ "${url}" == *$'\r'* ]]; then
-    log_error "TARGET_URL contains disallowed characters or whitespace."
-    return 1
-  fi
-
-  if [[ ! "${url}" =~ ${https_url_re} ]]; then
-    log_error "TARGET_URL must be a valid https:// URL."
+  if [[ "${url}" == *$'\n'* ]] || [[ "${url}" == *$'\r'* ]] || [[ ! "${url}" =~ ${https_url_re} ]]; then
+    log_error "TARGET_URL must be a valid https:// URL without whitespace or shell metacharacters."
     return 1
   fi
 
