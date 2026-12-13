@@ -51,6 +51,9 @@ evaluation:
 links:
   github: https://github.com/e2e-inc/e2e
   documentation: https://e2e.com/docs/ja
+videos:
+  youtube: https://youtu.be/3SHA1k54LyE
+  youtube_shorts: https://youtu.be/GjsNf8PViV8
 relationships:
   related_tools:
     - Playwright
