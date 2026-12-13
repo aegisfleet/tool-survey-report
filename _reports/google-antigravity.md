@@ -47,6 +47,9 @@ evaluation:
   summary: 強力な自律型マルチエージェントオーケストレーションとVS CodeベースのUI・非エンジニア向けレイアウトを融合させた、革新的な次世代AIプラットフォーム。
 links:
   documentation: https://antigravity.google/docs
+videos:
+  youtube: https://youtu.be/o1duPM24zqY
+  youtube_shorts: https://youtu.be/VA3X_dKKET4
 relationships:
   related_tools:
     - Visual Studio Code
