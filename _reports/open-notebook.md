@@ -48,6 +48,9 @@ links:
   github: https://github.com/lfnovo/open-notebook
   deepwiki: https://deepwiki.com/lfnovo/open-notebook
   documentation: https://www.open-notebook.ai/basics
+videos:
+  youtube: https://youtu.be/ViS8MQfVlQs
+  youtube_shorts: https://youtu.be/2UI69XGj1jA
 relationships:
   related_tools:
     - Gemini Notebook
