@@ -49,8 +49,8 @@ links:
   deepwiki: https://deepwiki.com/lfnovo/open-notebook
   documentation: https://www.open-notebook.ai/basics
 videos:
-  youtube: https://youtu.be/ViS8MQfVlQs
-  youtube_shorts: https://youtu.be/2UI69XGj1jA
+  youtube: https://youtu.be/KIZdEhg4UJU
+  youtube_shorts: https://youtu.be/QVjN8tAP8tE
 relationships:
   related_tools:
     - Gemini Notebook
