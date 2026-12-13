@@ -259,6 +259,309 @@ ${detail}
   }
 }
 
+const DANGEROUS_HTML_TAGS = new Set([
+  'script', 'iframe', 'object', 'embed', 'applet', 'form', 'input',
+  'button', 'textarea', 'select', 'svg', 'math', 'style', 'link',
+  'meta', 'base', 'frame', 'frameset'
+]);
+
+const URI_CHECKED_ATTRS = new Set([
+  'href', 'src', 'action', 'formaction', 'data', 'poster', 'xlink:href'
+]);
+
+/**
+ * Strips CommonMark/kramdown fenced code blocks (0-3 leading spaces, matching fence char & length).
+ * @param {string} body Markdown body text
+ * @returns {string} Body with fenced code blocks removed
+ */
+function stripFencedCodeBlocks(body) {
+  const lines = body.split(/\r?\n/);
+  const kept = [];
+  let inFence = false;
+  let fenceChar = '';
+  let fenceLen = 0;
+
+  for (const line of lines) {
+    if (!inFence) {
+      const openMatch = /^ {0,3}(`{3,}|~{3,})/.exec(line);
+      const marker = openMatch?.[1];
+      const info = openMatch ? line.slice(openMatch[0].length) : '';
+      if (marker && (!marker.startsWith('`') || !info.includes('`'))) {
+        inFence = true;
+        fenceChar = marker[0];
+        fenceLen = marker.length;
+        continue;
+      }
+      kept.push(line);
+    } else {
+      const closeMatch = /^ {0,3}(`{3,}|~{3,})[ \t]*$/.exec(line);
+      if (closeMatch?.[1].startsWith(fenceChar) && closeMatch[1].length >= fenceLen) {
+        inFence = false;
+      }
+    }
+  }
+
+  return kept.join('\n');
+}
+
+/**
+ * Decodes HTML character references commonly used to obfuscate URIs.
+ * @param {string} value Raw attribute or URL string
+ * @returns {string} Decoded string
+ */
+function decodeHtmlEntities(value) {
+  const named = {
+    colon: ':',
+    tab: '\t',
+    newline: '\n',
+    amp: '&',
+    lt: '<',
+    gt: '>',
+    quot: '"',
+    apos: "'"
+  };
+  return value
+    .replace(/&#x([0-9a-fA-F]+);?/g, (_, hex) => {
+      const cp = Number.parseInt(hex, 16);
+      return Number.isFinite(cp) && cp > 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : '';
+    })
+    .replace(/&#(\d+);?/g, (_, dec) => {
+      const cp = Number.parseInt(dec, 10);
+      return Number.isFinite(cp) && cp > 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : '';
+    })
+    .replace(/&([a-zA-Z]+);/g, (full, name) => named[name.toLowerCase()] ?? full);
+}
+
+/**
+ * Returns the dangerous URI scheme label if the URI uses javascript:, vbscript:, or data:.
+ * @param {string} rawUri Raw URI string
+ * @returns {string|null} Matched scheme label or null
+ */
+function getDangerousUriScheme(rawUri) {
+  const decoded = decodeHtmlEntities(rawUri);
+  // Browsers strip ASCII whitespace and control characters before scheme parsing
+  const normalized = decoded.replace(/[\u0000-\u0020\u007f]/g, '').toLowerCase();
+  if (normalized.startsWith('javascript:')) return 'javascript:';
+  if (normalized.startsWith('vbscript:')) return 'vbscript:';
+  if (normalized.startsWith('data:')) return 'data:';
+  return null;
+}
+
+function skipWs(text, index) {
+  let i = index;
+  while (i < text.length && /\s/.test(text[i])) i++;
+  return i;
+}
+
+function readAttrValue(text, index) {
+  let i = skipWs(text, index);
+  const ch = text[i];
+  if (ch === '"' || ch === "'") {
+    i++;
+    const valStart = i;
+    while (i < text.length && text[i] !== ch) i++;
+    const value = text.slice(valStart, i);
+    return { value, nextIndex: text[i] === ch ? i + 1 : i };
+  }
+  const valStart = i;
+  while (i < text.length && !/[\s>]/.test(text[i])) i++;
+  return { value: text.slice(valStart, i), nextIndex: i };
+}
+
+function readSingleAttr(text, index) {
+  let i = index;
+  const attrStart = i;
+  while (i < text.length && !/[\s=/>]/.test(text[i])) i++;
+  const name = text.slice(attrStart, i);
+  i = skipWs(text, i);
+  if (text[i] !== '=') {
+    return { attr: name ? { name, value: '' } : null, nextIndex: i };
+  }
+  const { value, nextIndex } = readAttrValue(text, i + 1);
+  return { attr: name ? { name, value } : null, nextIndex };
+}
+
+function readTagHeader(text, startIndex) {
+  let i = text[startIndex + 1] === '/' ? startIndex + 2 : startIndex + 1;
+  const nameStart = i;
+  if (i >= text.length || !/[a-zA-Z]/.test(text[i])) return null;
+  while (i < text.length && /[a-zA-Z0-9-]/.test(text[i])) i++;
+  // Autolinks like <https://...> have ':' immediately after the scheme; require whitespace, '/', or '>'
+  if (i >= text.length || !/[\s/>]/.test(text[i])) return null;
+  return { tagName: text.slice(nameStart, i), nextIndex: i };
+}
+
+function readTagAttributes(text, startIndex) {
+  const attrs = [];
+  let i = startIndex;
+  while (i < text.length) {
+    i = skipWs(text, i);
+    if (i >= text.length) return null;
+    if (text[i] === '>') return { attrs, endIndex: i + 1 };
+    if (text.startsWith('/>', i)) return { attrs, endIndex: i + 2 };
+
+    const { attr, nextIndex } = readSingleAttr(text, i);
+    if (attr) attrs.push(attr);
+    i = nextIndex === i ? i + 1 : nextIndex;
+  }
+  return null;
+}
+
+/**
+ * Parses a single HTML tag starting at `<` if it is a valid open/close tag (not an autolink).
+ * @param {string} text Input text
+ * @param {number} startIndex Index of `<`
+ * @returns {{tagName: string, attrs: Array<{name: string, value: string}>, endIndex: number}|null}
+ */
+function parseHtmlTagAt(text, startIndex) {
+  const header = readTagHeader(text, startIndex);
+  if (!header) return null;
+  const parsed = readTagAttributes(text, header.nextIndex);
+  if (!parsed) return null;
+  return { tagName: header.tagName, attrs: parsed.attrs, endIndex: parsed.endIndex };
+}
+
+function stripYamlFrontmatter(content) {
+  if (!content.startsWith('---\n') && !content.startsWith('---\r\n')) {
+    return content;
+  }
+  const startOffset = content.startsWith('---\r\n') ? 5 : 4;
+  const { index, length } = findFrontmatterEndMarker(content, startOffset);
+  return index === -1 ? content : content.substring(index + length);
+}
+
+function findInlineCodeSpanEnd(text, startIndex, tickCount) {
+  const closeRe = new RegExp(`(?<!\\\`)${'`'.repeat(tickCount)}(?!\\\`)`);
+  const rest = text.slice(startIndex + tickCount);
+  const closeMatch = closeRe.exec(rest);
+  if (!closeMatch || rest.slice(0, closeMatch.index).includes('\n\n')) {
+    return -1;
+  }
+  return startIndex + tickCount + closeMatch.index + tickCount;
+}
+
+function collectHtmlTagIssues(tag, issues) {
+  const lowerTag = tag.tagName.toLowerCase();
+  if (DANGEROUS_HTML_TAGS.has(lowerTag)) {
+    issues.add(`禁止されたHTMLタグ: <${lowerTag}>`);
+  }
+  for (const attr of tag.attrs) {
+    const lowerAttr = attr.name.toLowerCase();
+    if (/^on[a-z]+$/.test(lowerAttr)) {
+      issues.add(`インラインイベントハンドラ属性: ${lowerAttr}=`);
+    }
+    const scheme = URI_CHECKED_ATTRS.has(lowerAttr) && attr.value ? getDangerousUriScheme(attr.value) : null;
+    if (scheme) {
+      issues.add(`危険なURIスキーム: ${scheme}`);
+    }
+  }
+}
+
+function collectMarkdownLinkIssues(nonCodeText, issues) {
+  const patterns = [
+    /\]\(\s*(?:<([^>\n]+)>|([^\s)]+))/g,
+    /^[ \t]{0,3}\[[^\]\n]+\]:[ \t]*(?:<([^>\n]+)>|([^\s]+))/gm
+  ];
+  for (const re of patterns) {
+    let match;
+    while ((match = re.exec(nonCodeText)) !== null) {
+      const scheme = getDangerousUriScheme(match[1] || match[2]);
+      if (scheme) {
+        issues.add(`危険なMarkdownリンクURIスキーム: ${scheme}`);
+      }
+    }
+  }
+}
+
+/**
+ * Scans Markdown body (excluding YAML frontmatter and code blocks/spans) for
+ * dangerous raw HTML tags, inline event handlers, or scriptable URI schemes.
+ * Allows benign formatting tags such as <br>, <small>, <details>, and <summary>.
+ * @param {string} content Markdown file content
+ * @returns {Array<string>} List of detected security issues
+ */
+function findDangerousHtmlIssues(content) {
+  const withoutFences = stripFencedCodeBlocks(stripYamlFrontmatter(content));
+  const issues = new Set();
+  const nonCodeChunks = [];
+  let i = 0;
+
+  while (i < withoutFences.length) {
+    if (withoutFences[i] === '`') {
+      let tickCount = 0;
+      while (withoutFences[i + tickCount] === '`') tickCount++;
+      const spanEnd = findInlineCodeSpanEnd(withoutFences, i, tickCount);
+      if (spanEnd !== -1) {
+        i = spanEnd;
+        continue;
+      }
+      nonCodeChunks.push(withoutFences.slice(i, i + tickCount));
+      i += tickCount;
+      continue;
+    }
+
+    const tag = withoutFences[i] === '<' ? parseHtmlTagAt(withoutFences, i) : null;
+    if (tag) {
+      collectHtmlTagIssues(tag, issues);
+      i = tag.endIndex;
+      continue;
+    }
+
+    nonCodeChunks.push(withoutFences[i]);
+    i++;
+  }
+
+  collectMarkdownLinkIssues(nonCodeChunks.join(''), issues);
+  return Array.from(issues);
+}
+
+/**
+ * Validates that modified Markdown files do not contain dangerous raw HTML or scriptable URIs.
+ * @param {Array<string>} files List of changed files in the PR
+ * @param {string} owner Repo owner
+ * @param {string} repo Repo name
+ * @param {number} prNumber PR number
+ * @param {object} github GitHub Octokit client
+ * @param {object} core GitHub Actions Core helper
+ */
+async function validateSafeHtml(files, owner, repo, prNumber, github, core) {
+  const mdFiles = files.filter(f => f.endsWith('.md') && fs.existsSync(getPath(f)));
+  if (mdFiles.length === 0) {
+    return;
+  }
+
+  core.info(`Validating safe HTML in ${mdFiles.length} Markdown file(s)...`);
+  const failedFiles = [];
+
+  for (const file of mdFiles) {
+    const content = fs.readFileSync(getPath(file), 'utf8');
+    const issues = findDangerousHtmlIssues(content);
+    if (issues.length > 0) {
+      failedFiles.push({ file, issues });
+    } else {
+      core.info(`  ✅ Safe HTML check OK: ${file}`);
+    }
+  }
+
+  if (failedFiles.length > 0) {
+    const detailsText = failedFiles
+      .map(({ file, issues }) => {
+        const issueLines = issues.map(issue => `- ${issue}`).join('\n');
+        return `### ${file}\n${issueLines}`;
+      })
+      .join('\n\n');
+    const errorMsg = `❌ 危険な生HTML/スクリプト検証エラー\n\n${detailsText}`;
+    core.error(errorMsg);
+    await github.rest.issues.createComment({
+      owner,
+      repo,
+      issue_number: prNumber,
+      body: `${errorMsg}\n\n自動マージを中止しました。危険なHTMLタグ・イベントハンドラ・スクリプトURIを除去してください。`
+    });
+    throw new Error(`Safe HTML validation failed for: ${failedFiles.map(f => f.file).join(', ')}`);
+  }
+}
+
 /**
  * Automatically fixes YAML formatting in frontmatter and pushes the changes.
  * @param {string} owner Repo owner
@@ -299,7 +602,17 @@ async function autoFixYamlFormat(owner, repo, prNumber, github, core, pr) {
     if (status.trim().length > 0) {
       execSync('git commit -m "Auto-fix YAML formatting in frontmatter [skip ci]"', cwd);
       const headBranch = pr.head.ref;
-      execFileSync('git', ['push', 'origin', `HEAD:${headBranch}`], cwd);
+      const ghToken = process.env.GH_TOKEN;
+      if (ghToken) {
+        const basicAuth = Buffer.from(`x-access-token:${ghToken}`).toString('base64');
+        execFileSync(
+          '/usr/bin/git',
+          ['-c', `http.https://github.com/.extraheader=AUTHORIZATION: basic ${basicAuth}`, 'push', 'origin', `HEAD:${headBranch}`],
+          cwd
+        );
+      } else {
+        execFileSync('/usr/bin/git', ['push', 'origin', `HEAD:${headBranch}`], cwd);
+      }
 
       core.info('Changes have been pushed. Waiting 3 seconds for GitHub to update PR state...');
       await new Promise(resolve => setTimeout(resolve, 3000));
@@ -389,6 +702,9 @@ module.exports = async ({ github, context, core }) => {
   // 2.5. Validate Mermaid syntax of Markdown files
   await validateMermaidSyntax(files, owner, repo, prNumber, github, core);
 
+  // 2.6. Validate safe HTML (block <script>, event handlers, javascript: URIs outside code blocks)
+  await validateSafeHtml(files, owner, repo, prNumber, github, core);
+
   // 3. Format fixing if required
   if (needsFix) {
     await autoFixYamlFormat(owner, repo, prNumber, github, core, pr);
@@ -472,3 +788,5 @@ module.exports = async ({ github, context, core }) => {
     throw err;
   }
 };
+
+module.exports.findDangerousHtmlIssues = findDangerousHtmlIssues;

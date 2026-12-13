@@ -70,11 +70,34 @@ EOF
 #######################################
 # Main execution function.
 #######################################
+#######################################
+# Validates that target_url is a well-formed https:// URL without
+# whitespace, control characters, or shell metacharacters.
+# Arguments:
+#   url: Candidate target URL
+# Returns:
+#   0 if valid, 1 otherwise
+#######################################
+validate_target_url() {
+  local -r url="$1"
+  local -r https_url_re='^https://[][A-Za-z0-9._~:/?#@!&()*+,;=%-]+$'
+
+  if [[ "${url}" == *$'\n'* ]] || [[ "${url}" == *$'\r'* ]] || [[ ! "${url}" =~ ${https_url_re} ]]; then
+    log_error "TARGET_URL must be a valid https:// URL without whitespace or shell metacharacters."
+    return 1
+  fi
+
+  return 0
+}
 main() {
   local -r target_url="${TARGET_URL:-}"
 
   if [[ -z "${target_url}" ]]; then
     log_error "TARGET_URL environment variable is required."
+    exit 1
+  fi
+
+  if ! validate_target_url "${target_url}"; then
     exit 1
   fi
 
