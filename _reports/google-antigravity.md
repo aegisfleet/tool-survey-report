@@ -6,7 +6,7 @@ category: AIエディタ/IDE
 developer: Google
 official_site: https://antigravity.google/
 date: '2026-02-28'
-last_updated: '2026-11-30'
+last_updated: '2026-12-14'
 tags:
   - AI
   - 生成AI
@@ -23,7 +23,7 @@ quick_summary:
   target_users:
     - 開発者
     - ナレッジワーカー
-  latest_highlight: 2026年11月にv2.36.0をリリース（最大化パネルのフローティングコンポーザー、Gemini 4 Neon統合、SSHリモート接続、Knowledge Workレイアウトなど）
+  latest_highlight: 2026年12月にv2.40.0をリリース（会話のローカルフォークとGit worktree分岐、個人向けGemini APIキー連携、再設計されたサイドバーと設定検索、7つのパートナープラグイン追加など）
   update_frequency: 高
 evaluation:
   score: 87
@@ -114,11 +114,11 @@ swimlane-beta TB
 
 * **Agent Manager (Mission Control) と Orchestrator**: 複数エージェントを同時にスポーンし、非同期のワークストリームを監視・操作するダッシュボード。Gemini 4 Neon等の高推論モデルをOrchestrator、Gemini 4 Hydrogen等をExecutorとして組み合わせる多層実行や、`/swarm` による協調動作に対応します。
 * **Editor View と Knowledge Work レイアウト**: VS Codeベースの従来のエディタ画面（インライン補完や `Cmd + I` コマンド）に加え、v2.30.0で導入された「Knowledge Work」レイアウトへ設定から即座に切り替え可能。ターミナルやGit差分表示を隠し、ドキュメント作成や調査業務に最適化された画面を提供します。
-* **Artifacts (成果物) とロールバック**: エージェントが作成する実装計画、タスクリスト、コード差分、フルページHTML（`Cmd+F` 検索対応）、ブラウザ録画・スクリーンショットなどの成果物。Google Docs風のコメントによる軌道修正や、会話履歴の任意地点へのワンクリック「Go Back」ロールバック機能を備えます。
-* **Antigravity Browser と MCP Apps**: 専用のブラウザサブエージェントがWebアプリのクリック・入力・検証を自律実行します。また `io.modelcontextprotocol/ui` 準拠のMCP Appsに対応し、MCPサーバーから返されるダッシュボード等の対話型UIをアプリ内に直接レンダリングできます。
-* **SSHリモート開発と Voice Mode**: ローカルの `~/.ssh/config` を用いて64-bit Linuxマシンへ直接接続し、リモートホスト上でGit worktreeやエージェントを稼働（切断後も継続実行）。さらにVoice Modeによる音声指示と、通話終了後のテキストスレッドへのコンテキスト自動引き継ぎにも対応します。
-* **Skills / Rules / Workflows と移行ツール**: プロジェクト固有の規約や手順を必要な時だけ読み込むプログレッシブ・ディスクロージャー型のSkills（`~/.agents/skills`）やRules/Workflowsをサポート。Claude Code、Cursor、CodexからMCPサーバーやスキル設定をインポートする移行ツールも備えます。
-* **セキュリティ・ポリシー制御**: OSレベルのターミナルサンドボックス、Allow List / Deny List、Auto Modeによる安全なファイル編集範囲制御（他リポジトリへの安全な追加許可など）を提供します。
+* **Artifacts (成果物) と会話フォーク・ロールバック**: エージェントが作成する実装計画、タスクリスト、コード差分、フルページHTML（`Cmd+F` 検索対応）、ブラウザ録画・スクリーンショットなどの成果物。Google Docs風のコメントや会話履歴の任意地点へのワンクリック「Go Back」ロールバックに加え、v2.39.0からは完了ターンを現在のフォルダまたは新規Git worktreeへ分岐できるローカル会話フォーク機能を備えます。
+* **Antigravity Browser と MCP Apps**: 専用のブラウザサブエージェントがWebアプリのクリック・入力・検証を自律実行し、タブのミュート切替やサイト別Cookie制御、画像保存にも対応します。また `io.modelcontextprotocol/ui` 準拠のMCP Appsに対応し、MCPサーバーから返されるダッシュボード等の対話型UIをアプリ内に直接レンダリングできます。
+* **SSHリモート開発と Voice Mode**: ローカルの `~/.ssh/config` を用いて64-bit Linuxマシンへ直接接続し、リモートホスト上でGit worktreeやエージェントを稼働（切断後も継続実行、v2.40.0からはSSHリモートサーバーの自動アップグレードにも対応）。さらにVoice Modeによる音声指示と、通話終了後のテキストスレッドへのコンテキスト自動引き継ぎにも対応します。
+* **Skills / Rules / Workflows と Marketplace**: プロジェクト固有の規約や手順を必要な時だけ読み込むプログレッシブ・ディスクロージャー型のSkills（`~/.agents/skills`）やRules/Workflows、Agent Plugins 1.1.0をサポート。Canva・Figma・Notion・Linear・Stripe・Supabase・Vercel等のパートナープラグインを提供するMarketplaceや、Claude Code・Cursor・Codexからの移行ツールも備えます。
+* **セキュリティ・ポリシー制御**: OSレベルのターミナルサンドボックス、Allow List / Deny List、統合された権限プリセット（*Request Review* / *Auto* / *Turbo*）、画面共有時のアカウント情報非表示トグル、エンタープライズ向けMCPストア許可リストを提供します。
 * **Antigravity CLI / Conversation Management API**: ターミナル向けの軽量TUI版「Antigravity CLI」と設定を同期するほか、外部スクリプトやエージェントから会話をプログラマティックに生成・管理できるAPIを提供します。
 
 ## **4. 動作原理・システム構成**
@@ -126,11 +126,11 @@ swimlane-beta TB
 * **アーキテクチャ**: ローカルファーストのクライアント・クラウドLLMハイブリッド構成を採用しています。デスクトップアプリ（およびSSH接続時のリモートサーバー）上でエージェントハーネス（Agent Harness）とサンドボックス環境が動作し、推論リクエストのみをクラウド上のGemini 4やClaude等のモデルAPIへ送信します。
 * **主要コンポーネントとデータフロー**:
   * **Orchestrator / Executor 多層システム**: 計画・設計を担う上位モデル（Gemini 4 Carbon / Neon等）と、コード検索・実装・検証を担う高速モデル（Gemini 4 Hydrogen等）が役割分担してタスクを遂行します。
-  * **コンテキスト・履歴管理**: 会話履歴はローカルに無制限で保持され、`/fork` による高速な分岐や `/btw` による脇道スレッドの探索・メイン統合をサポートします。
-  * **MCP・外部連携レイヤー**: Model Context Protocol (MCP) を介して外部ドキュメントやGoogle Workspace、クラウドツールと標準化された形式でデータをやり取りします。
+  * **コンテキスト・履歴管理**: 会話履歴はローカルに無制限で保持され、`/fork` やローカル会話フォークによるGit worktreeへの高速な分岐、`/btw` による脇道スレッドの探索・メイン統合、同一スレッド内での継続的なスケジュール自動化（Automations）をサポートします。
+  * **MCP・外部連携レイヤー**: Model Context Protocol (MCP) やAgent Plugins 1.1.0を介して外部ドキュメントやGoogle Workspace、パートナープラグイン、クラウドツールと標準化された形式でデータをやり取りし、OpenTelemetryによる可観測性データのエクスポートにも対応します。
 * **特筆すべき要素技術**:
   * **OSレベル・ターミナルサンドボックス**: Linux namespaces、macOSの `sandbox-exec`、Windowsのプロセス隔離機能を用い、シェル実行を隔離。デフォルトでアウトバウンド通信を遮断し、`~/.ssh` や `.env` などの機密ファイルを保護します。
-  * **SSHリモートサーバー自動展開**: OpenSSH経由で64-bit Linuxホストへリモートサーバーを自動インストールし、クライアント切断後もバックグラウンドエージェントの実行を継続します。
+  * **SSHリモートサーバー自動展開・更新**: OpenSSH経由で64-bit Linuxホストへリモートサーバーを自動インストール・自動アップグレードし、クライアント切断後もバックグラウンドエージェントの実行を継続します。
   * **MCP Apps (`io.modelcontextprotocol/ui`)**: 外部MCPサーバーが返すカスタムUIをサンドボックス化されたインラインパネルとして安全に描画します。
 
 ```mermaid
@@ -171,7 +171,7 @@ flowchart TD
 * **初期設定**:
   1. 初回サインイン時に、5つの職種ロール（Software Engineering、Knowledge Work、Data & Analytics、Science、Design）から作業スタイルを選択し、UIレイアウトを最適化します。
   2. 既存のVS Code、Cursor、Claude Code、Codexからの設定・MCP・スキルインポートを選択します。
-  3. エージェントの自律性・セキュリティポリシー（Terminal Execution policy、Review policy、Auto Mode範囲）を設定します。必要に応じてGemini APIキー（`<YOUR_API_KEY>`）やApplication Default Credentials (ADC) を構成します。
+  3. エージェントの自律性・権限プリセット（*Request Review* / *Auto* / *Turbo*）を設定します。必要に応じて `Models > API Keys` から個人のGemini APIキー（`<YOUR_API_KEY>`）やApplication Default Credentials (ADC) を構成します。
 * **クイックスタート**:
   * Agent Managerの「Playground」またはローカル／SSHワークスペースを開き、利用モデル（Gemini 4 Hydrogen / Neon等）を選択してタスクを入力します。
   * 複雑なタスクはPlanningモードで計画Artifactを確認してから実行し、完了後に生成されたテスト結果やブラウザ検証動画を確認します。
@@ -199,7 +199,7 @@ flowchart TD
 | **Google AI Ultra** | $99.99/月 〜 $199.99/月 | Pro比で約5倍〜20倍の大容量クォータを提供。ヘビーなバックグラウンド処理や並行マルチエージェント実行向け。 |
 | **Enterprise / Google Cloud** | 要問い合わせ（従量・シート課金） | Gemini EnterpriseシートまたはGoogle Cloud経由の課金。Vertex AI統合、組織向けの管理者制御・支出ガードレールを提供。 |
 
-* **課金体系**: 個人向けはGoogleのAIサブスクリプション（Google AI Pro / Ultra）に紐づくクォータ制、法人向けはGemini EnterpriseのシートライセンスまたはGoogle Cloudの従量課金。
+* **課金体系**: 個人向けはGoogleのAIサブスクリプション（Google AI Pro / Ultra）に紐づくクォータ制、法人向けはGemini EnterpriseのシートライセンスまたはGoogle Cloudの従量課金。なおv2.39.0からは個人Googleアカウントでも `Models > API Keys` に個人のGemini APIキーを設定することで、ローカルセッションやコミット生成をGemini Developer API経由で実行できるようになりました（個人プラン向けのコンテキスト・クォータ残量インジケーターも利用可能）。
 * **無料トライアル**: 上記Individualsプランが無料枠として常時利用可能。
 
 ## **9. 導入実績・事例**
@@ -218,8 +218,8 @@ flowchart TD
 
 ### **11.1 API・外部サービス連携**
 
-* **API / SDK**: Conversation Management API（会話のプログラム制御）、Gemini API、Antigravity SDKを提供。
-* **外部サービス連携**: Model Context Protocol (MCP) および MCP Apps（`io.modelcontextprotocol/ui`）、GitHub（PRライブステータス表示・ホバーカード）、OpenSSH（64-bit Linuxリモートホスト）、Chromeブラウザ拡張、Google Cloud / Vertex AI、Firebase CLI、Google Workspace（Drive / Docs / Sheets / Calendar）、Android開発スキル、Life Sciencesバンドル（30以上の主要データベース連携）。
+* **API / SDK**: Conversation Management API（会話のプログラム制御）、Gemini API、Antigravity SDK、OpenTelemetryエクスポートを提供。
+* **外部サービス連携**: Model Context Protocol (MCP) および MCP Apps（`io.modelcontextprotocol/ui`）、Agent Plugins 1.1.0 / Marketplace（Canva、Figma、Notion、Linear、Stripe、Supabase、Vercel等のパートナープラグイン）、GitHub（PRライブステータス表示・ホバーカード）、OpenSSH（64-bit Linuxリモートホスト）、Chromeブラウザ拡張、Google Cloud / Vertex AI、Firebase CLI、Google Workspace（Drive / Docs / Sheets / Calendar）、Android開発スキル、Life Sciencesバンドル（30以上の主要データベース連携）。
 
 ### **11.2 技術スタックとの相性**
 
@@ -232,13 +232,13 @@ flowchart TD
 
 ## **12. セキュリティとコンプライアンス**
 
-* **認証**: Googleアカウント（個人Gmail、Google Workspace）による認証に加え、Gemini APIキーやApplication Default Credentials (ADC) に対応。
-* **データ管理**: OSレベルのターミナルサンドボックス（Linux namespaces、macOS `sandbox-exec`、Windowsプロセス隔離）によりコマンド実行を制限。デフォルトでアウトバウンドネットワーク通信を遮断し、`~/.ssh` や `.env` などの機密ファイルへのアクセスを保護します。破壊的操作や課金を伴う変更には明示的なユーザー承認を要求します。
+* **認証**: Googleアカウント（個人Gmail、Google Workspace）による認証に加え、`Models > API Keys` での個人Gemini APIキー登録やApplication Default Credentials (ADC) に対応。
+* **データ管理**: OSレベルのターミナルサンドボックス（Linux namespaces、macOS `sandbox-exec`、Windowsプロセス隔離）によりコマンド実行を制限。デフォルトでアウトバウンドネットワーク通信を遮断し、`~/.ssh` や `.env` などの機密ファイルへのアクセスを保護します。権限プリセット（*Request Review* / *Auto* / *Turbo*）による承認制御のほか、画面共有時の名前・メールアドレス非表示トグル、内蔵ブラウザのサイト別Cookie制御、エンタープライズ向けMCPストア許可リストも備えます。
 * **準拠規格**: 個人向けプランの単体準拠規格は公式サイト上で詳細が公開されていないため問い合わせが必要ですが、法人・エンタープライズ環境ではGoogle CloudおよびVertex AIのセキュリティ・コンプライアンス基盤上で一元管理が可能です。
 
 ## **13. 操作性 (UI/UX) と学習コスト**
 
-* **UI/UX**: VS CodeベースのEditor Viewにより既存開発者は違和感なく移行できます。さらに「Knowledge Work」レイアウトへの切り替え、最大化パネル内のフローティングコンポーザー、`/btw` による会話分岐とメイン統合、ワンクリックの「Go Back」ロールバックなど、エージェント操作に特化した洗練されたUXを備えています。
+* **UI/UX**: VS CodeベースのEditor Viewにより既存開発者は違和感なく移行できます。さらに「Knowledge Work」レイアウトへの切り替え、ステータス別グループ化とピン留めに対応した左サイドバー、設定検索（`Option+Cmd+,` / `Ctrl+Alt+,`）、最大化パネル内のフローティングコンポーザー、長文チャット用のトップへスクロールボタン、ローカル会話のGit worktreeフォーク、ワンクリックの「Go Back」ロールバックなど、エージェント操作に特化した洗練されたUXを備えています。
 * **学習コスト**: 基本的なチャットや補完は直感的ですが、Agent Managerでの非同期タスク分割、Orchestrator/Executorのモデル選定、Skills/Workflowsの設計、セキュリティポリシーのチューニングを使いこなすには一定の学習が必要です。
 
 ## **14. ベストプラクティス**
@@ -268,6 +268,10 @@ flowchart TD
 
 ## **16. 直近半年のアップデート情報**
 
+* **2026-12-11 (v2.40.0)**: 内蔵ブラウザのタブストリップにミュート切替ボタンを追加し、長文チャット向けのフローティング「トップへスクロール」ボタンを実装。Marketplaceに7つの新規パートナープラグイン（Canva、Figma、Notion、Linear、Stripe、Supabase、Vercel等）を追加し、エンタープライズ管理機能およびSSHリモートサーバーの自動アップグレードを拡充（10件の改善・24件の修正）。
+* **2026-12-08 (v2.39.0)**: 完了ターンや分岐から現在のフォルダまたは新規Git worktreeへローカル会話をフォークする機能を追加。個人Googleアカウント向けのGemini APIキー設定（`Models > API Keys`）に対応し、ローカルセッションやコミット生成をGemini Developer API経由で実行可能に。左サイドバーの再設計（ステータス別グループ化・ピン留め）、設定検索（`Option+Cmd+,` / `Ctrl+Alt+,`）、権限プリセットの *Request Review* への統合、Agent Plugins 1.1.0、OpenTelemetryエクスポート、エンタープライズMCPストア許可リストを追加（23件の改善・21件の修正）。
+* **2026-12-03 (v2.38.0)**: スケジュールされた自動化（Automations）を同一会話スレッド内で継続実行可能に。画面共有向けのプライバシー切替（名前とメールアドレスの非表示）、個人プラン向けのコンテキスト・クォータ表示インジケーター、内蔵ブラウザのサイト別Cookie制御を追加（12件の改善・22件の修正）。
+* **2026-11-30 (v2.37.0)**: モデルセレクターのプラン別グループ化とアップグレード導線の統合、メッセージボックスへのリンクや会話のドラッグ＆ドロップ処理を改善、クォータ残量20%以下時の警告表示を追加（4件の改善・7件の修正）。
 * **2026-11-27 (v2.36.0)**: 最大化サイドパネル下部にライブステータス付きのフローティングコンポーザーを追加。Auto Modeでプロジェクト外の安全なファイル編集・追加の自動承認を拡大。音声通話終了後のテキストスレッドへのコンテキスト自動引き継ぎ、`~/.agents/skills` によるクロスエージェントスキル検出に対応。
 * **2026-11-25 (v2.35.2)**: ターン実行中でもモデルを切り替えられる機能を追加（適用タイミングのツールチップ表示付き）。`/btw` 実行前にモデル選択がロックされる不具合などを修正。
 * **2026-11-24 (v2.35.1)**: アプリの再起動やアップデートで中断されたアクティブ会話を起動時に自動再開する機能を追加。ライブ応答内のプラグインパネルリンクの自動オープン、診断アップロードの圧縮・バッチ制限を実装。
@@ -314,7 +318,7 @@ flowchart TD
 
 | ツール名 | 特徴 | 強み | 弱み | 選択肢となるケース |
 |---------|------|------|------|------------------|
-| **Google Antigravity** | Agent Manager、ブラウザ操作、SSHリモート接続を備えたエージェントファースト環境。 | Gemini 4による多層オーケストレーション、録画Artifactsによる検証、Knowledge Workレイアウトへの対応。 | 並行実行時のクォータ消費が速く、巨大ファイル化を防ぐ指示の工夫が必要。 | コーディングからブラウザテスト・リモート実行・ドキュメント作成まで、自律エージェントに並行委任したい場合。 |
+| **Google Antigravity** | Agent Manager、ブラウザ操作、SSHリモート接続を備えたエージェントファースト環境。 | Gemini 4による多層オーケストレーション、録画Artifactsによる検証、会話のローカルフォークや個人APIキー連携、Knowledge Workレイアウト。 | 並行実行時のクォータ消費が速く、巨大ファイル化を防ぐ指示の工夫が必要。 | コーディングからブラウザテスト・リモート実行・ドキュメント作成まで、自律エージェントに並行委任したい場合。 |
 | **Cursor** | VS CodeベースのAIネイティブエディタの先駆者（Anysphere社）。 | コードベース全体の深い理解、Origin App Marketplace、Self-hosted machines対応。 | 料金プランが細分化されており、大規模利用時のコスト管理がやや複雑。 | エディタ内での高速な複数ファイル横断リファクタリングや、洗練されたIDE体験を重視する場合。 |
 | **Devin Desktop (旧 Windsurf)** | Cognition社が展開するCascadeエージェント搭載IDE（旧Windsurf）。 | 40以上のIDEプラグイン対応、ライブプレビュー、Devin Cloud/Localとの連携、高いコンプライアンス準拠（FedRAMP High）。 | ドキュメントや一部コミュニティ知見が発展途上との指摘がある。 | 高いセキュリティ基準（FedRAMP等）が求められる環境や、既存IDE（JetBrains等）を活かしたい場合。 |
 | **VS Code** | Microsoft製のデファクトスタンダードなオープンソースエディタ。 | 圧倒的な安定性と拡張機能数、エージェントセッション管理やサンドボックス機能の標準搭載。 | 高度な自律マルチエージェント開発にはGitHub Copilot等の追加設定が必要。 | 特定ベンダーのAI環境にロックインされず、自由な構成で開発環境を構築したい場合。 |
@@ -322,7 +326,7 @@ flowchart TD
 ## **18. 総評**
 
 * **総合的な評価**:
-  Google Antigravityは、「人間のコーディングをAIが補助する」段階から、「複数エージェントの自律作業を人間がオーケストレーションする」段階へと開発体験を押し上げた先進的なプラットフォームです。2026年11月のAntigravity 2.0（v2.30〜v2.36）にかけて、Gemini 4ファミリーの統合、OSレベルのサンドボックス強化、64-bit LinuxへのSSHリモート接続、MCP Apps、さらには非エンジニア向けのKnowledge Workレイアウトまで急速に進化を遂げました。Artifactsによる検証プロセスとワンクリックのロールバック機能は、自律型AI特有の「信頼性の壁（Trust Gap）」を埋める強力な武器となっています。
+  Google Antigravityは、「人間のコーディングをAIが補助する」段階から、「複数エージェントの自律作業を人間がオーケストレーションする」段階へと開発体験を押し上げた先進的なプラットフォームです。2026年11月〜12月のAntigravity 2.0（v2.30〜v2.40）にかけて、Gemini 4ファミリーの統合、OSレベルのサンドボックス強化、64-bit LinuxへのSSHリモート接続（自動アップグレード対応）、会話のローカルフォークと個人Gemini APIキー連携、MCP AppsやMarketplaceパートナープラグイン、さらには非エンジニア向けのKnowledge Workレイアウトまで急速に進化を遂げました。Artifactsによる検証プロセスとワンクリックのロールバック機能は、自律型AI特有の「信頼性の壁（Trust Gap）」を埋める強力な武器となっています。
 * **推奨されるチームやプロジェクト**:
   複数のバグ修正・機能実装・テスト検証をバックグラウンドで並行処理したいフルスタック開発者、リモートLinuxサーバー上で自律エージェントを稼働させたいエンジニア、およびGoogle Workspaceと連携して調査や資料作成を行いたいナレッジワーカーに最適です。
 * **選択時のポイント**:

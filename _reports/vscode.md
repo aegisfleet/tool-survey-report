@@ -56,6 +56,7 @@ relationships:
     - Edit
     - Delphi
     - VSCodium
+    - Google Antigravity
 ---
 # **Visual Studio Code 調査レポート**
 
