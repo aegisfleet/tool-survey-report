@@ -381,6 +381,32 @@ function readSingleAttr(text, index) {
   return { attr: name ? { name, value } : null, nextIndex };
 }
 
+function readTagHeader(text, startIndex) {
+  let i = text[startIndex + 1] === '/' ? startIndex + 2 : startIndex + 1;
+  const nameStart = i;
+  if (i >= text.length || !/[a-zA-Z]/.test(text[i])) return null;
+  while (i < text.length && /[a-zA-Z0-9-]/.test(text[i])) i++;
+  // Autolinks like <https://...> have ':' immediately after the scheme; require whitespace, '/', or '>'
+  if (i >= text.length || !/[\s/>]/.test(text[i])) return null;
+  return { tagName: text.slice(nameStart, i), nextIndex: i };
+}
+
+function readTagAttributes(text, startIndex) {
+  const attrs = [];
+  let i = startIndex;
+  while (i < text.length) {
+    i = skipWs(text, i);
+    if (i >= text.length) return null;
+    if (text[i] === '>') return { attrs, endIndex: i + 1 };
+    if (text.startsWith('/>', i)) return { attrs, endIndex: i + 2 };
+
+    const { attr, nextIndex } = readSingleAttr(text, i);
+    if (attr) attrs.push(attr);
+    i = nextIndex === i ? i + 1 : nextIndex;
+  }
+  return null;
+}
+
 /**
  * Parses a single HTML tag starting at `<` if it is a valid open/close tag (not an autolink).
  * @param {string} text Input text
@@ -388,27 +414,11 @@ function readSingleAttr(text, index) {
  * @returns {{tagName: string, attrs: Array<{name: string, value: string}>, endIndex: number}|null}
  */
 function parseHtmlTagAt(text, startIndex) {
-  let i = text[startIndex + 1] === '/' ? startIndex + 2 : startIndex + 1;
-  const nameStart = i;
-  if (i >= text.length || !/[a-zA-Z]/.test(text[i])) return null;
-  while (i < text.length && /[a-zA-Z0-9-]/.test(text[i])) i++;
-  const tagName = text.slice(nameStart, i);
-
-  // Autolinks like <https://...> have ':' immediately after the scheme; require whitespace, '/', or '>'
-  if (i >= text.length || !/[\s/>]/.test(text[i])) return null;
-
-  const attrs = [];
-  while (i < text.length) {
-    i = skipWs(text, i);
-    if (i >= text.length) return null;
-    if (text[i] === '>') return { tagName, attrs, endIndex: i + 1 };
-    if (text[i] === '/' && text[i + 1] === '>') return { tagName, attrs, endIndex: i + 2 };
-
-    const { attr, nextIndex } = readSingleAttr(text, i);
-    if (attr) attrs.push(attr);
-    i = nextIndex === i ? i + 1 : nextIndex;
-  }
-  return null;
+  const header = readTagHeader(text, startIndex);
+  if (!header) return null;
+  const parsed = readTagAttributes(text, header.nextIndex);
+  if (!parsed) return null;
+  return { tagName: header.tagName, attrs: parsed.attrs, endIndex: parsed.endIndex };
 }
 
 function stripYamlFrontmatter(content) {
