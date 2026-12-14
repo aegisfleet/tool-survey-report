@@ -52,6 +52,7 @@ relationships:
     - Amazon Q Developer
     - TAKT
     - Headroom
+    - Agentic Workflows
 ---
 # **GitHub Copilot CLI 調査レポート**
 
