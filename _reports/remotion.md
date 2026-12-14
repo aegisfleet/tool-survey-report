@@ -6,7 +6,7 @@ category: 動画生成/マルチメディア処理
 developer: Remotion AG
 official_site: https://www.remotion.dev/
 date: '2026-02-23'
-last_updated: '2026-11-14'
+last_updated: '2026-12-14'
 tags:
   - 動画編集
   - React
@@ -24,7 +24,7 @@ quick_summary:
     - Web開発者
     - スタートアップ
     - SaaS企業
-  latest_highlight: 2026年11月に全エフェクトのWebGPU対応（v4.0.540）、Lambdaストリーミング出力やOpenTimelineIOインポート（v4.0.542）、Studioオーディオレベルメーター（v4.0.543）を追加
+  latest_highlight: 2026年11月〜12月にMotion Blur対応（v4.0.545）、Studioでの任意要素へのエフェクト追加・npx remotion whisper（v4.0.546）、静止画レンダー無料化（v4.0.548）、Remotion Timeline等を拡充
   update_frequency: 高
 evaluation:
   score: 88
@@ -54,6 +54,8 @@ relationships:
     - OpenCut
     - Moodreel
     - Manim
+    - HyperFrames
+    - FFmpeg
 ---
 # **Remotion 調査レポート**
 
@@ -68,7 +70,7 @@ relationships:
   * DeepWiki: [https://deepwiki.com/remotion-dev/remotion](https://deepwiki.com/remotion-dev/remotion)
   * ドキュメント: [https://www.remotion.dev/docs/](https://www.remotion.dev/docs/)
   * レビューサイト: [Product Hunt](https://www.producthunt.com/products/remotion) | [G2](https://www.g2.com/products/remotion/reviews)
-* **カテゴリ**: 動画編集
+* **カテゴリ**: 動画生成/マルチメディア処理
 * **概要**: Remotionは、Reactを使用してMP4やProRes等の動画をプログラムで作成できるフレームワークです。HTML、CSS、SVG、WebGPUなどの標準的なWeb技術で各フレームを描画し、FFmpegやMediabunnyを用いて動画ファイルとして出力します。データ駆動型の動的動画生成や、ブラウザ上のインタラクティブなプレビュー編集（Remotion Studio）、AIコーディングエージェントとの連携に特化しています。
 
 ## **2. 目的と主な利用シーン**
@@ -111,11 +113,11 @@ swimlane-beta TB
 ## **3. 主要機能**
 
 * **Reactによる動画構成**: コンポーネントベースで動画のシーンや要素を管理し、`useCurrentFrame()` 等のフックでフレーム単位のアニメーションと再利用可能なテンプレートを構築可能。
-* **インタラクティブな Remotion Studio**: ブラウザベースのプレビュー環境に加え、2026年6月以降はキャンバス上での要素選択・ドラッグ・リサイズ・クロップ等の操作を直接コードへ書き戻すインタラクティブ編集に対応。オーディオレベルメーターやOpenTimelineIOインポートも備えます。
+* **インタラクティブな Remotion Studio**: ブラウザベースのプレビュー環境に加え、キャンバス上での要素選択・ドラッグ・リサイズ・クロップ等の操作を直接コードへ書き戻すインタラクティブ編集に対応。任意の要素へのエフェクト追加、インスペクターでの `linearTiming()` の長さ・イージング編集、オーディオレベルメーター、OpenTimelineIOインポート/エクスポートも備えます。
 * **Browser Studio (`remotion.new`)**: Rspack Browser APIを活用したブラウザ完結型Studioにより、ローカル環境構築なしで仮想ファイルシステム上の編集やRemotion Elementsの試用が可能。
-* **Agent Skills & WebMCP連携**: Claude Code、Cursor、Codex等のAIエージェント向けに公式スキル群（`remotion-dev/skills`）およびStudioを操作・エラー取得できるWebMCPツールを提供。
-* **Remotion Elements & 拡張パッケージ群**: インストール可能なUI/モーショングラフィックス集（Remotion Elements）に加え、`@remotion/effects`（全エフェクトWebGPU/WebGL2対応）、`@remotion/gsap`、`@remotion/whisper-webgpu`（ローカル音声文字起こし）、`@remotion/video-matting` などを提供。
-* **Remotion Player & クライアントサイドレンダリング**: 生成した動画をReactアプリ内で再生・操作できるPlayerと、ブラウザ上で直接書き出す `@remotion/web-renderer`（Mediabunny採用）を搭載。
+* **Agent Skills & WebMCP連携**: Claude Code、Cursor、Codex等のAIエージェント向けに公式スキル群（`remotion-dev/skills`、`/remotion-elements` 等）およびStudioを操作・エラー取得できるWebMCPツールを提供。
+* **Remotion Elements & 拡張パッケージ群**: インストール可能なUI/モーショングラフィックス集（Remotion Elements）に加え、`@remotion/effects`（全エフェクトWebGPU/WebGL2対応・16-bit精度維持）、`@remotion/motion-blur`（GPU合成対応の `<HtmlInCanvasMotionBlur>` や `TransitionSeries` の `motionBlur`）、`@remotion/gsap`、`@remotion/whisper-webgpu`（`npx remotion whisper` によるローカル音声文字起こし）、`@remotion/video-matting` などを提供。
+* **Remotion Player & クライアントサイドレンダリング**: 生成した動画をReactアプリ内で再生・操作できるPlayerと、ブラウザ上で直接書き出す `@remotion/web-renderer`（Mediabunny採用）を搭載。さらにRemotion StoreではPlayerと連携するカスタマイズ可能なマルチトラックUI「Remotion Timeline」も提供しています。
 * **Remotion Lambda / Vercel**: AWS Lambdaで動画をチャンク分割・並列レンダリングし、ストリーミング出力（`renderMediaOnLambdaAndStream()`）にも対応するサーバーレス基盤。
 
 ## **4. 動作原理・システム構成**
@@ -155,7 +157,7 @@ flowchart TD
 
 * **特筆すべき要素技術**:
   * **フレーム同期と `premountFor`**: 非同期リソース読み込みによるフレーム落ちを防ぐ `delayRender()` 機構と、コンポーネントを事前にマウントしてメディアを準備する `premountFor`（2026年10月よりStudioでデフォルト2秒）を採用。
-  * **WebGPU & 共有メモリ最適化**: 全エフェクトのWebGPUバックエンド化とChrome–FFmpeg間の共有メモリ転送・バックプレッシャー制御により、高解像度レンダリングのメモリ効率と速度を高めています。
+  * **WebGPU & 共有メモリ最適化**: 全エフェクトのWebGPUバックエンド化（パス間16-bit精度維持）と `<HtmlInCanvasMotionBlur>` 等のGPU合成、Chrome–FFmpeg間の共有メモリ転送・バックプレッシャー制御により、高解像度レンダリングのメモリ効率と速度を高めています。
 
 ## **5. 開始手順・セットアップ**
 
@@ -216,7 +218,7 @@ flowchart TD
 | **Company License (Automators)** | $0.01/レンダー<br>（最低$100/月） | 4人以上の営利企業向け。バッチ処理、Prompt-to-Videoアプリ、Remotion Player組み込み等の自動生成プロダクト向け従量課金。 |
 | **Enterprise License** | $500/月〜 | カスタム契約・請求書払い、専用Slack/Discord/Teamsサポート、コンプライアンス文書対応、月次コンサルティング、Editor Starter付属。 |
 
-* **課金体系**: 企業規模（4人以上の営利組織か否か）と利用形態（Creators：制作者席数単位 / Automators：レンダリング実行回数単位）によるハイブリッドライセンス体系です。2026年11月に旧ライセンスポータル（`remotion.pro`）は廃止され、公式サイトの料金ページ（`https://www.remotion.dev/pricing`）へ統合されました。
+* **課金体系**: 企業規模（4人以上の営利組織か否か）と利用形態（Creators：制作者席数単位 / Automators：レンダリング実行回数単位）によるハイブリッドライセンス体系です。2026年11月に旧ライセンスポータル（`remotion.pro`）は廃止され、公式サイトの料金ページ（`https://www.remotion.dev/pricing`）へ統合されました。また、v4.0.548（2026年11月30日）以降はCompany Licenseにおいて静止画レンダリング（Still renders）が従量課金の対象外（追加費用なし）となっています。これとは別に、Remotion Storeでは「Remotion Timeline」（$300/プロジェクト）などのUIコンポーネントも販売されています。
 * **無料トライアル**: 評価目的での利用は期間制限なくFree Licenseで検証可能です。
 
 ## **9. 導入実績・事例**
@@ -239,7 +241,7 @@ flowchart TD
 
 * **API**: `@remotion/renderer`（Node.js API）および `@remotion/lambda-client` / `@remotion/serverless-client` を提供しており、バックエンドやCLIからレンダリング・ストリーミング出力を制御できます。GoやPHP向けのLambda SDKも用意されています。
 * **外部サービス連携**:
-  * **AWS Lambda**: `@remotion/lambda` によりサーバーレス並列レンダリングとS3/R2出力に対応。
+  * **AWS Lambda**: `@remotion/lambda` によりサーバーレス並列レンダリングとS3/R2出力に対応。Terraformを用いたデプロイも公式サポートされています。
   * **Vercel**: `@remotion/vercel` によりVercel Functions / Vercel Sandboxでのレンダリングに対応。
   * **Google Cloud Run**: `@remotion/cloudrun` によりコンテナベースのサーバーレスレンダリングに対応。
   * **ElevenLabs**: `@remotion/elevenlabs` による音声合成・キャプション生成連携。
@@ -264,7 +266,7 @@ flowchart TD
 
 ## **13. 操作性 (UI/UX) と学習コスト**
 
-* **UI/UX**: Remotion Studioはタイムライン、インスペクター、アセットブラウザーを備えた本格的な動画エディタに近い操作感へ進化しています。2026年のアップデートにより、キャンバス上でのスナップ付きドラッグ配置、カラーカーブのGUI編集、音声レベルメーター、コンポジションのタブ切り替え、ハイコントラストモードが実装され、コードとビジュアル編集をシームレスに行き来できます。
+* **UI/UX**: Remotion Studioはタイムライン、インスペクター、アセットブラウザーを備えた本格的な動画エディタに近い操作感へ進化しています。2026年のアップデートにより、キャンバス上でのスナップ付きドラッグ配置、任意要素へのエフェクト追加、カラーカーブや `linearTiming()` のGUI編集、音声レベルメーター、設定検索、コンポジションのタブ切り替え、ハイコントラストモードが実装され、コードとビジュアル編集をシームレスに行き来できます。
 * **学習コスト**: ReactとTypeScriptの経験者であれば数時間で基礎を習得できますが、フレームベースの時間軸制御（`useCurrentFrame` / `interpolate` / `spring`）や動画レンダリング特有の非同期処理制御には一定の慣れが必要です。
 
 ## **14. ベストプラクティス**
@@ -292,6 +294,12 @@ flowchart TD
 
 ## **16. 直近半年のアップデート情報**
 
+* **2026-12-07 (v4.0.549)**: `@remotion/effects` に2色バンドの `repeatingLinearGradient()` を追加。`@remotion/player` に `audioContextMode` を導入し、パッケージマネージャー `vlt` をサポート。v5.0に向けてCLIの未知フラグに対する警告（v5.0で拒否予定）を追加。
+* **2026-11-30 (v4.0.548)**: Company Licenseにおいて静止画レンダリング（Still renders）を追加料金なし（$0.01/render課金の対象外）へ改定。`<HtmlInCanvas>` の描画領域を拡張する `growBounds`、`@remotion/studio` インスペクターでの `linearTiming()` 編集、`@remotion/media` の `pauseWhenBuffering` を追加。
+* **2026-11-24 (v4.0.547)**: `remotion elements add-library` CLIおよび `/remotion-elements` スキルを追加。`@remotion/effects` でWebGPUエフェクトのパス間16-bit精度を維持し、Studioに設定検索とインライン説明を追加。
+* **2026-11-23 (v4.0.546)**: `@remotion/studio` で任意の要素にエフェクトを追加可能に。ローカル文字起こし・モデル管理用の `npx remotion whisper` コマンドや、Studioのダブルクリック動作設定を追加。
+* **2026-11-18 (v4.0.545)**: モーションブラーに本格対応し、`@remotion/transitions` の `TransitionSeries.Transition` へ `motionBlur` を追加。`<HtmlInCanvasMotionBlur>` のGPU合成や `disabledInPreview` も実装。
+* **2026-11-16 (v4.0.544)**: `@remotion/lambda` のTerraformデプロイに対応。`@remotion/studio` にOpenTimelineエクスポート機能やインスペクターでの全ガイド一覧表示を追加し、レンダリング時の `schema` によるprops検証を有効化。
 * **2026-11-11 (v4.0.543)**: Studioにオーディオレベルメーターを追加。CLIに `open-timeline import` / `canvas-capture import` を追加し、`remotion.pro` を廃止して `remotion.dev/pricing` へ統合。`@remotion/skills` でStudioインタラクティブ編集をデフォルト化。
 * **2026-11-09 (v4.0.542)**: `@remotion/lambda-client` にストリーミング出力API（`renderMediaOnLambdaAndStream()` 等）とチャンク指定（`chunks`）を追加。StudioのOpenTimelineIOインポートや `@remotion/effects` の `magnify()` / `lightning()` を追加。
 * **2026-11-02 (v4.0.540)**: `@remotion/effects` の全エフェクトがWebGPU（およびWebGL2）バックエンドに対応。Chrome 158、Rspack 2.3、Mediabunny 1.64.0へアップデート。
