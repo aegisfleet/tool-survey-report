@@ -50,7 +50,7 @@ links:
   documentation: https://www.open-notebook.ai/basics
 videos:
   youtube: https://youtu.be/KIZdEhg4UJU
-  youtube_shorts: https://youtu.be/QVjN8tAP8tE
+  youtube_shorts: https://youtu.be/QDxHzR2Wt_I
 relationships:
   related_tools:
     - Gemini Notebook
