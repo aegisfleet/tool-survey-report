@@ -45,6 +45,9 @@ evaluation:
 links:
   github: https://github.com/anomalyco/hex
   documentation: https://github.com/anomalyco/hex/tree/dev/docs
+videos:
+  youtube: https://youtu.be/PncGGL4eX0g
+  youtube_shorts: https://youtu.be/zwR3IMslG-0
 relationships:
   related_tools:
     - OpenCode
