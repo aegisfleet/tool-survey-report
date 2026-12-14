@@ -40,6 +40,9 @@ evaluation:
 links:
   github: https://github.com/yt-dlp/yt-dlp
   deepwiki: https://deepwiki.com/yt-dlp/yt-dlp
+videos:
+  youtube: https://youtu.be/0ykp6cxTBUk
+  youtube_shorts: https://youtu.be/SarHPJG2CfM
 relationships:
   related_tools:
     - FFmpeg
