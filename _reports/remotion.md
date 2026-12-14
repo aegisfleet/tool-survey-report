@@ -46,6 +46,9 @@ links:
   github: https://github.com/remotion-dev/remotion
   deepwiki: https://deepwiki.com/remotion-dev/remotion
   documentation: https://www.remotion.dev/docs/
+videos:
+  youtube: https://youtu.be/WYj2S2OsbJ8
+  youtube_shorts: https://youtu.be/dCyCitsqJLo
 relationships:
   parent: React
   related_tools:
