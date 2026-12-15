@@ -45,6 +45,7 @@ links:
 relationships:
   related_tools:
     - Snowflake
+    - Data Studio
 ---
 
 # **Apache Superset 調査レポート**

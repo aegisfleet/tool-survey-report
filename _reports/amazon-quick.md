@@ -45,6 +45,7 @@ relationships:
     - AWS Quick
     - Amazon QuickSight
     - Microsoft 365 Copilot
+    - Data Studio
 ---
 # **Amazon Quick 調査レポート**
 
