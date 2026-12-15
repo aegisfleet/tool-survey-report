@@ -43,6 +43,9 @@ evaluation:
 links:
   github: https://github.com/calesthio/OpenMontage
   deepwiki: https://deepwiki.com/calesthio/OpenMontage
+relationships:
+  related_tools:
+    - HyperFrames
 ---
 
 # **OpenMontage 調査レポート**
