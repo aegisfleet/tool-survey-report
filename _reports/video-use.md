@@ -42,6 +42,7 @@ relationships:
   related_tools:
     - LongCat-Video
     - AutoClip
+    - HyperFrames
 ---
 
 # **video-use 調査レポート**
