@@ -42,6 +42,9 @@ links:
   github: https://github.com/heygen-com/hyperframes
   deepwiki: https://deepwiki.com/heygen-com/hyperframes
   documentation: https://hyperframes.heygen.com/introduction
+videos:
+  youtube: https://youtu.be/HfJ3GHY8HfE
+  youtube_shorts: https://youtu.be/OOHSsIHoUkM
 relationships:
   parent: HeyGen
   related_tools:
