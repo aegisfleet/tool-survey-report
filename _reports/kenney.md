@@ -2,7 +2,7 @@
 title: Kenney 調査レポート
 tool_name: Kenney
 tool_reading: ケニー
-category: グラフィック/アセット
+category: アセット/素材ライブラリ
 developer: Kenney (Kenney Vleugels)
 official_site: https://kenney.nl/
 date: '2026-12-12'

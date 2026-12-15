@@ -2,7 +2,7 @@
 title: Android Skills 調査レポート
 tool_name: Android Skills
 tool_reading: アンドロイド スキルズ
-category: モバイル開発
+category: Android開発
 developer: Google
 official_site: https://developer.android.com/tools/agents/android-skills
 date: '2026-04-18'
@@ -92,7 +92,7 @@ relationships:
 graph TD
     GitHub["Android Skills (GitHub)"] -->|ダウンロード| LocalDir["ローカルディレクトリ (.skills/)"]
     LocalDir -->|コンテキストとして参照| AIAgent["AIエージェント (Gemini, Antigravity等)"]
-    AIAgent -->|指示・パターン適用| CodeGeneration["コード生成 / 修正提案"]
+    AIAgent -->|"指示・パターン適用"| CodeGeneration["コード生成 / 修正提案"]
 ```
 
 ## **5. 開始手順・セットアップ**

@@ -2,7 +2,7 @@
 title: Android CLI 調査レポート
 tool_name: Android CLI
 tool_reading: アンドロイド シーエルアイ
-category: モバイル開発
+category: Android開発
 developer: Google
 official_site: https://developer.android.com/tools/agents/android-cli
 date: '2026-04-18'
@@ -94,15 +94,15 @@ relationships:
 ```mermaid
 graph TD
     User["ユーザー / AIエージェント"] -->|コマンド実行| AndroidCLI["Android CLI"]
-    AndroidCLI -->|内包・ラップ| ADB["ADB (Android Debug Bridge)"]
-    AndroidCLI -->|内包・ラップ| SDKManager["Android SDK Manager"]
-    AndroidCLI -->|内包・ラップ| Emulator["Android Emulator"]
+    AndroidCLI -->|"内包・ラップ"| ADB["ADB (Android Debug Bridge)"]
+    AndroidCLI -->|"内包・ラップ"| SDKManager["Android SDK Manager"]
+    AndroidCLI -->|"内包・ラップ"| Emulator["Android Emulator"]
 
-    ADB -->|操作・情報取得| Device["物理デバイス / 仮想デバイス"]
-    Emulator -->|起動・管理| Device
+    ADB -->|"操作・情報取得"| Device["物理デバイス / 仮想デバイス"]
+    Emulator -->|"起動・管理"| Device
 
-    Device -->|出力・データ| AndroidCLI
-    AndroidCLI -->|標準出力 / JSON / 画像| User
+    Device -->|"出力・データ"| AndroidCLI
+    AndroidCLI -->|"標準出力 / JSON / 画像"| User
 ```
 
 ## **5. 開始手順・セットアップ**

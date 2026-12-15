@@ -2,7 +2,7 @@
 title: Blendkit 調査レポート
 tool_name: Blendkit
 tool_reading: ブレンドキット
-category: グラフィック/アセット
+category: アセット/素材ライブラリ
 developer: Blendkit
 official_site: https://www.blendkit.com/
 date: '2026-10-15'

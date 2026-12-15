@@ -2,7 +2,7 @@
 title: All SVG Icons 調査レポート
 tool_name: All SVG Icons
 tool_reading: オールエスブイジーアイコンズ
-category: グラフィック/アセット
+category: アセット/素材ライブラリ
 developer: All SVG Icons
 official_site: https://allsvgicons.com/
 date: '2026-03-11'
