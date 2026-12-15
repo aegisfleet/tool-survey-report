@@ -1,6 +1,14 @@
+import json
 import unittest
+from datetime import datetime, timezone
 
-from scripts.fetch_youtube_videos import build_videos_payload, parse_playlist_feed
+from scripts.fetch_youtube_videos import (
+    build_videos_payload,
+    fetch_playlist_videos_resilient,
+    parse_api_playlist_items,
+    parse_playlist_feed,
+    parse_playlist_html,
+)
 
 SAMPLE_FEED_XML = """<?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
@@ -23,6 +31,77 @@ SAMPLE_FEED_XML = """<?xml version="1.0" encoding="UTF-8"?>
 </feed>
 """
 
+SAMPLE_API_PAYLOAD = {
+    "items": [
+        {
+            "snippet": {
+                "title": "Deleted video",
+                "publishedAt": "2026-12-14T00:00:00Z",
+                "resourceId": {"videoId": "deletedVid00"},
+            },
+            "contentDetails": {
+                "videoId": "deletedVid00",
+                "videoPublishedAt": "2026-12-14T00:00:00Z",
+            },
+        },
+        {
+            "snippet": {
+                "title": "Older API Video",
+                "publishedAt": "2026-12-12T10:00:00Z",
+                "resourceId": {"videoId": "olderApi0001"},
+                "thumbnails": {
+                    "high": {"url": "https://i.ytimg.com/vi/olderApi0001/hqdefault.jpg"},
+                },
+            },
+            "contentDetails": {
+                "videoId": "olderApi0001",
+                "videoPublishedAt": "2026-12-12T10:03:04Z",
+            },
+        },
+        {
+            "snippet": {
+                "title": "Newer API Video",
+                "publishedAt": "2026-12-13T15:00:00Z",
+                "resourceId": {"videoId": "newerApi0002"},
+                "thumbnails": {
+                    "high": {"url": "https://i.ytimg.com/vi/newerApi0002/hqdefault.jpg"},
+                },
+            },
+            "contentDetails": {
+                "videoId": "newerApi0002",
+                "videoPublishedAt": "2026-12-13T16:00:00Z",
+            },
+        },
+    ]
+}
+
+SAMPLE_PLAYLIST_HTML = (
+    "<html><head></head><body><script>var ytInitialData = "
+    + json.dumps(
+        {
+            "contents": {
+                "playlistVideoListRenderer": {
+                    "contents": [
+                        {
+                            "playlistVideoRenderer": {
+                                "videoId": "newestHtml01",
+                                "title": {"runs": [{"text": "Newest HTML Video"}]},
+                            }
+                        },
+                        {
+                            "playlistVideoRenderer": {
+                                "videoId": "cachedHtml02",
+                                "title": {"simpleText": "Cached HTML Video"},
+                            }
+                        },
+                    ]
+                }
+            }
+        }
+    )
+    + ";</script></body></html>"
+)
+
 
 class TestFetchYoutubeVideos(unittest.TestCase):
     def test_parse_playlist_feed_sorts_newest_first_and_formats_jst_date(self) -> None:
@@ -44,6 +123,61 @@ class TestFetchYoutubeVideos(unittest.TestCase):
         self.assertEqual(payload["shorts_playlist_url"], "https://www.youtube.com/playlist?list=PL_SHORTS")
         self.assertEqual(len(payload["landscape"]), 2)
         self.assertEqual(len(payload["shorts"]), 2)
+
+    def test_parse_api_playlist_items_filters_deleted_and_sorts_newest_first(self) -> None:
+        items = parse_api_playlist_items(SAMPLE_API_PAYLOAD)
+        self.assertEqual(len(items), 2)
+        self.assertEqual(items[0]["id"], "newerApi0002")
+        self.assertEqual(items[0]["published_date"], "2026.12.14")
+        self.assertEqual(items[1]["id"], "olderApi0001")
+        self.assertEqual(items[1]["published_date"], "2026.12.12")
+
+    def test_parse_playlist_html_preserves_order_and_resolves_dates(self) -> None:
+        existing = {
+            "cachedHtml02": {
+                "id": "cachedHtml02",
+                "published": "2026-12-12T10:03:04+00:00",
+                "published_date": "2026.12.12",
+            }
+        }
+        items = parse_playlist_html(
+            SAMPLE_PLAYLIST_HTML,
+            existing_by_id=existing,
+            watch_date_fetcher=lambda vid: (
+                datetime(2026, 12, 14, 16, 0, 0, tzinfo=timezone.utc)
+                if vid == "newestHtml01"
+                else None
+            ),
+        )
+        self.assertEqual([it["id"] for it in items], ["newestHtml01", "cachedHtml02"])
+        self.assertEqual(items[0]["published_date"], "2026.12.15")
+        self.assertEqual(items[1]["published_date"], "2026.12.12")
+
+    def test_resilient_fetcher_falls_back_from_rss_to_html(self) -> None:
+        def failing_rss(_pid: str) -> str:
+            raise OSError("HTTP Error 503: Service Unavailable")
+
+        items, source = fetch_playlist_videos_resilient(
+            "PL_TEST",
+            api_key="",
+            rss_fetcher=failing_rss,
+            html_fetcher=lambda _pid: SAMPLE_PLAYLIST_HTML,
+            watch_date_fetcher=lambda _vid: datetime(2026, 12, 15, 0, 0, 0, tzinfo=timezone.utc),
+        )
+        self.assertEqual(source, "html")
+        self.assertEqual(len(items), 2)
+        self.assertEqual(items[0]["id"], "newestHtml01")
+
+    def test_resilient_fetcher_prefers_api_when_key_present(self) -> None:
+        items, source = fetch_playlist_videos_resilient(
+            "PL_TEST",
+            api_key="test-key",
+            api_fetcher=lambda _pid, _key: SAMPLE_API_PAYLOAD,
+            rss_fetcher=lambda _pid: (_ for _ in ()).throw(AssertionError("RSS should not run")),
+            html_fetcher=lambda _pid: (_ for _ in ()).throw(AssertionError("HTML should not run")),
+        )
+        self.assertEqual(source, "api")
+        self.assertEqual(items[0]["id"], "newerApi0002")
 
 
 if __name__ == "__main__":
