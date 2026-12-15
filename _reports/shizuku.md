@@ -2,7 +2,7 @@
 title: Shizuku 調査レポート
 tool_name: Shizuku
 tool_reading: シズク
-category: モバイル開発
+category: Android開発
 developer: RikkaApps
 official_site: https://shizuku.rikka.app/
 date: '2026-10-06'
@@ -85,8 +85,8 @@ links:
 
 ```mermaid
 graph TD
-    A[Shizuku対応アプリ] -->|Binder IPC<br>APIリクエスト| B(Shizukuサーバープロセス<br>adb / root権限)
-    B -->|Binder IPC<br>権限昇格されたリクエスト| C[Android システムサーバー]
+    A[Shizuku対応アプリ] -->|"Binder IPC<br>APIリクエスト"| B("Shizukuサーバープロセス<br>adb / root権限")
+    B -->|"Binder IPC<br>権限昇格されたリクエスト"| C[Android システムサーバー]
     C -->|レスポンス| B
     B -->|レスポンス| A
 ```
