@@ -1,19 +1,67 @@
 {
-  "updated_at": "2026-12-13T22:42:11.732808+09:00",
+  "updated_at": "2026-12-15T14:24:19.861851+09:00",
   "landscape_playlist_url": "https://www.youtube.com/playlist?list=PLXVgReDnqtlg",
   "shorts_playlist_url": "https://www.youtube.com/playlist?list=PLN_9hnY8ZxHs",
   "landscape": [
     {
-      "id": "ViS8MQfVlQs",
-      "title": "【ツール解説】Open Notebook｜Gemini NotebookのOSS代替・完全ローカル対応",
-      "url": "https://youtu.be/ViS8MQfVlQs",
-      "published": "2026-12-13T13:19:50+00:00",
-      "published_date": "2026.12.13",
-      "thumbnail": "https://i3.ytimg.com/vi/ViS8MQfVlQs/hqdefault.jpg"
+      "id": "N2wVvq1xdVs",
+      "title": "root不要・エミュレータなしでAndroid上でiOSが動く！｜iDroid解説",
+      "url": "https://youtu.be/N2wVvq1xdVs",
+      "published": "2026-12-15T04:58:39+00:00",
+      "published_date": "2026.12.15",
+      "thumbnail": "https://i3.ytimg.com/vi/N2wVvq1xdVs/hqdefault.jpg"
+    },
+    {
+      "id": "X4a0T3JpnAA",
+      "title": "Docker Desktop不要！compose.yamlがそのまま動く｜wslc-compose-go解説",
+      "url": "https://youtu.be/X4a0T3JpnAA",
+      "published": "2026-12-15T02:33:03+00:00",
+      "published_date": "2026.12.15",
+      "thumbnail": "https://i1.ytimg.com/vi/X4a0T3JpnAA/hqdefault.jpg"
+    },
+    {
+      "id": "0ykp6cxTBUk",
+      "title": "無料OSSで動画保存を自動化！2026年最新構築と注意点｜yt-dlp解説",
+      "url": "https://youtu.be/0ykp6cxTBUk",
+      "published": "2026-12-14T15:05:10+00:00",
+      "published_date": "2026.12.15",
+      "thumbnail": "https://i1.ytimg.com/vi/0ykp6cxTBUk/hqdefault.jpg"
+    },
+    {
+      "id": "WYj2S2OsbJ8",
+      "title": "Reactで動画を自動生成！実はこの動画もRemotion製｜Remotion解説",
+      "url": "https://youtu.be/WYj2S2OsbJ8",
+      "published": "2026-12-14T13:43:56+00:00",
+      "published_date": "2026.12.14",
+      "thumbnail": "https://i4.ytimg.com/vi/WYj2S2OsbJ8/hqdefault.jpg"
+    },
+    {
+      "id": "PncGGL4eX0g",
+      "title": "完全無料＆ローカルで爆速文字起こし！Rust製AI音声入力｜Hex解説",
+      "url": "https://youtu.be/PncGGL4eX0g",
+      "published": "2026-12-14T10:48:31+00:00",
+      "published_date": "2026.12.14",
+      "thumbnail": "https://i1.ytimg.com/vi/PncGGL4eX0g/hqdefault.jpg"
+    },
+    {
+      "id": "o1duPM24zqY",
+      "title": "複数AIが並列開発＆ブラウザ検証まで自動化！｜Google Antigravity解説",
+      "url": "https://youtu.be/o1duPM24zqY",
+      "published": "2026-12-13T23:50:21+00:00",
+      "published_date": "2026.12.14",
+      "thumbnail": "https://i4.ytimg.com/vi/o1duPM24zqY/hqdefault.jpg"
+    },
+    {
+      "id": "KIZdEhg4UJU",
+      "title": "完全ローカルで動くOSS版NotebookLM！プライバシー重視のAIノート｜Open Notebook解説",
+      "url": "https://youtu.be/KIZdEhg4UJU",
+      "published": "2026-12-13T17:49:58+00:00",
+      "published_date": "2026.12.14",
+      "thumbnail": "https://i4.ytimg.com/vi/KIZdEhg4UJU/hqdefault.jpg"
     },
     {
       "id": "Gfl7zhLkxQU",
-      "title": "【ツール解説】Muse｜専用VMでWeb操作も決済も代行するMetaのAI",
+      "title": "専用VMでWeb操作も決済も代行！Metaの自律AIエージェント｜Muse解説",
       "url": "https://youtu.be/Gfl7zhLkxQU",
       "published": "2026-12-13T10:44:56+00:00",
       "published_date": "2026.12.13",
@@ -21,7 +69,7 @@
     },
     {
       "id": "T1e4uI-aTE8",
-      "title": "【ツール解説】Meltype（メルタイプ）｜半角全角キー不要で日英を自動判定するローカルIME",
+      "title": "半角全角キー不要で日英を自動判定！ローカル完結AI変換｜Meltype解説",
       "url": "https://youtu.be/T1e4uI-aTE8",
       "published": "2026-12-13T08:03:01+00:00",
       "published_date": "2026.12.13",
@@ -29,7 +77,7 @@
     },
     {
       "id": "3SHA1k54LyE",
-      "title": "【ツール解説】e2e（イーツーイー）｜AI×ゼロ課金リプレイの次世代E2Eテスト",
+      "title": "AI×ゼロ課金リプレイでテストを自動化！次世代E2Eテスト｜e2e解説",
       "url": "https://youtu.be/3SHA1k54LyE",
       "published": "2026-12-13T05:17:46+00:00",
       "published_date": "2026.12.13",
@@ -37,7 +85,7 @@
     },
     {
       "id": "VBD0CLeAYNo",
-      "title": "【ツール解説】AWS Emulator｜Docker不要・単一バイナリでAWS環境をローカル再現",
+      "title": "Docker不要＆単一バイナリでAWS環境をローカル再現！｜AWS Emulator解説",
       "url": "https://youtu.be/VBD0CLeAYNo",
       "published": "2026-12-12T12:45:51+00:00",
       "published_date": "2026.12.12",
@@ -45,7 +93,7 @@
     },
     {
       "id": "wXXeWg5i86E",
-      "title": "【ツール解説】imozuru（イモヅル）｜AIに一次資料の裏付けを強制するリサーチスキル",
+      "title": "AIに一次資料の裏付けを強制！ハルシネーションを防ぐ調査スキル｜imozuru解説",
       "url": "https://youtu.be/wXXeWg5i86E",
       "published": "2026-12-12T10:03:04+00:00",
       "published_date": "2026.12.12",
@@ -54,12 +102,60 @@
   ],
   "shorts": [
     {
-      "id": "2UI69XGj1jA",
-      "title": "Open Notebook｜Gemini NotebookのOSS代替 #Shorts",
-      "url": "https://youtu.be/2UI69XGj1jA",
-      "published": "2026-12-13T13:19:45+00:00",
-      "published_date": "2026.12.13",
-      "thumbnail": "https://i3.ytimg.com/vi/2UI69XGj1jA/hqdefault.jpg"
+      "id": "VC_z1DANA9U",
+      "title": "root不要でAndroid上でiOSが動く！｜iDroid #Shorts",
+      "url": "https://youtu.be/VC_z1DANA9U",
+      "published": "2026-12-15T04:58:48+00:00",
+      "published_date": "2026.12.15",
+      "thumbnail": "https://i3.ytimg.com/vi/VC_z1DANA9U/hqdefault.jpg"
+    },
+    {
+      "id": "G-V3nNZgJq4",
+      "title": "Docker不要でcompose.yamlが動く！｜wslc-compose-go #Shorts",
+      "url": "https://youtu.be/G-V3nNZgJq4",
+      "published": "2026-12-15T02:33:18+00:00",
+      "published_date": "2026.12.15",
+      "thumbnail": "https://i4.ytimg.com/vi/G-V3nNZgJq4/hqdefault.jpg"
+    },
+    {
+      "id": "SarHPJG2CfM",
+      "title": "yt-dlp｜安全・高画質・自動化の定番「yt-dlp」 #Shorts",
+      "url": "https://youtu.be/SarHPJG2CfM",
+      "published": "2026-12-14T15:05:18+00:00",
+      "published_date": "2026.12.15",
+      "thumbnail": "https://i4.ytimg.com/vi/SarHPJG2CfM/hqdefault.jpg"
+    },
+    {
+      "id": "dCyCitsqJLo",
+      "title": "Remotion｜React で動画を自動生成「Video as Code」 #Shorts",
+      "url": "https://youtu.be/dCyCitsqJLo",
+      "published": "2026-12-14T13:44:04+00:00",
+      "published_date": "2026.12.14",
+      "thumbnail": "https://i1.ytimg.com/vi/dCyCitsqJLo/hqdefault.jpg"
+    },
+    {
+      "id": "zwR3IMslG-0",
+      "title": "Hex｜月額ゼロ・完全ローカルで動くRust製AI音声入力！ #Shorts",
+      "url": "https://youtu.be/zwR3IMslG-0",
+      "published": "2026-12-14T10:48:22+00:00",
+      "published_date": "2026.12.14",
+      "thumbnail": "https://i3.ytimg.com/vi/zwR3IMslG-0/hqdefault.jpg"
+    },
+    {
+      "id": "QDxHzR2Wt_I",
+      "title": "Open Notebook｜完全ローカルのAIリサーチ基盤を徹底解説 #Shorts",
+      "url": "https://youtu.be/QDxHzR2Wt_I",
+      "published": "2026-12-14T00:14:25+00:00",
+      "published_date": "2026.12.14",
+      "thumbnail": "https://i2.ytimg.com/vi/QDxHzR2Wt_I/hqdefault.jpg"
+    },
+    {
+      "id": "VA3X_dKKET4",
+      "title": "Google Antigravity｜ローカル・CLI・SSH・クラウドの全体像 #Shorts",
+      "url": "https://youtu.be/VA3X_dKKET4",
+      "published": "2026-12-13T23:50:09+00:00",
+      "published_date": "2026.12.14",
+      "thumbnail": "https://i3.ytimg.com/vi/VA3X_dKKET4/hqdefault.jpg"
     },
     {
       "id": "N4DZs51Yg5M",
