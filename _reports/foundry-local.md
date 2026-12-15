@@ -47,6 +47,7 @@ relationships:
   related_tools:
     - Ollama
     - LM Studio
+    - llmfit
 ---
 
 # **Foundry Local 調査レポート**

@@ -51,6 +51,7 @@ relationships:
     - Foundry Local
     - Thunderbolt
     - Magnitude
+    - llmfit
 ---
 
 # **LM Studio 調査レポート**

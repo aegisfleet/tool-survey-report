@@ -56,6 +56,7 @@ relationships:
     - Foundry Local
     - Thunderbolt
     - Magnitude
+    - llmfit
 ---
 
 # **Ollama 調査レポート**
