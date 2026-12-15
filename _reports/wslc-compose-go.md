@@ -44,6 +44,9 @@ evaluation:
   summary: WSL Containers（wslc）環境でDocker Desktop不要のマルチコンテナ開発を実現する実用性の高いGo製Composeツール
 links:
   github: https://github.com/DawnMagnet/wslc-compose-go
+videos:
+  youtube: https://youtu.be/X4a0T3JpnAA
+  youtube_shorts: https://youtu.be/G-V3nNZgJq4
 relationships:
   related_tools:
     - WSL
