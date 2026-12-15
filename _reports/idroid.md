@@ -47,6 +47,9 @@ evaluation:
 links:
   github: https://github.com/tiann/iDroid
   documentation: https://github.com/tiann/iDroid/blob/main/docs/architecture.md
+videos:
+  youtube: https://youtu.be/N2wVvq1xdVs
+  youtube_shorts: https://youtu.be/VC_z1DANA9U
 relationships:
   related_tools:
     - Wine
