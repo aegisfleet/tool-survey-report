@@ -43,6 +43,7 @@ links:
 relationships:
   related_tools:
     - Syncthing
+    - TailRemote
 ---
 
 # **Tailscale 調査レポート**

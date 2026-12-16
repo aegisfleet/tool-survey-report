@@ -39,6 +39,7 @@ evaluation:
 relationships:
   related_tools:
     - agent-desktop
+    - TailRemote
 ---
 
 # **Casement 調査レポート**
