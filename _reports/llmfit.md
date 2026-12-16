@@ -45,6 +45,9 @@ evaluation:
 links:
   github: https://github.com/AlexsJones/llmfit
   deepwiki: https://deepwiki.com/AlexsJones/llmfit
+videos:
+  youtube: https://youtu.be/IRlFSElDJp0
+  youtube_shorts: https://youtu.be/mxRddyPJIaI
 relationships:
   related_tools:
     - Ollama
