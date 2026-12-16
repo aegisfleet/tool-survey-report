@@ -49,6 +49,7 @@ links:
 relationships:
   related_tools:
     - Strix
+    - Keygraph
     - Claude-BugHunter
     - Burp Suite
     - ZAP
