@@ -44,6 +44,7 @@ links:
 relationships:
   related_tools:
     - ARTEX
+    - Keygraph
 ---
 
 # **Strix 調査レポート**
