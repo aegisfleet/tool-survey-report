@@ -48,6 +48,9 @@ links:
   github: https://github.com/KeygraphHQ/shannon
   deepwiki: https://deepwiki.com/KeygraphHQ/shannon
   documentation: https://keygraph.io/docs/
+videos:
+  youtube: https://youtu.be/XCyvB9Eunnw
+  youtube_shorts: https://youtu.be/g7CqP_UuX7I
 relationships:
   related_tools:
     - Strix
