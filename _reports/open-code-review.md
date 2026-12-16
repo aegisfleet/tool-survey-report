@@ -6,7 +6,7 @@ category: AIコードレビュー
 developer: Alibaba Group
 official_site: https://open-codereview.ai/
 date: '2026-06-07'
-last_updated: '2026-11-26'
+last_updated: '2026-12-16'
 tags:
   - オープンソース
   - コードレビュー
@@ -21,7 +21,7 @@ quick_summary:
   target_users:
     - 開発者
     - DevOpsエンジニア
-  latest_highlight: 2026年11月にv1.14.0〜v1.14.3をリリースし、振る舞い・影響分析やSQL/Ruby/CUDAルール等を追加
+  latest_highlight: 2026年12月にv1.14.14をリリースし、Teraテンプレート対応やPRプッシュ時レビュー・重複コメント排除、ワークスペーススナップショット分析を追加
   update_frequency: 高
 evaluation:
   score: 83
@@ -71,7 +71,7 @@ relationships:
   * コミット前やブランチ開発中のローカル環境におけるセルフコードレビュー（`ocr review`）
   * GitHub Actions、GitLab CI、GerritなどのCI/CDパイプラインでの自動PR/MRレビュー
   * `ocr scan` による既存コードベースや特定ディレクトリの全ファイル監査
-  * Claude Code、Codex、Cursor、Kimi Code、OpenCodeなどのAIコーディングエージェントとの連携（Native Mode / Delegation Mode）
+  * Claude Code、Codex、Cursor、Kimi Code、OpenCode、Google AntigravityなどのAIコーディングエージェントとの連携（Native Mode / Delegation Mode）
 
 ### **2.1 代表的な利用フロー**
 
@@ -100,11 +100,11 @@ swimlane-beta TB
 
 ## **3. 主要機能**
 
-* **スマートファイルバンドリングと並列レビュー**: 関連性の高いファイル（例: 多言語リソースファイルや意味的に関連するファイル群）を単一のレビューユニットにまとめ、分離されたコンテキストを持つサブエージェントで並列処理する。
+* **スマートファイルバンドリングと並列レビュー**: 関連性の高いファイル（例: 多言語リソースファイルや意味的に関連するファイル群）を単一のレビューユニットにまとめ、分離されたコンテキストを持つサブエージェントで並列処理する。Teraテンプレートのallowlist対応やC/C++テスト・ベンチマーク自動除外も備える。
 * **決定論的ルールマッチングと多言語ルールセット**: テンプレートエンジンによりファイル特性に応じたレビュールール（NPE、スレッドセーフティ、XSS、SQLインジェクションなど）を自動適用し、Java、Go、TypeScript/JavaScript、Python、Rust、Ruby、SQL、HCL/Terraform、CUDA/HIP、HarmonyOS（`.ets`）など幅広い言語に対応する。
 * **全ファイルスキャン（`ocr scan`）**: Gitの差分だけでなく、リポジトリ全体や特定ディレクトリ・ファイル全体を対象とした監査を実行できる。中断時の `--resume` 再開にも対応する。
 * **2つの実行モード（Native Mode / Delegation Mode）**: OCR自身が設定済みLLMを呼び出す「Native Mode」に加え、Claude CodeやCursor等のホストエージェント側のモデル・サブスクリプション枠を使ってレビューを実行する「Delegation Mode」（`ocr delegate`）を備える。
-* **正確な位置特定・リフレクションと振る舞い・影響分析**: 独立したコメント位置特定モジュールとリフレクションモジュールにより誤記や行ズレを防止する。v1.14.0以降では変更の振る舞いや影響範囲を分析するオプション機能や重要度順ソートも搭載されている。
+* **正確な位置特定・リフレクションと振る舞い・影響分析**: 独立したコメント位置特定モジュールとリフレクションモジュールにより誤記や行ズレを防止する。v1.14.0以降では変更の振る舞いや影響範囲を分析するオプション機能（`--analysis`）や重要度順ソートを搭載し、v1.14.12〜v1.14.13では独立・共有スナップショットによる未コミットワークスペース分析にも対応した。GitHub Actionsでは重複インラインコメントの排除や既存コードと同一の提案スキップも自動で行われる。
 * **MCPおよびACP（Agent Client Protocol）連携**: 標準のMCPサーバー（stdio / Streamable HTTP）を外部ツールとしてエージェントに統合できるほか、OCR自体をACPアダプタ経由の専用レビューエージェントとして外部クライアントから呼び出せる。
 * **ブラウザベースSession ViewerとCI/CD向け出力**: `ocr viewer` コマンドでローカルWebUIを起動し、過去のセッション履歴やトークン消費量、指摘事項の修正・無視ステータスを管理できる。また `--format json --output` によりCI/CDパイプラインへ容易に組み込める。
 
@@ -116,7 +116,7 @@ Open Code ReviewはGo言語で実装された**ローカルファーストのハ
 flowchart TB
   subgraph Input_Layer["入力・トリガー層"]
     CLI["CLI (ocr review / scan / delegate)"]
-    IDE["VS Code拡張 / Agent Skills"]
+    IDE["VS Code・IntelliJ拡張 / Agent Skills"]
     CI["CI/CD (GitHub Actions / GitLab CI)"]
   end
 
@@ -151,10 +151,10 @@ flowchart TB
 
 * **アーキテクチャ特性**: プロジェクトのローカル環境またはCIランナー上で単一バイナリ（Go製）として動作し、ソースコードの解析とファイル選定をローカルで完結させた上で、必要なコンテキストのみを設定されたLLMエンドポイントへ送信する。
 * **主要コンポーネントとデータフロー**:
-  * **制御・抽出層（`gitcmd`, `diff`, `pathutil`, `scan`）**: Git 2.41以上を利用して差分や対象ファイルを漏れなく抽出し、テスト・自動生成物やCargoベンチマーク等をルールに基づき除外する。
+  * **制御・抽出層（`gitcmd`, `diff`, `pathutil`, `scan`）**: Git 2.41以上を利用して差分や対象ファイルを漏れなく抽出し（パーシャルクローンの遅延フェッチや未コミット変更のスナップショット固定にも対応）、テスト・自動生成物やC/C++・Cargoベンチマーク、シークレットパス等をルールに基づき除外する。
   * **エージェントループ層（`agent`, `llmloop`, `tool`, `mcp`, `behaviortask`）**: 分割されたファイルバンドルごとにサブエージェントを起動し、本番トレースから最適化された専用ツール群（`code_search`, `file_read`, `file_find`, 比較両側の差分参照など）やリモートMCPツールを通じて動的に文脈を取得する。
-  * **検証・永続化層（`suggestdiff`, `session`, `viewer`, `telemetry`）**: 生成されたコメントは独立した位置特定・リフレクション処理で検証され、JSONL形式のセッションログとして保存される。実行メトリクスやトレースはOpenTelemetry（v1.47.0対応）経由で外部出力できる。
-* **ベンチマーク性能（AACR-Bench）**: Alibabaが公開した50のOSSリポジトリ・200件のPR・10言語からなるベンチマークデータセット「AACR-Bench」において、同一基盤モデルを用いた汎用エージェント（Claude Code）と比較して高いPrecisionとF1スコアを記録しつつ、トークン消費量を約1/9に削減し高速に完了することが報告されている（Recallはノイズ抑制のため意図的に抑える設計）。
+  * **検証・永続化層（`suggestdiff`, `session`, `viewer`, `telemetry`）**: 生成されたコメントは独立した位置特定・リフレクション処理で検証され、`OCR_HOME` 配下にJSONL形式のセッションログとして保存される。実行メトリクスやトレースはOpenTelemetry（v1.47.0対応）経由で外部出力できる。
+* **ベンチマーク性能（AACR-Bench）**: Alibabaが公開した50のOSSリポジトリ・200件のPR・10言語からなるベンチマークデータセット「AACR-Bench」（v1.14.11でバージョン別リーダーボードを公開）において、同一基盤モデルを用いた汎用エージェント（Claude Code）と比較して高いPrecisionとF1スコアを記録しつつ、トークン消費量を約1/9に削減し高速に完了することが報告されている（Recallはノイズ抑制のため意図的に抑える設計）。
 
 ## **5. 開始手順・セットアップ**
 
@@ -233,12 +233,12 @@ flowchart TB
 ## **9. 導入実績・事例**
 
 * **導入企業**: Alibaba Group
-* **導入事例**: アリババ社内で公式AIコードレビューアシスタントとして2年間運用され、数万人の開発者が日常的に利用し数百万件のコード欠陥を特定。公開後もGitHub上で56,000以上のスターを獲得し、多様なOSSプロジェクトや開発チームで採用されている。
+* **導入事例**: アリババ社内で公式AIコードレビューアシスタントとして2年間運用され、数万人の開発者が日常的に利用し数百万件のコード欠陥を特定。公開後もGitHub上で59,500以上のスターを獲得し、多様なOSSプロジェクトや開発チームで採用されている。
 * **対象業界**: ソフトウェア開発全般、エンタープライズIT、クラウド・インフラ開発。
 
 ## **10. サポート体制**
 
-* **ドキュメント**: [公式サイト（open-codereview.ai）](https://open-codereview.ai/) およびGitHubリポジトリにて、英語・中国語・日本語（`docs/i18n/README.ja-JP.md`）・韓国語・ロシア語・トルコ語・フランス語・ベトナム語の多言語ドキュメントを提供。
+* **ドキュメント**: [公式サイト（open-codereview.ai）](https://open-codereview.ai/) およびGitHubリポジトリにて、英語・中国語・日本語（`docs/i18n/README.ja-JP.md`）・韓国語・ロシア語・トルコ語・フランス語・ベトナム語・ブラジルポルトガル語・インドネシア語の多言語ドキュメントを提供。
 * **コミュニティ**: GitHub IssuesおよびGitHub Discussionsを通じてバグ報告、機能要望、ルールセットの改善議論が活発に行われている。
 * **公式サポート**: OSSコミュニティによるサポートが中心であり、個別のエンタープライズ向け有償SLAサポートは提供されていない。
 
@@ -246,10 +246,10 @@ flowchart TB
 
 ### **11.1 API・外部サービス連携**
 
-* **LLMプロバイダー / API**: OpenAI互換API、Anthropic API、Google Gemini、Amazon Bedrock、Azure OpenAI、Mistral AI、MiniMax、ChatGPT OAuth（Responses API経由）、ローカルLLM（Ollama等）。
+* **LLMプロバイダー / API**: OpenAI互換API、Anthropic API、Google Gemini、Amazon Bedrock、Azure OpenAI、Mistral AI、MiniMax、Qwen Cloudトークンプランプリセット、ChatGPT OAuth（Responses API経由）、ローカルLLM（Ollama等）。
 * **AIエージェント・IDE連携**:
-  * Claude Code、Codex、Cursor、Kimi Code、OpenCode、GitHub Copilot CLI、QCA Forward（プラグイン／Agent Skills）
-  * VS Code公式拡張機能（`extensions/`）
+  * Claude Code、Codex、Cursor、Kimi Code、OpenCode（委任レビュー実行対応）、GitHub Copilot CLI、Google Antigravity、QCA Forward（プラグイン／Agent Skills）
+  * VS Code公式拡張機能（`extensions/vscode`）およびIntelliJ IDEAプラグイン（`extensions/idea`、ローカルビルド導入対応）
   * MCP（Model Context Protocol：stdio / Streamable HTTP）および ACP（Agent Client Protocol）
 * **CI/CD・Gitプラットフォーム連携**: GitHub Actions（`action.yml`）、GitLab CI、GitFlic CI、Gerrit。
 
@@ -266,7 +266,7 @@ flowchart TB
 ## **12. セキュリティとコンプライアンス**
 
 * **認証**: LLMエンドポイントへの接続にはAPIキー（環境変数 `OCR_LLM_TOKEN` や設定ファイル）またはOAuth（ChatGPTプラン連携時）を使用。
-* **データ管理**: ソースコードおよび差分はローカルで処理され、設定したLLMエンドポイント（または外部MCPサーバー）にのみ送信される。Ollama等のローカルLLMや閉域網内のプライベートLLMを指定すれば、コードが社外に一切流出しない構成が可能。
+* **データ管理**: ソースコードおよび差分はローカルで処理され、シークレットパスゲートによる機密ファイル除外を経た上で、設定したLLMエンドポイント（または外部MCPサーバー）にのみ送信される。Ollama等のローカルLLMや閉域網内のプライベートLLMを指定すれば、コードが社外に一切流出しない構成が可能。セッションデータ等は `OCR_HOME` 配下に保存される。
 * **準拠規格**: OpenSSF Best Practices Goldバッジを取得している。オープンソースソフトウェアのため、SaaS型のSOC2やISO27001等の第三者認証は該当しない。
 
 ## **13. 操作性 (UI/UX) と学習コスト**
@@ -286,20 +286,29 @@ flowchart TB
 ## **15. ユーザーの声（レビュー分析）**
 
 * **調査対象**: GitHubリポジトリ（スター数・Issues・Discussions）、技術メディア（InfoQ等）および開発者コミュニティの解説記事。
-* **総合評価**: GitHubスター数は56,200以上（2026年11月時点）に達しており、OSSのAIコードレビューツールとして極めて高い注目と評価を集めている。
+* **総合評価**: GitHubスター数は59,500以上（2026年12月時点）に達しており、OSSのAIコードレビューツールとして極めて高い注目と評価を集めている。
 * **ポジティブな評価**:
   * 汎用エージェントと比べてトークン消費が圧倒的に少なく（約1/9）、CI/CDでのランニングコストを劇的に抑えられる。
   * 決定論的なパイプラインのおかげで、大規模な変更セットでもファイルの見落としや指摘行番号のズレが起きにくい。
   * Claude CodeやCursorなどの既存エージェントにスキルとして即座に組み込め、Delegation Modeなら追加のAPIキーなしでも試せる点が好評。
 * **ネガティブな評価 / 改善要望**:
-  * Precision重視の設計上、探索的なクロスファイル分析による網羅性（Recall）は汎用エージェントに劣るケースがある（今後の「Ultra Mode」での改善が予定されている）。
+  * Precision重視の設計上、探索的なクロスファイル分析による網羅性（Recall）やビジネス要件に基づく妥当性検証は限定的なケースがある（ロードマップで要件・ビジネスルール準拠レビューが検討されている）。
   * 大規模リポジトリや独自DSLにおいて、より高度なカスタマイズを行う場合の設定・チューニングに一定の習熟が必要。
-  * JetBrains IDE向けプラグインの正式リリースを望む声が多く、ロードマップで対応が進められている。
+  * IntelliJ IDEA向けプラグイン（`extensions/idea`）は追加されたものの、現時点ではソースからのローカルビルド導入が中心で、JetBrains Marketplaceでのワンクリック導入は今後の課題となっている。
 * **特徴的なユースケース**:
   * GitHub Actionsでの自動PRレビューに加え、新しく引き継いだレガシーコードベース全体を `ocr scan` で一括監査し、潜伏しているNPEやセキュリティ脆弱性を洗い出す用途で活用されている。
 
 ## **16. 直近半年のアップデート情報**
 
+* **2026-12-15**: v1.14.14 リリース。ファイルallowlistでのTeraテンプレート対応、GitHub Actionでのプッシュ時PR全体レビューおよびインラインコメントの重複排除、`code_search` の文字列型 `file_patterns` 修正などを実施。
+* **2026-12-14**: v1.14.13 リリース。ワークスペースレビューを共有スナップショットに固定する機能を追加し、シャロー境界をまたぐコミットプレビューの不具合を修正。
+* **2026-12-12**: v1.14.12 リリース。独立スナップショットを用いたワークスペース分析に対応し、Go 1.26.12への更新やコーディングエージェント統合の統一ドキュメントを追加。
+* **2026-12-10**: v1.14.11 リリース。バージョン別AACRベンチマークリーダーボードの公開、エージェントスキル導入のオンボーディング簡素化、GitHub Actionsでの既存コードと同一の提案スキップを追加。
+* **2026-12-09**: v1.14.10 リリース。Qwen Cloudトークンプランプリセット、ブラジルポルトガル語（`pt-BR`）翻訳、インドネシア語READMEを追加し、VS Code拡張のCLI出力解析やCodexプラグインのインストールルート分離を改善。
+* **2026-12-04**: v1.14.9 リリース。JSON形式のプロバイダーカタログ出力（`llm`）、組み込みプロバイダーモデル一覧の更新、スキャン処理のバッファ再利用による高速化を実施。
+* **2026-12-02**: v1.14.7 リリース。Google Antigravity統合プラグインを追加し、パーシャルクローンでのGit遅延フェッチに対応。
+* **2026-11-30**: v1.14.5 リリース。永続CLIストレージ用の `OCR_HOME` 環境変数対応、OpenCodeでの委任レビュー実行（Delegated Review）対応、インドネシア語UIローカライズを追加。
+* **2026-11-26**: v1.14.4 リリース。C/C++のテスト・ベンチマークパス自動除外、ベトナム語（`vi-VN`）翻訳、スキルでのピン留めスナップショットPRレビュー対応を追加。
 * **2026-11-24**: v1.14.3 リリース。`code_search` の無効な正規表現に対するモデル向けエラー返却の修正、OpenTelemetry v1.47.0への更新、フランス語README追加、GitHub Actionsでの `pull_request_target` 利用ガイド追記。
 * **2026-11-21**: v1.14.0 リリース。オプションの「振る舞い・影響分析（behavior and impact analysis）」機能追加、指摘事項の重要度順ソート、SQL/Ruby/DhallルールおよびCUDA/HIPサポート追加。
 * **2026-11-15**: v1.13.10 リリース。`--from` 指定時の `--to HEAD` デフォルト化、ワークスペースモードでの `--resume` 再開対応、CLIのMarkdownサマリー表示強化。
@@ -308,12 +317,8 @@ flowchart TB
 * **2026-08-10**: v1.9.0 リリース。QCA Delegation統合、Mistral AIプロバイダープリセット追加、GitLab CI投稿処理の強化。
 * **2026-07-01**: v1.7.0 リリース。標準MCP（Model Context Protocol）ツールサポートを追加（続くv1.8.0でStreamable HTTPによるリモートMCPおよびTerraform/HCLに対応）。
 * **2026-06-24**: v1.6.0 リリース。差分ではなくファイル全体を監査する `ocr scan` コマンドを追加。
-* **2026-06-07**: v1.2.4 リリース。日本語ドキュメント（`README.ja-JP.md`, `CONTRIBUTING.ja-JP.md`）が追加。
-* **2026-06-06**: v1.2.0 リリース。GitHub Actionsワークフローを利用した自動PRレビューの機能が追加された。
-* **2026-06-05**: v1.1.21 リリース。CC-Switchプロキシ設定の記述が追加された。
-* **2026-06-05**: v1.1.19 リリース。CIパイプラインの更新に加え、HarmonyOSの `.ets` ファイルのレビューがサポートされた。
 
-**今後のロードマップ（`ROADMAP.md` より）**: JetBrains IDEプラグインの提供、Recallを重視した「Ultra Mode」の追加、過去のレビュー知見を蓄積する「ドメイン特化型長期メモリ（H1 2027予定）」などが計画されている。
+**今後のロードマップ（`ROADMAP.md` より）**: 過去のレビュー知見を蓄積・学習する「レビュー知識ベース（H1 2027予定）」およびドメインルール・要件に基づく「ビジネスルール準拠レビュー」が次期優先事項として掲げられている。また、OCR自体のMCPサーバー化や、LLM送信前の設定可能な機密情報マスキング（Redaction）ルールが検討されている。
 
 (出典: [GitHub Releases](https://github.com/alibaba/open-code-review/releases) / [ROADMAP.md](https://github.com/alibaba/open-code-review/blob/main/ROADMAP.md))
 
@@ -326,7 +331,7 @@ flowchart TB
 | **レビュー** | 自動PRレビュー | ◎<br><small>CLI・CI統合で高精度かつ低コスト</small> | ◎<br><small>SaaSとしてGitHub等へ密接に統合</small> | ◎<br><small>Qodo MergeでPR解析・対話対応</small> | ◎<br><small>Git連携とAI Architectによる文脈理解</small> |
 | **品質管理** | 静的解析・テスト連携 | ◯<br><small>決定論的ルール群を内蔵（外部SAST連携は限定的）</small> | ◎<br><small>40以上の外部SASTツールと標準連携</small> | ◎<br><small>自動テスト生成とカバレッジ向上に強み</small> | ◯<br><small>規約ファイル(.mdc等)準拠とSlack/Jira連携</small> |
 | **カスタマイズ** | セルフホスト・LLM選択 | ◎<br><small>OSS・任意LLM/ローカルLLM・Delegation対応</small> | ×<br><small>SaaS前提（エンタープライズ構成のみ個別）</small> | ◯<br><small>エンタープライズ向けVPC/オンプレミス対応</small> | △<br><small>クラウドSaaS中心</small> |
-| **プラットフォーム** | IDE・エージェント連携 | ◎<br><small>VS Code拡張・MCP/ACP・主要エージェント統合</small> | ◯<br><small>VS Code等IDE拡張とCLIを提供</small> | ◎<br><small>VS Code/JetBrains向けQodo Genを提供</small> | ◎<br><small>VS Code/JetBrains・CLI・Slack連携</small> |
+| **プラットフォーム** | IDE・エージェント連携 | ◎<br><small>VS Code・IntelliJ拡張・MCP/ACP・主要エージェント統合</small> | ◯<br><small>VS Code等IDE拡張とCLIを提供</small> | ◎<br><small>VS Code/JetBrains向けQodo Genを提供</small> | ◎<br><small>VS Code/JetBrains・CLI・Slack連携</small> |
 | **非機能要件** | 日本語対応 | ◯<br><small>多言語ドキュメント完備・LLM出力で対応</small> | △<br><small>AI出力の日本語設定は可能</small> | △<br><small>UI・ドキュメントは英語中心</small> | △<br><small>ドキュメントは英語中心</small> |
 
 ### **17.2 詳細比較**
