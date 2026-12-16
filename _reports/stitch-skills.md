@@ -52,6 +52,7 @@ relationships:
     - Android Skills
     - Anthropic Agent Skills
     - Vercel Agent Skills
+    - Impeccable
 ---
 
 # **Stitch Skills 調査レポート**
