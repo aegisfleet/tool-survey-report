@@ -52,6 +52,7 @@ relationships:
     - Amazon Q Developer
     - Open Code Review
     - PR-Agent
+    - Bito
 ---
 
 # **Qodo 調査レポート**
