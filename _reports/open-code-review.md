@@ -40,6 +40,9 @@ evaluation:
 links:
   github: https://github.com/alibaba/open-code-review
   deepwiki: https://deepwiki.com/alibaba/open-code-review
+videos:
+  youtube: https://youtu.be/1N2W1t0zleg
+  youtube_shorts: https://youtu.be/eWfWnDkdp4s
 relationships:
   related_tools:
     - CodeRabbit
