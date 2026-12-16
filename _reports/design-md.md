@@ -42,6 +42,8 @@ links:
   codewiki: https://codewiki.google/github.com/google-labs-code/design.md
 relationships:
   parent: Google Stitch
+  related_tools:
+    - Impeccable
 ---
 
 # **design.md 調査レポート**
