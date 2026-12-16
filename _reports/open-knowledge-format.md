@@ -40,6 +40,9 @@ links:
   github: https://github.com/GoogleCloudPlatform/knowledge-catalog
   deepwiki: https://deepwiki.com/GoogleCloudPlatform/knowledge-catalog
   documentation: https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md
+relationships:
+  related_tools:
+    - Stack Overflow for Agents
 ---
 # **Open Knowledge Format 調査レポート**
 

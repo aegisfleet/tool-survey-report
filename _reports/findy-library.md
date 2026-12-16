@@ -33,6 +33,9 @@ evaluation:
   summary: AI活用時代に即した、人間とAIエージェントの双方にとって有用な次世代型のナレッジベース
 links:
   documentation: https://lib.findy.co.jp/
+relationships:
+  related_tools:
+    - Stack Overflow for Agents
 ---
 
 # **Findy Library 調査レポート**
