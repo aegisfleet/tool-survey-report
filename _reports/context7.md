@@ -48,6 +48,7 @@ relationships:
     - Cursor
     - Claude Code
     - Claude-Mem
+    - Stack Overflow for Agents
 ---
 # **Context7 調査レポート**
 
