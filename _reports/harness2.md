@@ -2,14 +2,15 @@
 title: Harness2 調査レポート
 tool_name: Harness2
 tool_reading: ハーネスツー
-category: 自律型AIエージェント
+category: エージェントハーネス
 developer: Google Research
 official_site: https://harness2.github.io/
 date: '2026-10-18'
 last_updated: '2026-10-18'
 tags:
-  - 自律型AIエージェント
-  - フレームワーク
+  - AI
+  - エージェント
+  - 自律型
   - オープンソース
   - ベンチマーク
 description: オープンワールドで未知のタスクに適応するための、再帰的エージェント最適化（Harnessing）フレームワーク

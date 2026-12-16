@@ -2,7 +2,7 @@
 title: Pi 調査レポート
 tool_name: Pi
 tool_reading: パイ
-category: 自律型AIエージェント
+category: エージェントハーネス
 developer: Earendil Inc.
 official_site: https://pi.dev/
 date: '2026-10-06'

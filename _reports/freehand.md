@@ -2,7 +2,7 @@
 title: Freehand 調査レポート
 tool_name: Freehand
 tool_reading: フリーハンド
-category: 自律型AIエージェント
+category: エージェントハーネス
 developer: Microsoft Research
 official_site: https://microsoft.github.io/FreeHand/
 date: '2026-12-08'
