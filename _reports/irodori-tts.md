@@ -42,6 +42,8 @@ links:
   deepwiki: https://deepwiki.com/Aratako/Irodori-TTS
   documentation: https://huggingface.co/Aratako/Irodori-TTS-500M-v3
 relationships:
+  children:
+    - Irodori-TTS Distill
   related_tools:
     - VoxCPM
     - VibeVoice
