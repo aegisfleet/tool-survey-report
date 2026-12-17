@@ -42,6 +42,9 @@ evaluation:
   summary: 高品質な日本語TTSモデルIrodori-TTSの実用速度を劇的に改善し、リアルタイム音声対話への組み込みを現実的にしたMITライセンスの蒸留モデル群。
 links:
   documentation: https://huggingface.co/dena-ai/Irodori-TTS-v5-Small-PDD-4step/blob/main/README_JA.md
+videos:
+  youtube: https://youtu.be/NIfvxvDyt6A
+  youtube_shorts: https://youtu.be/k46kPNG--hA
 relationships:
   parent: Irodori-TTS
   related_tools:
