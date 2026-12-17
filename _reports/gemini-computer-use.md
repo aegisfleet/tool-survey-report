@@ -51,6 +51,7 @@ relationships:
     - Browserbase
     - Microsoft Scout
     - UI-TARS Desktop
+    - Freefall
 ---
 
 # **Computer use（Gemini） 調査レポート**

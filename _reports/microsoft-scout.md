@@ -50,6 +50,7 @@ relationships:
     - Copilot Cowork
     - Claude Cowork
     - Microsoft Work IQ
+    - Freefall
 ---
 
 # **Microsoft Scout 調査レポート**

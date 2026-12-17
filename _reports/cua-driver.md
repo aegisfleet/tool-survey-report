@@ -52,6 +52,7 @@ relationships:
     - agent-desktop
     - UI-TARS Desktop
     - Microsoft Scout
+    - Freefall
 ---
 
 # **Cua Driver 調査レポート**

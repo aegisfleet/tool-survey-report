@@ -50,6 +50,7 @@ relationships:
     - UI-TARS Desktop
     - Casement
     - Vercel
+    - Freefall
 ---
 
 # **agent-desktop 調査レポート**
