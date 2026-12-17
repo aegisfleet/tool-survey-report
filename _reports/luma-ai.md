@@ -51,6 +51,7 @@ relationships:
     - Open Generative AI
     - LongCat-Video
     - AIVideoFree
+    - Kling AI
 ---
 
 # **Luma AI 調査レポート**
