@@ -44,6 +44,7 @@ links:
 relationships:
   children:
     - Irodori-TTS Distill
+    - irodori-cpu
   related_tools:
     - VoxCPM
     - VibeVoice
