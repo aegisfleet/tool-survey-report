@@ -47,6 +47,7 @@ relationships:
     - Dreamina
     - Luma AI
     - Seavid AI
+    - Kling AI
 ---
 
 # **AIVideoFree 調査レポート**
