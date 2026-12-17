@@ -45,6 +45,9 @@ evaluation:
 links:
   github: https://github.com/LewisOrton/tailremote
   documentation: https://tailremote.com/docs
+videos:
+  youtube: https://youtu.be/pYvBjOQhwCk
+  youtube_shorts: https://youtu.be/xwvdGYp_HXY
 relationships:
   related_tools:
     - Tailscale
