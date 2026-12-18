@@ -53,6 +53,7 @@ relationships:
     - UI-TARS Desktop
     - Microsoft Scout
     - Freefall
+    - Opensky
 ---
 
 # **Cua Driver 調査レポート**

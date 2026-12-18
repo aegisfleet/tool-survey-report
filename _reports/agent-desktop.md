@@ -51,6 +51,7 @@ relationships:
     - Casement
     - Vercel
     - Freefall
+    - Opensky
 ---
 
 # **agent-desktop 調査レポート**
