@@ -49,6 +49,9 @@ evaluation:
 links:
   github: https://github.com/walidboulanouar/freefall
   documentation: https://walidboulanouar.github.io/freefall/
+videos:
+  youtube: https://youtu.be/gJjWDedSIA4
+  youtube_shorts: https://youtu.be/8yPJCrah3cE
 relationships:
   related_tools:
     - agent-desktop
