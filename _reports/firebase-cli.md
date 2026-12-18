@@ -45,6 +45,7 @@ relationships:
     - Cloudflare Workers
     - Google Cloud CLI
     - Supabase
+    - AWS Amplify
 ---
 # **Firebase CLI 調査レポート**
 
@@ -106,7 +107,7 @@ flowchart TD
         DataConnect["Data Connect (SQL Connect)"]
     end
 
-    CLI -->|認証・デプロイ| API
+    CLI -->|"認証・デプロイ"| API
     API --> Hosting
     API --> Functions
     API --> Database

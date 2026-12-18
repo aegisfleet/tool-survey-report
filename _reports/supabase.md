@@ -50,6 +50,7 @@ relationships:
     - Cloudflare Workers
     - Pinecone
     - Resend
+    - AWS Amplify
 ---
 
 # **Supabase 調査レポート**
