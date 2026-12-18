@@ -2,7 +2,7 @@
 title: OpenHuman 調査レポート
 tool_name: OpenHuman
 tool_reading: オープンヒューマン
-category: デスクトップ/GUIエージェント
+category: 汎用パーソナルアシスタント
 developer: TinyHumans AI
 official_site: https://tinyhumans.ai/openhuman
 date: '2026-05-14'
@@ -91,17 +91,17 @@ links:
 
 ```mermaid
 graph TD
-    User([ユーザー]) -->|操作・対話| UI[UI/デスクトップマスコット<br>Tauri]
+    User([ユーザー]) -->|"操作・対話"| UI["UI/デスクトップマスコット<br>Tauri"]
     UI --> Core[コアシステム<br>Rust]
 
     subgraph Local Data
-        Core -->|保存・参照| MemoryTree[(Memory Tree<br>SQLite)]
-        Core -->|保存・編集| Obsidian[Obsidian-style Wiki<br>Markdown]
+        Core -->|"保存・参照"| MemoryTree[(Memory Tree<br>SQLite)]
+        Core -->|"保存・編集"| Obsidian[Obsidian-style Wiki<br>Markdown]
     end
 
     subgraph External
-        Core -->|API通信| LLM[各種LLM API / ローカルAI]
-        Core -->|OAuth自動フェッチ| Services[118種以上の連携サービス<br>Gmail, GitHub, Notion等]
+        Core -->|API通信| LLM["各種LLM API / ローカルAI"]
+        Core -->|OAuth自動フェッチ| Services["118種以上の連携サービス<br>Gmail, GitHub, Notion等"]
     end
 ```
 
