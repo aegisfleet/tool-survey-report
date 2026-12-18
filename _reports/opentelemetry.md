@@ -45,6 +45,7 @@ links:
 relationships:
   related_tools:
     - Splunk
+    - AutoFA
 ---
 
 # **OpenTelemetry 調査レポート**

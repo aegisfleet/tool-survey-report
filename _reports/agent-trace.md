@@ -44,6 +44,7 @@ relationships:
     - Cline
     - OpenCode
     - Beacon
+    - AutoFA
 ---
 
 # **Agent Trace 調査レポート**

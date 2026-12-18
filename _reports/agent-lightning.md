@@ -46,6 +46,7 @@ relationships:
     - Microsoft Agent Framework
     - Agent Governance Toolkit
     - LangChain
+    - AutoFA
 ---
 # **Agent Lightning 調査レポート**
 
