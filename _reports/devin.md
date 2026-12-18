@@ -51,6 +51,7 @@ relationships:
     - GitHub Copilot
     - Cursor
     - Devin Desktop
+    - Cline
     - OpenHands
     - Manus
     - Open Agents
