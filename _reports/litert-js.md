@@ -47,6 +47,7 @@ links:
 relationships:
   related_tools:
     - TensorFlow
+    - Core AI Models
 ---
 # **LiteRT.js 調査レポート**
 
