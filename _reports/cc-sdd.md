@@ -50,6 +50,7 @@ relationships:
     - GitHub Copilot
     - Plannotator
     - icm-architect
+    - AI-DLC Workflows
 ---
 
 # **cc-sdd 調査レポート**

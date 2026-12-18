@@ -46,6 +46,7 @@ relationships:
     - Claude Code
     - Cursor
     - OpenSpec
+    - AI-DLC Workflows
 ---
 
 # **Spec Kit 調査レポート**

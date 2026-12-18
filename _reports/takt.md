@@ -50,6 +50,7 @@ relationships:
     - Plannotator
     - Superpowers
     - icm-architect
+    - AI-DLC Workflows
 ---
 
 # **TAKT 調査レポート**
