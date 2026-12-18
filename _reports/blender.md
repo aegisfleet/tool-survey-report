@@ -50,6 +50,7 @@ relationships:
     - Affinity
     - Manim
     - Forma
+    - Tripo Studio
 ---
 # **Blender 調査レポート**
 
