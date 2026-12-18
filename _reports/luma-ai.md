@@ -52,6 +52,7 @@ relationships:
     - LongCat-Video
     - AIVideoFree
     - Kling AI
+    - Tripo Studio
 ---
 
 # **Luma AI 調査レポート**

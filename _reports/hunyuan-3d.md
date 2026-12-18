@@ -42,6 +42,7 @@ relationships:
   related_tools:
     - Luma AI
     - OpenLive3D
+    - Tripo Studio
 ---
 
 # **Hunyuan 3D 調査レポート**
