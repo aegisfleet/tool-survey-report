@@ -50,6 +50,7 @@ relationships:
     - AWS Security Hub
     - Google Cloud CLI
     - AWS Emulator
+    - AWS Amplify
 ---
 
 # **AWS CLI 調査レポート**

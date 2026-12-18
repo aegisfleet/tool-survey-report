@@ -44,6 +44,7 @@ relationships:
   related_tools:
     - Vercel
     - Google Cloud
+    - AWS Amplify
 ---
 
 # **Render 調査レポート**
