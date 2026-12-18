@@ -2,7 +2,7 @@
 title: OpenMausBot 調査レポート
 tool_name: OpenMausBot
 tool_reading: オープンマウスボット
-category: デスクトップ/GUIエージェント
+category: 汎用パーソナルアシスタント
 developer: Milind Soni
 official_site: https://github.com/milind-soni/OpenMausBot
 date: '2026-09-06'

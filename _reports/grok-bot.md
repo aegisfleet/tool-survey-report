@@ -5,7 +5,7 @@ relationships:
 title: Grok Bot 調査レポート
 tool_name: Grok Bot
 tool_reading: グロック ボット
-category: デスクトップ/GUIエージェント
+category: 汎用パーソナルアシスタント
 developer: X.AI LLC
 official_site: https://x.ai/bot
 date: '2026-08-12'

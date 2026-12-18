@@ -2,7 +2,7 @@
 title: SHIFT DQS for リバースエンジニアリング 調査レポート
 tool_name: SHIFT DQS for リバースエンジニアリング
 tool_reading: シフト ディーキューエス フォー リバースエンジニアリング
-category: コード品質/静的解析
+category: ドキュメント生成
 developer: 株式会社SHIFT
 official_site: https://contents.shiftinc.jp/dqs-re/
 date: '2026-03-06'
