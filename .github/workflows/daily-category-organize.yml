@@ -1,12 +1,13 @@
-name: Daily Category Organize
+name: Weekly Category Organize
 
 env:
   TZ: Asia/Tokyo
 
 on:
   schedule:
-    # 日本時間の12時 (UTC: 3) に実行
-    - cron: '0 3 * * *'
+    # 日本時間の月曜12時 (UTC: 月曜3時) に週1回実行
+    # (候補は毎日ほぼ不変で大半が無変更のため、2026-12-19に日次から週次へ変更)
+    - cron: '0 3 * * 1'
   workflow_dispatch:
     inputs:
       dry_run:

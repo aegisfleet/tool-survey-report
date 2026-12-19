@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Daily Category Organize Script using Antigravity CLI (agy).
+# Weekly Category Organize Script using Antigravity CLI (agy).
 #
 # Environment variables used:
 #   DRY_RUN: 'true' to display statistics and skip agy execution / PR creation.
@@ -123,7 +123,7 @@ main() {
   local -r dry_run_env="${DRY_RUN:-false}"
   local -r today_jst="$(TZ='Asia/Tokyo' date +'%Y-%m-%d')"
 
-  log_info "Starting daily category organization for ${today_jst}."
+  log_info "Starting weekly category organization for ${today_jst}."
 
   log_info "Analyzing categories in ${REPORTS_DIR}..."
   local stats_json
@@ -155,7 +155,7 @@ main() {
 
   setup_git_and_gh
 
-  local -r branch_name="daily-category-organize-${today_jst}-$(TZ='Asia/Tokyo' date +%H%M%S)"
+  local -r branch_name="weekly-category-organize-${today_jst}-$(TZ='Asia/Tokyo' date +%H%M%S)"
   log_info "Creating and checking out branch: ${branch_name}"
   git checkout -b "${branch_name}"
 
@@ -169,8 +169,8 @@ main() {
     exit 1
   fi
 
-  local -r commit_msg="chore: daily category and tag organization (${today_jst})"
-  local -r pr_title="chore: daily category and tag organization (${today_jst})"
+  local -r commit_msg="chore: weekly category and tag organization (${today_jst})"
+  local -r pr_title="chore: weekly category and tag organization (${today_jst})"
   local -r pr_body="Automated category and tag organization by Antigravity CLI (agy) for ${today_jst}"
 
   if ! commit_and_create_pr "${branch_name}" "${commit_msg}" "${pr_title}" "${pr_body}"; then
@@ -181,7 +181,7 @@ main() {
   fi
 
   git checkout main
-  log_info "Daily category organization completed successfully."
+  log_info "Weekly category organization completed successfully."
 }
 
 main "$@"
