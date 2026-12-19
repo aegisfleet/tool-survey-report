@@ -46,6 +46,7 @@ relationships:
     - Claude
     - Gemini
     - Qwen-Image-Layered
+    - DeepSeek
 ---
 # **Qwen 調査レポート**
 
