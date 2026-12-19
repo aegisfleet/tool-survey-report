@@ -47,6 +47,9 @@ evaluation:
 links:
   github: https://github.com/saadkamal/opensky
   documentation: https://github.com/saadkamal/opensky/blob/main/PRODUCT.md
+videos:
+  youtube: https://youtu.be/w_N71mnSpYk
+  youtube_shorts: https://youtu.be/iXsG-LG34bk
 relationships:
   related_tools:
     - UI-TARS Desktop
