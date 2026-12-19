@@ -44,6 +44,9 @@ evaluation:
   summary: 生成速度と制作パイプライン統合力で業界をリードする万能型3D生成AIワークスペースであり、プロトタイピングから実務まで幅広く活用できる。
 links:
   documentation: https://developers.tripo3d.ai/
+videos:
+  youtube: https://youtu.be/ZjS9P5MakmU
+  youtube_shorts: https://youtu.be/CnmlyAk1hEA
 relationships:
   related_tools:
     - Hunyuan 3D
