@@ -44,6 +44,9 @@ evaluation:
   summary: エージェントの動的ルーティングやガードレール、マルチモーダル属性抽出をゼロ出力トークンと120〜170msの超低遅延で実現する意思決定特化型API。
 links:
   documentation: https://aistudio.google.com/api-reference/decisions
+videos:
+  youtube: https://youtu.be/3aq73L2t938
+  youtube_shorts: https://youtu.be/Me4bE-HqsaE
 relationships:
   parent: Gemini
   related_tools:
