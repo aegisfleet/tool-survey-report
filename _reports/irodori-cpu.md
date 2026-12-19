@@ -43,6 +43,9 @@ evaluation:
 links:
   github: https://github.com/nyosegawa/irodori-cpu
   documentation: https://github.com/nyosegawa/irodori-cpu/blob/main/README.md
+videos:
+  youtube: https://youtu.be/SdFA1CpAsI0
+  youtube_shorts: https://youtu.be/usiuwRQHzGs
 relationships:
   parent: Irodori-TTS
   related_tools:
