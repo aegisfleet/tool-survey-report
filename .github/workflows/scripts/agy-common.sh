@@ -11,12 +11,14 @@ readonly TRENDING_DIR="_trending"
 readonly CATEGORIES_FILE="_data/categories.yml"
 
 # Antigravity CLI default parameters
-readonly AGY_DEFAULT_MODEL="gemini-4-hydrogen-medium"
-# Fallback model used when the primary model is unavailable (e.g. model
-# retired, quota exhausted, or the subscription tier no longer includes it).
-# Gemini Flash stays available on the free tier, so pipelines degrade to a
-# slower lane instead of failing outright.
-readonly AGY_FALLBACK_MODEL="gemini-3.8-flash-medium"
+readonly AGY_DEFAULT_MODEL="gemini-helium-medium"
+# Fallback models tried in order when the previous model is unavailable
+# (e.g. quota exhausted, model retired, or the subscription tier no
+# longer includes it). Claude Sonnet draws on a separate quota bucket
+# from the Gemini models, so pipelines keep running when the Gemini
+# quota is exhausted.
+readonly AGY_FALLBACK_MODEL="gemini-4-hydrogen-medium"
+readonly AGY_SECOND_FALLBACK_MODEL="claude-sonnet-5-5-medium"
 readonly AGY_DEFAULT_EFFORT="medium"
 readonly AGY_DEFAULT_TIMEOUT="40m"
 
@@ -109,9 +111,10 @@ _run_agy_with_model() {
 
 #######################################
 # Invokes Antigravity CLI (agy) in headless mode with standard configurations.
-# When the primary model fails (e.g. retired, quota exhausted, or no longer
-# included in the current subscription tier), retries once with
-# AGY_FALLBACK_MODEL so the pipeline degrades instead of failing outright.
+# When a model fails (e.g. quota exhausted, retired, or no longer
+# included in the current subscription tier), retries with the next
+# fallback model (AGY_FALLBACK_MODEL, then AGY_SECOND_FALLBACK_MODEL)
+# so the pipeline degrades instead of failing outright.
 # Arguments:
 #   prompt: The prompt text to pass to agy
 #   output_log: Path to write raw JSON output (default: agy_output.json)
@@ -121,13 +124,23 @@ _run_agy_with_model() {
 run_agy() {
   local -r prompt="$1"
   local -r output_log="${2:-agy_output.json}"
+  local -a models=(
+    "${AGY_DEFAULT_MODEL}"
+    "${AGY_FALLBACK_MODEL}"
+    "${AGY_SECOND_FALLBACK_MODEL}"
+  )
+  local i
+  for i in "${!models[@]}"; do
+    if _run_agy_with_model "${models[$i]}" "${prompt}" "${output_log}"; then
+      return 0
+    fi
+    if ((i + 1 < ${#models[@]})); then
+      log_warn "Antigravity CLI failed with model ${models[$i]}; retrying with fallback model ${models[$((i + 1))]}..."
+    fi
+  done
 
-  if _run_agy_with_model "${AGY_DEFAULT_MODEL}" "${prompt}" "${output_log}"; then
-    return 0
-  fi
-
-  log_warn "Antigravity CLI failed with model ${AGY_DEFAULT_MODEL}; retrying once with fallback model ${AGY_FALLBACK_MODEL}..."
-  _run_agy_with_model "${AGY_FALLBACK_MODEL}" "${prompt}" "${output_log}"
+  log_error "Antigravity CLI failed with all models: ${models[*]}"
+  return 1
 }
 
 #######################################
