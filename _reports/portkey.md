@@ -53,6 +53,7 @@ relationships:
     - Kong AI Gateway
     - Numes
     - FreeLLMAPI
+    - Free Claude Code
 ---
 
 # **Portkey 調査レポート**

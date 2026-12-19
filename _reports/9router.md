@@ -42,6 +42,7 @@ relationships:
   related_tools:
     - Numes
     - FreeLLMAPI
+    - Free Claude Code
 ---
 # **9router 調査レポート**
 

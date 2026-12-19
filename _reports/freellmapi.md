@@ -53,6 +53,7 @@ relationships:
     - 9router
     - Kong AI Gateway
     - Numes
+    - Free Claude Code
 ---
 
 # **FreeLLMAPI 調査レポート**

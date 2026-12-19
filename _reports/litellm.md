@@ -54,6 +54,7 @@ relationships:
     - AMD TokenLab
     - Numes
     - FreeLLMAPI
+    - Free Claude Code
 ---
 
 # **LiteLLM 調査レポート**
