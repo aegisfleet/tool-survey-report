@@ -49,6 +49,7 @@ relationships:
   related_tools:
     - Remotion
     - Blender
+    - Cinetic
 ---
 
 # **Manim 調査レポート**

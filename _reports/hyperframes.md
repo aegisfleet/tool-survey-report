@@ -52,6 +52,7 @@ relationships:
     - Moodreel
     - OpenMontage
     - video-use
+    - Cinetic
 ---
 
 # **HyperFrames 調査レポート**
