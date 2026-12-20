@@ -43,6 +43,9 @@ evaluation:
 links:
   github: https://github.com/nano-muse/nanoMuse
   documentation: https://nanomuse.cn/docs/
+videos:
+  youtube: https://youtu.be/m2NIVfZshpo
+  youtube_shorts: https://youtu.be/pF1Xua4UVWw
 relationships:
   related_tools:
     - Muse
