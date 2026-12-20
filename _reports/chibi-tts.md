@@ -45,6 +45,9 @@ evaluation:
 links:
   github: https://github.com/simulacra-inc/chibi-tts
   documentation: https://huggingface.co/simulacra-inc/chibi-tts
+videos:
+  youtube: https://youtu.be/PjhFjqyZ29U
+  youtube_shorts: https://youtu.be/gwYOWXez1sc
 relationships:
   related_tools:
     - Irodori-TTS
