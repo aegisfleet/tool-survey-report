@@ -44,6 +44,7 @@ relationships:
   related_tools:
     - Syncthing
     - TailRemote
+    - bdzbridge
 ---
 
 # **Tailscale 調査レポート**
