@@ -52,6 +52,7 @@ relationships:
     - Gemini
     - OpenClaw
     - Agent i
+    - nanoMuse
 ---
 
 # **Muse 調査レポート**
