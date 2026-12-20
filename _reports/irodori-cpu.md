@@ -50,6 +50,7 @@ relationships:
   parent: Irodori-TTS
   related_tools:
     - Irodori-TTS Distill
+    - chibi-tts
     - Muse
     - VoxCPM
     - VibeVoice

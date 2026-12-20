@@ -46,6 +46,7 @@ relationships:
     - Irodori-TTS Distill
     - irodori-cpu
   related_tools:
+    - chibi-tts
     - VoxCPM
     - VibeVoice
 ---
