@@ -42,6 +42,8 @@ links:
   github: https://github.com/kajisho5/ffmpeg-skill
 relationships:
   parent: FFmpeg
+  related_tools:
+    - Cinetic
 ---
 
 # **ffmpeg-skill 調査レポート**
