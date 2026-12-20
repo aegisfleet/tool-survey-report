@@ -51,6 +51,9 @@ evaluation:
   summary: 圧倒的な対応範囲と信頼性機能を備えた無料OSSゲートウェイだが、モデル品質は接続先に依存するため用途に応じた選定が必要
 links:
   github: https://github.com/Alishahryar1/free-claude-code
+videos:
+  youtube: https://youtu.be/18ez0BzVsps
+  youtube_shorts: https://youtu.be/IUpo1NaFb10
 relationships:
   related_tools:
     - Claude Code
