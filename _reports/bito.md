@@ -46,6 +46,7 @@ relationships:
     - CodeRabbit
     - Cursor
     - GitHub Copilot
+    - Kodus
     - Open Code Review
     - PR-Agent
     - Qodo
