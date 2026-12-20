@@ -48,6 +48,7 @@ videos:
 relationships:
   parent: Irodori-TTS
   related_tools:
+    - chibi-tts
     - VoxCPM
     - VibeVoice
     - OmniVoice
