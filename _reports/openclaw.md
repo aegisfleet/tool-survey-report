@@ -55,6 +55,7 @@ relationships:
     - Hermes Agent
     - Orkas
     - Muse
+    - nanoMuse
 ---
 
 # **OpenClaw 調査レポート**
