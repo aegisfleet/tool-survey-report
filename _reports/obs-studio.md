@@ -43,6 +43,7 @@ relationships:
     - OBS Background Removal
   related_tools:
     - FFmpeg
+    - nizima LIVE
 ---
 # **OBS Studio 調査レポート**
 

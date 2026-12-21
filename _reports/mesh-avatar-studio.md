@@ -37,6 +37,7 @@ links:
 relationships:
   related_tools:
     - Live2D
+    - nizima LIVE
 ---
 
 # **Mesh Avatar Studio 調査レポート**

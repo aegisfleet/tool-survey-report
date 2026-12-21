@@ -49,6 +49,8 @@ evaluation:
 links:
   documentation: https://docs.live2d.com/cubism-editor-manual/top/
 relationships:
+  children:
+    - nizima LIVE
   related_tools:
     - Rive
     - Mesh Avatar Studio

@@ -50,6 +50,7 @@ relationships:
     - Webcam VTuber
     - LuppetX
     - OBS Studio
+    - nizima LIVE
 ---
 
 # **OpenLive3D 調査レポート**

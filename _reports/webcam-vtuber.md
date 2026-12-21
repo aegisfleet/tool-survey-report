@@ -45,6 +45,7 @@ relationships:
     - Webcam Motion Capture
     - LuppetX
     - OBS Studio
+    - nizima LIVE
 ---
 
 # **Webcam VTuber 調査レポート**

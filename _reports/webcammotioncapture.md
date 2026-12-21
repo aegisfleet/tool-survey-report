@@ -49,6 +49,7 @@ relationships:
     - Webcam VTuber
     - OBS Studio
     - VTuber Original Character Maker
+    - nizima LIVE
 ---
 
 # **Webcam Motion Capture 調査レポート**
