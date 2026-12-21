@@ -50,6 +50,7 @@ relationships:
     - Webcam VTuber
     - LuppetX
     - OBS Studio
+    - Inochi2D
 ---
 
 # **OpenLive3D 調査レポート**
