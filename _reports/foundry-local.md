@@ -48,6 +48,7 @@ relationships:
     - Ollama
     - LM Studio
     - llmfit
+    - muse-inference
 ---
 
 # **Foundry Local 調査レポート**
