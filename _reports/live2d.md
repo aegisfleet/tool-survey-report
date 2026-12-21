@@ -54,6 +54,7 @@ relationships:
     - Mesh Avatar Studio
     - Blender
     - OBS Studio
+    - Inochi2D
 ---
 
 # **Live2D 調査レポート**
