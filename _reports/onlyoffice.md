@@ -45,6 +45,7 @@ relationships:
   related_tools:
     - Microsoft 365 Copilot
     - LanguageTool
+    - OfficeCLI
 ---
 
 # **ONLYOFFICE 調査レポート**

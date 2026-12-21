@@ -37,6 +37,9 @@ links:
   github: https://github.com/microsoft/markitdown
   deepwiki: https://deepwiki.com/microsoft/markitdown
   codewiki: https://codewiki.google/github.com/microsoft/markitdown
+relationships:
+  related_tools:
+    - OfficeCLI
 ---
 # **MarkItDown 調査レポート**
 
