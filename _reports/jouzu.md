@@ -2,7 +2,7 @@
 title: Jouzu 調査レポート
 tool_name: Jouzu
 tool_reading: ジョウズ
-category: 自律型コーディングエージェント
+category: エージェントハーネス
 developer: Shisa AI
 official_site: https://landing.shisa.ai/jouzu-v2/ja/
 date: '2026-11-29'
