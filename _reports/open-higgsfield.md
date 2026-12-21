@@ -39,6 +39,9 @@ evaluation:
 links:
   github: https://github.com/Wide-Trace/open-higgsfield
   deepwiki: https://deepwiki.com/Wide-Trace/open-higgsfield
+relationships:
+  related_tools:
+    - Popost
 ---
 # **OpenHiggsfield AI 調査レポート**
 

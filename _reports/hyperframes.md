@@ -53,6 +53,7 @@ relationships:
     - OpenMontage
     - video-use
     - Cinetic
+    - Popost
 ---
 
 # **HyperFrames 調査レポート**
