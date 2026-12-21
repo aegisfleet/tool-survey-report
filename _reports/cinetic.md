@@ -47,6 +47,9 @@ evaluation:
   summary: コーディングエージェントに映画的な演出・合成・音響設計・品質検証の専門手法を与える革新的なMITライセンスOSSスキルだが、英語中心かつローカル環境構築のハードルがある。
 links:
   github: https://github.com/Leonxlnx/cinetic
+videos:
+  youtube: https://youtu.be/tMbGfGClZP4
+  youtube_shorts: https://youtu.be/60nvg5utowo
 relationships:
   related_tools:
     - Remotion
