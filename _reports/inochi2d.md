@@ -55,6 +55,7 @@ relationships:
     - Mesh Avatar Studio
     - OpenLive3D
     - OBS Studio
+    - image-to-live2d
 ---
 
 # **Inochi2D 調査レポート**
