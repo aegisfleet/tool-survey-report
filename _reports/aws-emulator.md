@@ -53,6 +53,7 @@ relationships:
     - Moto
     - AWS CLI
     - AWS MCP Servers
+    - AWS Blocks
 ---
 
 # **AWS Emulator 調査レポート**
