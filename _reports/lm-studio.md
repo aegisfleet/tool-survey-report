@@ -52,6 +52,7 @@ relationships:
     - Thunderbolt
     - Magnitude
     - llmfit
+    - muse-inference
 ---
 
 # **LM Studio 調査レポート**

@@ -46,6 +46,7 @@ relationships:
   related_tools:
     - Cline
     - Freehand
+    - muse-inference
 ---
 
 # **Pi 調査レポート**
