@@ -45,6 +45,9 @@ evaluation:
 links:
   github: https://github.com/microsoft/TokenEconomizer
   documentation: https://github.com/microsoft/TokenEconomizer/blob/main/plugin/README.md
+videos:
+  youtube: https://youtu.be/HRRo31b_Jlc
+  youtube_shorts: https://youtu.be/noGqXodPtpI
 relationships:
   related_tools:
     - RTK
