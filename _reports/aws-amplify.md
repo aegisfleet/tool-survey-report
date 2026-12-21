@@ -55,6 +55,7 @@ relationships:
     - Firebase CLI
     - Cloudflare Workers
     - AWS CLI
+    - AWS Blocks
 ---
 
 # **AWS Amplify 調査レポート**
