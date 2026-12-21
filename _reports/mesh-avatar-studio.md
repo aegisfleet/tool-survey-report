@@ -35,7 +35,8 @@ evaluation:
 links:
   github: https://github.com/shinshin86/mesh-avatar-studio
 relationships:
-  related_tools: []
+  related_tools:
+    - Live2D
 ---
 
 # **Mesh Avatar Studio 調査レポート**

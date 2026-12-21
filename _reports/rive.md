@@ -42,6 +42,7 @@ relationships:
   children: []
   related_tools:
     - Figma
+    - Live2D
 ---
 
 # **Rive 調査レポート**
