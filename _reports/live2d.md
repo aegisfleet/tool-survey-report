@@ -55,6 +55,7 @@ relationships:
     - Blender
     - OBS Studio
     - Inochi2D
+    - image-to-live2d
 ---
 
 # **Live2D 調査レポート**

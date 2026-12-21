@@ -38,6 +38,7 @@ relationships:
   related_tools:
     - Live2D
     - Inochi2D
+    - image-to-live2d
 ---
 
 # **Mesh Avatar Studio 調査レポート**
