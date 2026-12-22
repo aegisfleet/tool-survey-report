@@ -47,6 +47,7 @@ relationships:
   parent: OpenClaw
   related_tools:
     - AutoGPT
+    - NOCA
 ---
 
 # **NemoClaw 調査レポート**
