@@ -44,6 +44,7 @@ relationships:
   related_tools:
     - Microsoft 365 Copilot
     - Granola
+    - Anarlog
 ---
 
 # **Circleback 調査レポート**

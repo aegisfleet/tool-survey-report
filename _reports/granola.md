@@ -51,6 +51,7 @@ relationships:
     - Circleback
     - Microsoft 365 Copilot
     - Notion
+    - Anarlog
 ---
 
 # **Granola 調査レポート**
