@@ -45,6 +45,9 @@ evaluation:
 links:
   github: https://github.com/PopostAI/popost
   deepwiki: https://deepwiki.com/PopostAI/popost
+videos:
+  youtube: https://youtu.be/im08EIaLGzo
+  youtube_shorts: https://youtu.be/vWTrWfNU3sw
 relationships:
   related_tools:
     - Canva
