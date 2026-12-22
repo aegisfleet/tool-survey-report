@@ -52,6 +52,7 @@ relationships:
     - Microsoft Scout
     - UI-TARS Desktop
     - Freefall
+    - NOCA
 ---
 
 # **Computer use（Gemini） 調査レポート**
