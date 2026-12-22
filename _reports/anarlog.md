@@ -48,6 +48,9 @@ links:
   github: https://github.com/fastrepl/anarlog
   deepwiki: https://deepwiki.com/fastrepl/anarlog
   documentation: https://docs.anarlog.so
+videos:
+  youtube: https://youtu.be/6oxxMFrshFw
+  youtube_shorts: https://youtu.be/GuIELdlsBMg
 relationships:
   related_tools:
     - Granola
