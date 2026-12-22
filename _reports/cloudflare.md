@@ -53,6 +53,7 @@ relationships:
     - Caddy
     - Namecheap
     - Let's Encrypt
+    - Pangolin
 ---
 
 # **Cloudflare 調査レポート**

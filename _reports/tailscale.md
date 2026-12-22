@@ -45,6 +45,7 @@ relationships:
     - Syncthing
     - TailRemote
     - bdzbridge
+    - Pangolin
 ---
 
 # **Tailscale 調査レポート**
