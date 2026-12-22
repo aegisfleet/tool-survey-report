@@ -46,6 +46,9 @@ evaluation:
   summary: 1枚の立ち絵から実用的なLive2Dモデルを一貫生成できる野心的なOSSエージェントスキルだが、プレビュー版の品質差と環境構築の手間には留意が必要。
 links:
   github: https://github.com/mvrks-inc/image-to-live2d
+videos:
+  youtube: https://youtu.be/3rPOtN6jAOY
+  youtube_shorts: https://youtu.be/eWCIVgQ235A
 relationships:
   related_tools:
     - Live2D
