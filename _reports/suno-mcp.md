@@ -52,6 +52,7 @@ relationships:
     - Audio Studio MCP
     - ElevenLabs
     - ProducerAI
+    - earshot
 ---
 
 # **Suno MCP 調査レポート**

@@ -43,6 +43,7 @@ relationships:
     - Claude Code
     - Cursor
     - Suno MCP
+    - earshot
 ---
 
 # **Audio Studio MCP 調査レポート**
