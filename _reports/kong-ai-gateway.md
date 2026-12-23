@@ -46,6 +46,7 @@ relationships:
   related_tools:
     - LiteLLM
     - Portkey
+    - OmniRoute
 ---
 # **Kong AI Gateway 調査レポート**
 

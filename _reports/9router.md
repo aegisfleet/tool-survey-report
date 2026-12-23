@@ -43,6 +43,7 @@ relationships:
     - Numes
     - FreeLLMAPI
     - Free Claude Code
+    - OmniRoute
 ---
 # **9router 調査レポート**
 

@@ -54,6 +54,7 @@ relationships:
     - Numes
     - FreeLLMAPI
     - Free Claude Code
+    - OmniRoute
 ---
 
 # **Portkey 調査レポート**
