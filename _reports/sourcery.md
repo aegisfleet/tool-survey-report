@@ -44,6 +44,9 @@ links:
   github: https://github.com/sourcery-ai/sourcery
   deepwiki: https://deepwiki.com/sourcery-ai/sourcery
   documentation: https://docs.sourcery.ai/
+videos:
+  youtube: https://youtu.be/m5eSoFvRVmE
+  youtube_shorts: https://youtu.be/m_0rnhTsMZg
 relationships:
   related_tools:
     - CodeRabbit
