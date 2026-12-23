@@ -51,6 +51,7 @@ relationships:
     - Android Studio
     - JUnit
     - Delphi
+    - Open VSX
 ---
 
 # **Eclipse IDE 調査レポート**

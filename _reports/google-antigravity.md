@@ -55,6 +55,7 @@ relationships:
     - Visual Studio Code
     - Cursor
     - Devin Desktop
+    - Open VSX
   parent: Gemini
   children:
     - Antigravity CLI
