@@ -37,6 +37,7 @@ relationships:
   related_tools:
     - Microsoft Agent Framework
     - AG-UI
+    - A2UI
 tags:
   - エージェント
   - オープンソース

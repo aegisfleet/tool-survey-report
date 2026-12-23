@@ -48,6 +48,7 @@ relationships:
     - Claude Code
     - Agent Skills
     - AG-UI
+    - A2UI
 ---
 # **MCP Apps 調査レポート**
 
