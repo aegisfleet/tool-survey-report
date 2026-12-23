@@ -55,6 +55,7 @@ relationships:
     - AsyncReview
     - Bito
     - Kodus
+    - Sourcery
 ---
 
 # **PR-Agent 調査レポート**
