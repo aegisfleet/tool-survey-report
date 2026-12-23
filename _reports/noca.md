@@ -47,6 +47,9 @@ evaluation:
 links:
   github: https://github.com/NVIDIA/NOCA
   documentation: https://docs.nvidia.com/noca/docs/overview
+videos:
+  youtube: https://youtu.be/PhBpNNE0aYk
+  youtube_shorts: https://youtu.be/sBOi7gRD35Q
 relationships:
   related_tools:
     - NemoClaw
