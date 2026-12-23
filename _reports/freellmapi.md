@@ -54,6 +54,7 @@ relationships:
     - Kong AI Gateway
     - Numes
     - Free Claude Code
+    - OmniRoute
 ---
 
 # **FreeLLMAPI 調査レポート**
