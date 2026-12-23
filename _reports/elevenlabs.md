@@ -49,6 +49,7 @@ relationships:
     - VoxCPM
     - VibeVoice
     - ACE Music
+    - earshot
 ---
 # **ElevenLabs 調査レポート**
 
