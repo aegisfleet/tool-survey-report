@@ -51,6 +51,7 @@ relationships:
     - Manim
     - Forma
     - Tripo Studio
+    - GNM
 ---
 # **Blender 調査レポート**
 

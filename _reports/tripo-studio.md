@@ -53,6 +53,7 @@ relationships:
     - Luma AI
     - Blender
     - ComfyUI
+    - GNM
 ---
 
 # **Tripo Studio 調査レポート**

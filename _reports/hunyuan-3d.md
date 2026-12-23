@@ -43,6 +43,7 @@ relationships:
     - Luma AI
     - OpenLive3D
     - Tripo Studio
+    - GNM
 ---
 
 # **Hunyuan 3D 調査レポート**
