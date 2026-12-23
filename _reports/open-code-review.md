@@ -50,6 +50,7 @@ relationships:
     - Qodo
     - Bito
     - PR-Agent
+    - Sourcery
 ---
 
 # **Open Code Review 調査レポート**
