@@ -43,6 +43,9 @@ evaluation:
 links:
   github: https://github.com/a2ui-project/a2ui
   documentation: https://a2ui.org/
+videos:
+  youtube: https://youtu.be/seb6ozPvrL8
+  youtube_shorts: https://youtu.be/EKEdQbXz0Cg
 relationships:
   related_tools:
     - AG-UI
