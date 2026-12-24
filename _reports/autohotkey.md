@@ -47,6 +47,7 @@ relationships:
     - Microsoft Power Automate
     - UiPath
     - Zapier
+    - WinRust
 ---
 
 # **AutoHotkey 調査レポート**
@@ -101,7 +102,7 @@ graph TD
     AHK_Engine -->|スクリプト解析| Script[("スクリプトファイル .ahk")]
     Script -.-> AHK_Engine
     AHK_Engine -->|コマンド送信| WinAPI["Windows API / COM"]
-    WinAPI -->|UI・アプリ操作| TargetApp["対象アプリケーション / ウィンドウ"]
+    WinAPI -->|"UI・アプリ操作"| TargetApp["対象アプリケーション / ウィンドウ"]
 ```
 
 * **特筆すべき要素技術**:
