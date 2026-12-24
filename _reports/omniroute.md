@@ -43,6 +43,9 @@ evaluation:
 links:
   github: https://github.com/cheaper-inference/OmniRoute
   documentation: https://github.com/cheaper-inference/OmniRoute/blob/main/docs/README.md
+videos:
+  youtube: https://youtu.be/Tgz5opqNxdk
+  youtube_shorts: https://youtu.be/eRv1wOJYD3M
 relationships:
   related_tools:
     - LiteLLM
