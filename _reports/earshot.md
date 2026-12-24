@@ -47,6 +47,9 @@ evaluation:
 links:
   github: https://github.com/Leonxlnx/earshot
   documentation: https://github.com/Leonxlnx/earshot/blob/main/docs/MAKE.md
+videos:
+  youtube: https://youtu.be/GbzEY2Uh5Z4
+  youtube_shorts: https://youtu.be/kWatMjdynVA
 relationships:
   related_tools:
     - Audio Studio MCP
