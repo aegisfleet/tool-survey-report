@@ -47,6 +47,9 @@ evaluation:
 links:
   github: https://github.com/google/GNM
   documentation: https://google.github.io/GNM/
+videos:
+  youtube: https://youtu.be/7LmOW5JBhGg
+  youtube_shorts: https://youtu.be/d_Ngt8fGa1k
 relationships:
   related_tools:
     - Blender
