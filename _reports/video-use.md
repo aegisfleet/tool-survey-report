@@ -43,6 +43,7 @@ relationships:
     - LongCat-Video
     - AutoClip
     - HyperFrames
+    - Palmier Pro
 ---
 
 # **video-use 調査レポート**
