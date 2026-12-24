@@ -42,6 +42,7 @@ relationships:
     - Claude Code
     - Codex cloud
     - Cursor
+    - Orca
 ---
 
 # **Paseo 調査レポート**
