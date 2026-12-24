@@ -55,6 +55,7 @@ relationships:
     - OpenCut
     - Blender
     - Kdenlive
+    - Palmier Pro
 ---
 # **DaVinci Resolve 調査レポート**
 
