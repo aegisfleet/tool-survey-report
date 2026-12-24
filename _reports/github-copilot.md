@@ -49,6 +49,7 @@ relationships:
     - GitHub Copilot CLI
     - GitHub Copilot app
     - GitHub Copilot SDK
+    - GitHub Copilot cloud agent
   related_tools:
     - Cursor
     - GitLab Duo

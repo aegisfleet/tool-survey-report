@@ -45,6 +45,7 @@ relationships:
     - Codex app
     - Paseo
     - GitHub Copilot
+    - GitHub Copilot cloud agent
     - Devin
 ---
 
