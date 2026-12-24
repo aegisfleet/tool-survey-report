@@ -39,6 +39,7 @@ relationships:
   related_tools:
     - Code Wiki
     - DeepWiki-Open
+    - SHIFT DQS for リバースエンジニアリング
 ---
 
 # **DeepWiki 調査レポート**
