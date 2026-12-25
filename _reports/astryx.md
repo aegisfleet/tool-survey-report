@@ -6,7 +6,7 @@ category: UI/UX/作図
 developer: Meta Platforms, Inc.
 official_site: https://astryx.atmeta.com/
 date: '2026-11-09'
-last_updated: '2026-11-09'
+last_updated: '2026-12-25'
 tags:
   - オープンソース
   - 開発者ツール
@@ -23,7 +23,7 @@ quick_summary:
     - フロントエンドエンジニア
     - AIエージェント開発者
     - プロダクトデザイナー
-  latest_highlight: 2026年11月にPopoverのアニメーション刷新やTimestampのSSRハイドレーション改善を含むv0.7.11をリリース
+  latest_highlight: 2026年12月にv0.7.35をリリース（Tableグリッドアクセシビリティ・CodeDiff追加・built-in ICUフォーマッタ）、Vercel v0公式スキル連携とGitHub 37,400+ Stars達成
   update_frequency: 高
 evaluation:
   score: 88
@@ -46,7 +46,6 @@ evaluation:
 links:
   github: https://github.com/meta/astryx
   deepwiki: https://deepwiki.com/meta/astryx
-  codewiki: https://codewiki.google/github.com/meta/astryx
   documentation: https://astryx.atmeta.com
 relationships:
   parent: React
@@ -65,7 +64,6 @@ relationships:
 * **関連リンク**:
   * GitHub: [https://github.com/meta/astryx](https://github.com/meta/astryx)
   * DeepWiki: [https://deepwiki.com/meta/astryx](https://deepwiki.com/meta/astryx)
-  * CodeWiki: [https://codewiki.google/github.com/meta/astryx](https://codewiki.google/github.com/meta/astryx)
   * ドキュメント: [https://astryx.atmeta.com](https://astryx.atmeta.com)
   * レビューサイト: GitHub Discussions / Discord / InfoQ / Reddit
 * **カテゴリ**: UI/UX/作図
@@ -91,18 +89,18 @@ relationships:
 
 ```mermaid
 swimlane-beta TB
-  subgraph 開発者["開発者 (エンジニア / デザイナー)"]
-    A[画面要件・レイアウト仕様を指示]
-    E[プレビュー確認・デザイン調整指示]
-    G[本番コンポーネントとしてマージ]
+  subgraph Developer["開発者 (エンジニア / デザイナー)"]
+    A["画面要件・レイアウト仕様を指示"]
+    E["プレビュー確認・デザイン調整指示"]
+    G["本番コンポーネントとしてマージ"]
   end
-  subgraph AIエージェント["AIコーディングエージェント"]
-    B[CLIを実行して最新仕様と実例を取得]
-    D[Astryxコンポーネントを正確に構成してコード生成]
+  subgraph AIAgent["AIコーディングエージェント / Vercel v0"]
+    B["CLI / スキルを実行して最新仕様と実例を取得"]
+    D["Astryxコンポーネントを正確に構成してコード生成"]
   end
-  subgraph Astryxツール群["Astryx CLI & コアライブラリ"]
-    C[最適コンポーネント・トークン・実例を提供]
-    F[Swizzleやテーマ設定で独自コードに昇華]
+  subgraph AstryxTools["Astryx CLI & コアライブラリ"]
+    C["最適コンポーネント・トークン・実例を提供"]
+    F["Swizzleやテーマ設定で独自コードに昇華"]
   end
   A --> B
   B --> C
@@ -125,7 +123,9 @@ swimlane-beta TB
 * **実戦対応のページ・ブロックテンプレート群**: ダッシュボード、インシデント管理コンソール、設定パネル、垂直ウィザード、かんばんボードなど、実業務で求められる複雑な画面レイアウトテンプレートを多数収録。
 * **客観的評価ハーネス「Vibe Tests」**: 生成AIモデルがデザインシステムを正しく活用できるかを定量的にスコアリングする独自のテストベンチマークを備え、主観ではなく実測データに基づきAPIの一貫性を維持。
 * **Figmaライブラリの自律運用 (Figma Librarian)**: Figma MCPと連携したNight Watch（定期自律ジョブ）により、コードのリリース差分を検知してFigmaコンポーネントライブラリを完全自動で同期・保守。
-* **高度なリッチテキスト入力フィールド (`@astryxdesign/richtext`)**: フォーム内で手軽にWYSIWYGエディタを構築できる専用コンポーネントパッケージを提供。
+* **高度なリッチテキスト入力フィールド (`@astryxdesign/richtext`)**: フォーム内で手軽にWYSIWYGエディタを構築できる専用コンポーネントパッケージを提供。リンクポップオーバープラグイン、選択ツールバー、組み込みプラグインの名前付き置き換え、結合テーブルセル保持に対応。
+* **コード差分ビューア (`CodeDiff`) およびCore昇格コンポーネント群**: `v0.7.20`〜`v0.7.30` で、`CodeDiff`（unified/split表示・レビュー注釈・折りたたみ対応）、`ListInput`、`SelectableCardGroup`、`CommentPin`、`TransferList` などの高機能コンポーネントを `@astryxdesign/core` に正式統合。
+* **Vercel v0 公式デザインシステムスキル連携**: 2026年11月にVercel v0へ公式スキルとして統合され、ガイドライン・コンポーネント・実例・テンプレートをv0の生成コンテキストへ直接注入可能。
 
 ## **4. 動作原理・システム構成**
 
@@ -134,6 +134,7 @@ swimlane-beta TB
   * **配信方式 (Dual Distribution)**: 初心者や標準プロジェクト向けには事前ビルド済みの軽量CSS（`reset.css`, `astryx.css`, 各テーマCSS）を提供。高度な最適化を求めるプロジェクト向けにはTypeScript + StyleXソースコードからの直接ビルド（`@astryxdesign/build`）をサポートし、使用コンポーネントのスタイルのみを抽出可能。
   * **CSSカスタムプロパティ（トークン）階層**: すべてのコンポーネントは `--color-text-primary` や `--spacing-4` などのCSSカスタムプロパティを参照。`<Theme>` コンポーネントおよび `data-astryx-theme` 属性によってDOMツリー経由でスタイル値がカスケーディングされ、動的なテーマ切り替えを実現。
   * **CLIドキュメントエンジン**: CLIバイナリ内にコンポーネント仕様、Props定義、実例コード、テンプレートがバンドルされており、Webサイトへのアクセスなしにオフラインやローカル環境でAIエージェントに正確な情報を即時ストリーミング。
+  * **軽量化・遅延ロード最適化**: `v0.7.34` で組み込みのICU MessageFormatフォーマッタを採用して `intl-messageformat` 依存を排除（約6.5 KB gzip削減）したほか、`Toast` のビューポート遅延ロードや `useToast` の初期バンドル削減（最大約92 KB gzip / 通常ページで約25〜27 KB gzip削減）により初期描画を高速化。
 * **特筆すべき要素技術**:
   * **モダンWebプラットフォーム機能の直接採用**: ポップオーバーやドロップダウンの表示にブラウザ標準の「Popover API」や「CSS Anchor Positioning」、テーマの色管理に「CSS `light-dark()`」を採用。外部のポジショニングライブラリ（floating-ui等）への依存を排除し、極めて軽量かつ堅牢な実装を実現。
   * **Swizzle機構**: コンポーネントの抽象化に不満がある場合、CLIコマンド1つで内部実装（TypeScriptファイルとStyleX定義）をプロジェクトのソースツリーに複製し、完全な所有権を移行可能。
@@ -163,8 +164,8 @@ flowchart TD
         end
     end
 
-    subgraph AIAgents["AIコーディングエージェント"]
-        CursorClaude["Cursor / Claude Code / Copilot / Gemini"]
+    subgraph AIAgents["AIコーディングエージェント / Vercel v0"]
+        CursorClaude["Cursor / Claude Code / Copilot / Gemini / v0"]
     end
 
     AIAgents -->|"CLI経由で仕様・テンプレート取得"| CLI
@@ -264,7 +265,7 @@ flowchart TD
 
 * **導入企業**:
   * **Meta Platforms, Inc.**: 開発元企業。過去8年間にわたり社内の13,000以上のプロダクト、内部管理ツール、分析ダッシュボード、インシデント管理基盤で稼働。
-  * **国内外のスタートアップ・Web開発コミュニティ**: 2026年6月のオープンソース公開以降、GitHub上で17,400以上のStarを獲得し、AIを活用した開発フローを指向するテクノロジー企業で急速にPoC・本番導入が進展。
+  * **国内外のスタートアップ・Web開発コミュニティ**: 2026年6月のオープンソース公開以降、半年間の節目を経てGitHub上で37,400以上のStar（Meta組織内で2番目のStar数）、2,800以上のFork、183名のコントリビューター、npm累計1,460万ダウンロード、公式サイト訪問者数86万人を達成し、AIを活用した開発フローを指向する企業で急速に採用が進展。
 * **導入事例**:
   * **Meta社内ツール群の標準化**: 社内のエンジニアが新規ツールを作る際、Astryxを採用することでUIの再構築工数を約60%削減し、全社ツールのUX一貫性を達成。
   * **AIエージェントによるプロトタイピングの自動化**: CursorやClaude Codeなどのエージェントに対し `astryx build` を連携させることで、自然言語の仕様書からわずか数分でエンタープライズ品質の管理画面を生成。
@@ -283,7 +284,7 @@ flowchart TD
 
 * **API / CLIインタフェース**: `@astryxdesign/cli` が包括的なプログラマティックAPIおよびCLIコマンドを提供。AIエージェントがJSON形式やマークダウン形式でコンポーネント情報をフェッチ可能。
 * **外部サービス・ツール連携**:
-  * **AIコーディングアシスタント**: Cursor、Claude Code、GitHub Copilot、Gemini CLI、Devin等との連携用コンテキスト生成に対応。
+  * **AIコーディングアシスタント / UI生成**: Cursor、Claude Code、GitHub Copilot、Gemini CLI、Devin等との連携用コンテキスト生成に加え、Vercel v0の公式デザインシステムスキルに対応。
   * **Figma**: 自律ジョブ「Figma Librarian」により、Figma MCPを経由して公式Figma UI Kitとコードの仕様を自動同期。
   * **Storybook**: 全コンポーネントのインタラクティブカタログを公開。
   * **Next.js / Vite**: App Router、Pages Router、Vite + React環境向けのセットアップレシピを標準提供。
@@ -325,7 +326,7 @@ flowchart TD
 ## **15. ユーザーの声（レビュー分析）**
 
 * **調査対象**: GitHub（Issues, Discussions, PRs）、Discordコミュニティ、Techメディア（InfoQ, OpenSourceForU, MarkTechPost）、X (旧Twitter) エンジニア投稿
-* **総合評価**: 4.7 / 5.0（GitHub Stars 17,400+、開発者コミュニティで急速に注目を集める）
+* **総合評価**: 4.7 / 5.0（GitHub Stars 37,400+、npm累計1,460万ダウンロード、開発者コミュニティで急速に普及）
 * **ポジティブな評価**:
   * 「Meta社内で実際に13,000本ものアプリを動かしてきただけあって、業務で必要になる複雑なテーブルやナビゲーション、モーダルが最初から完全に揃っている。」（フロントエンドアーキテクト）
   * 「AIコーディングツール（Cursor/Claude）にCLIを使わせたときのコード生成精度が異常に高い。Propの推測ミスや崩れたCSSを吐かなくなった。」（フルスタック開発者）
@@ -339,6 +340,16 @@ flowchart TD
 
 ## **16. 直近半年のアップデート情報**
 
+* **2026-12-24**: [Astryx v0.7.35](https://github.com/meta/astryx/releases) - `Table` にグリッドアクセシビリティ（`tableAccessibilityGrid`）、`Selector` に `renderTrigger`、`SelectableCard` に `labelField`、`useTooltip` に `triggerProps`/`clickTrigger: 'toggle'` を追加。RichTextにリンクポップオーバー・選択ツールバー・結合セル保持を実装。`RadioList` 個別無効項目の `aria-disabled="true"` フォーカス維持や、Chromium 135未満でのフリップクラッシュ修正も収録。
+* **2026-12-24**: [Astryx in 6 Months](https://astryx.atmeta.com/blog) - OSS公開半年を記念し、GitHub 37,241 Stars（公開翌日には37,400+到達）、2,813 Forks、183 Contributors、npm累計1,460万ダウンロード、公式サイト86万人訪問の実績を公表。
+* **2026-12-23**: [Astryx v0.7.34](https://github.com/meta/astryx/releases) - 組み込みICU MessageFormatフォーマッタ導入により `intl-messageformat` 依存を削減（約6.5 KB gzip軽量化）。`Skeleton` の描画要素を `<div>` からブロック `<span>` へ変更、テーマCSSの `color-scheme` 設定復帰およびタッチ端末での `:hover` 張り付き防止、Tooltipの即時切り替えに対応。
+* **2026-12-22**: [Astryx v0.7.33](https://github.com/meta/astryx/releases) - `SelectableCard` のラジオ／チェックボックスインジケータ標準描画と `renderIndicator` 追加、`FileInput` のサイズプロバイダー追従、インライン `Code` の `overflow-wrap: anywhere` 対応、ラベル付き `Spinner` の単一 `role="progressbar"` 化を実施。同日、公式ブログ「Design to Scale: For Humans and Agents」を公開。
+* **2026-12-19**: [Astryx v0.7.30](https://github.com/meta/astryx/releases) - 読み取り専用・シンタックスハイライト付きの差分ビューア `CodeDiff`（unified/split・`splitUnifiedDiff`・レビュー注釈対応）を新規追加。ナビゲーションのフォントウェイト統一や `useToast` 初期バンドル約21 KB gzip削減を実施。
+* **2026-12-14**: [Astryx v0.7.25](https://github.com/meta/astryx/releases) - `ListInput` をLabから `@astryxdesign/core` へ昇格（アニメーション追加/削除・並び替え対応）。`Toast` ビューポートの遅延ロードを導入し、初期JS負荷を最大約92 KB gzip（通常ページで約25〜27 KB gzip）削減。
+* **2026-12-07**: [Astryx v0.7.20](https://github.com/meta/astryx/releases) - `SelectableCardGroup`、`CommentPin`、`TransferList` / `TransferListSelector` をLabからCoreへ正式統合（ShadCNレジストリにも `TransferList` を配信）。`Carousel` の `label` や `Timestamp` の `href`、`useCollapsible` の `triggerProps`/`regionProps` を追加。
+* **2026-11-14**: [Astryx in Vercel v0](https://astryx.atmeta.com/blog) - Vercel v0の公式デザインシステムスキルとして統合。ガイドライン・コンポーネント・実例・テンプレートをv0の生成コンテキストへ直接組み込み可能に。
+* **2026-11-12**: [Astryx v0.7.15](https://github.com/meta/astryx/releases) - `DateInput` / `DateTimeInput` にロケール非依存の入力エラー通知コールバック `onEntryErrorChange` を追加。
+* **2026-11-10**: [Astryx v0.7.12](https://github.com/meta/astryx/releases) - `BottomSheet` のグラブバー下部インセット統一と、`ChatLayout` のモバイルソフトウェアキーボード追従改善。
 * **2026-11-07**: [Astryx v0.7.11](https://github.com/meta/astryx/releases) - タッチデバイスにおけるPopoverのアニメーション最適化、DropdownMenuSubMenuへのdelay/hideDelayプロパティ追加、TimestampコンポーネントのtimezoneID指定によるSSRハイドレーションミスマッチ解消。
 * **2026-11-06**: [Astryx v0.7.10](https://github.com/meta/astryx/releases) - アニメーションレイアウトのDuration Medium調整、Reduce Motion時のクロスフェード安定化、CLI依存関係の整理およびuseMultiCombobox等の実例ドキュメント追加。
 * **2026-11-03**: [Astryx v0.7.7](https://github.com/meta/astryx/releases) - モバイル端末での入力コンポーネントの視認性改善、アクセシビリティフォーカス処理の堅牢化。
