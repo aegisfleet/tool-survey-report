@@ -48,6 +48,7 @@ relationships:
     - Dependabot
     - Semgrep
     - Trivy
+    - FOSSA
 ---
 
 # **Socket 調査レポート**
