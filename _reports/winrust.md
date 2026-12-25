@@ -48,6 +48,9 @@ evaluation:
   summary: Windowsの標準シェルをRust製ネイティブ実装で大幅に軽量・高速化する注目OSS。実験的フェーズかつ未署名バイナリという注意点はあるが、可逆性と開発速度の高さが際立つ。
 links:
   github: https://github.com/HuhDept/WinRust
+videos:
+  youtube: https://youtu.be/npfZQoDH11s
+  youtube_shorts: https://youtu.be/hZ88cXCFIlk
 relationships:
   related_tools:
     - Microsoft PowerToys
