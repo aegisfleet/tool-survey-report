@@ -47,6 +47,9 @@ links:
   github: https://github.com/meta/astryx
   deepwiki: https://deepwiki.com/meta/astryx
   documentation: https://astryx.atmeta.com
+videos:
+  youtube: https://youtu.be/pT2RvOXbIL4
+  youtube_shorts: https://youtu.be/I63BE4rN6SM
 relationships:
   parent: React
   related_tools:
