@@ -44,6 +44,7 @@ relationships:
   parent: Google Stitch
   related_tools:
     - Impeccable
+    - UI UX Pro Max
 ---
 
 # **design.md 調査レポート**

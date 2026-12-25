@@ -48,6 +48,7 @@ relationships:
     - Gemini Skills
     - Vercel Agent Skills
     - AGENTS.md
+    - UI UX Pro Max
 ---
 
 # **Modern Web Guidance 調査レポート**

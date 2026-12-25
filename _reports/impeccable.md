@@ -52,6 +52,7 @@ relationships:
     - Stitch Skills
     - Superpowers
     - Claude Code
+    - UI UX Pro Max
 ---
 
 # **Impeccable 調査レポート**
