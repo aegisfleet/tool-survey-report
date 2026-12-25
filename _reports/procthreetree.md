@@ -43,6 +43,9 @@ evaluation:
 links:
   github: https://github.com/SamG-Coder/ProcThreeTree
   documentation: https://samg-coder.github.io/ProcThreeTree/docs/index.html
+videos:
+  youtube: https://youtu.be/NB5dgaaADbM
+  youtube_shorts: https://youtu.be/2w-xz2tcFdg
 relationships:
   related_tools:
     - Blender
