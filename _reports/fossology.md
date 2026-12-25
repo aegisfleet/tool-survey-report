@@ -45,6 +45,7 @@ relationships:
   related_tools:
     - Dependency-Check
     - Snyk Open Source
+    - FOSSA
 ---
 
 # **FOSSology 調査レポート**
