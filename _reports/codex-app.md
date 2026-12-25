@@ -41,6 +41,7 @@ relationships:
     - GitHub Copilot
     - Cline
     - Codex cloud
+    - OpenWork
 ---
 
 # **Codex app 調査レポート**

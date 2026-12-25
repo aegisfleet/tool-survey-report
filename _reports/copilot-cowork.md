@@ -45,6 +45,7 @@ relationships:
   related_tools:
     - Microsoft Scout
     - Microsoft Copilot Studio
+    - OpenWork
 ---
 # **Copilot Cowork 調査レポート**
 
@@ -119,12 +120,12 @@ relationships:
 graph TD
     User[ユーザー] -->|自然言語の指示| Cowork[Copilot Cowork]
     Cowork -->|文脈の取得| WorkIQ[Work IQ APIs]
-    WorkIQ -->|検索・参照| M365[Microsoft 365 Data<br>メール, チャット, ファイル]
+    WorkIQ -->|"検索・参照"| M365[Microsoft 365 Data<br>メール, チャット, ファイル]
 
     Cowork -->|タスクの実行| Router{マルチモデル<br>ルーティング}
     Router -->|推論| ModelA[Anthropic Claude Opus/Sonnet]
     Router -->|高度な推論| ModelB[OpenAI GPT 5.5 Thinking]
-    Router -->|高速・低コスト| ModelC[Cowork 1]
+    Router -->|"高速・低コスト"| ModelC[Cowork 1]
 
     Cowork -->|外部連携| Plugins[プラグイン / スキル]
     Plugins -->|MCP経由| External[Dynamics 365, Fabric IQ, 外部SaaS]

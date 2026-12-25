@@ -51,6 +51,7 @@ relationships:
     - Claude for Chrome
     - Microsoft Scout
     - Orkas
+    - OpenWork
 ---
 
 # **Claude Cowork 調査レポート**
