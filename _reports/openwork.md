@@ -45,6 +45,9 @@ evaluation:
 links:
   github: https://github.com/different-ai/openwork
   documentation: https://openworklabs.com/docs
+videos:
+  youtube: https://youtu.be/RhS-yMgJgR8
+  youtube_shorts: https://youtu.be/iG5g99mVHdo
 relationships:
   related_tools:
     - Claude Cowork
