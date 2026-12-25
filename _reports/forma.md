@@ -51,6 +51,7 @@ relationships:
     - Hunyuan 3D
     - image-blaster
     - Model Context Protocol
+    - ProcThreeTree
 ---
 
 # **Forma 調査レポート**
