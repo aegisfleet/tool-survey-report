@@ -10,6 +10,8 @@ platforms:
     label: ChatGPT
   gemini:
     label: Gemini
+  claude:
+    label: Claude
 services:
   accor:
     name: ALL Accor
@@ -98,6 +100,15 @@ services:
           access: read_write
           tool_count: 153
           summary_ja: 被リンク・キーワード・検索順位・サイト監査などのSEOデータを取得できる。プロジェクトやキーワードリストの管理（作成・更新・削除）も可能。
+      claude:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://claude.com/marketplace/connectors/ahrefs
+        capabilities:
+          auth: unknown
+          summary_ja: SEOとAI検索の分析データをClaudeから参照できる。
+          verified_at: '2026-12-26'
+          tool_count: null
   ai_manga_studio:
     name: AI Manga Studio
     report_slug: null
@@ -205,6 +216,16 @@ services:
           access: read_write
           tool_count: null
           summary_ja: チームのプロジェクトとタスクを参照・作成・更新できる（Asana公式MCP経由）。
+      claude:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://claude.com/marketplace/connectors/asana
+        capabilities:
+          auth: unknown
+          summary_ja: タスク・プロジェクト・ポートフォリオ・ゴールを参照し、プロジェクトやタスクの作成・更新ができる。
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
   aso_studio:
     name: ASO Studio
     report_slug: null
@@ -371,6 +392,16 @@ services:
           verified_at: '2026-12-26'
           access: read_write
           tool_count: null
+      claude:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://claude.com/marketplace/connectors/canva
+        capabilities:
+          auth: unknown
+          summary_ja: デザインの検索・内容の読み取り、生成、インポート・書き出し、フォルダーやコメントの操作ができる。
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
   capital_one_shopping:
     name: Capital One Shopping
     report_slug: null
@@ -449,6 +480,15 @@ services:
           access: read_write
           tool_count: 20
           summary_ja: 会議メモ・文字起こし・アクションアイテムを検索でき、会議やタグ、共有設定の更新もできる。
+      claude:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://claude.com/marketplace/connectors/circleback
+        capabilities:
+          auth: unknown
+          summary_ja: 会議の内容や文脈を検索して参照できる。
+          verified_at: '2026-12-26'
+          tool_count: null
   clickhouse:
     name: ClickHouse
     report_slug: null
@@ -485,6 +525,15 @@ services:
           access: read_write
           tool_count: 4
           summary_ja: Cloudflareのドキュメント検索と、API経由のリソース参照・作成・更新・削除ができる。
+      claude:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://claude.com/marketplace/connectors/cloudflare
+        capabilities:
+          auth: unknown
+          summary_ja: Cloudflare Developer Platform（コンピュート・ストレージ・AI）を使うアプリ開発に利用できる。
+          verified_at: '2026-12-26'
+          tool_count: null
   clutch:
     name: Clutch
     report_slug: null
@@ -712,6 +761,16 @@ services:
           access: read_write
           tool_count: 167
           summary_ja: ElevenLabsのエージェントとナレッジベースを操作できる（音声・会話AIの運用）。
+      claude:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://claude.com/marketplace/connectors/elevenlabs
+        capabilities:
+          auth: unknown
+          summary_ja: ElevenAgentsの音声エージェントをチャットから管理できる。
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
   emos_advisor:
     name: EMOS Advisor
     report_slug: null
@@ -831,6 +890,16 @@ services:
           verified_at: '2026-12-26'
           access: read_write
           tool_count: null
+      claude:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://claude.com/marketplace/connectors/figma
+        capabilities:
+          auth: unknown
+          summary_ja: デザインのコンテキスト・変数・メタデータを参照してコード化に使える。FigJamでの図の作成にも対応。
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
   filament:
     name: Filament
     report_slug: null
@@ -873,6 +942,15 @@ services:
           summary_ja: Webの検索・スクレイピング・クロールで、ページ内容をテキストとして取得できる。
           verified_at: '2026-12-26'
           access: read_only
+          tool_count: null
+      claude:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://claude.com/marketplace/connectors/firecrawl
+        capabilities:
+          auth: unknown
+          summary_ja: Webを検索し、ページや文書から内容を抽出できる。
+          verified_at: '2026-12-26'
           tool_count: null
   fireflies:
     name: Fireflies.ai
@@ -960,6 +1038,16 @@ services:
           access: read_write
           tool_count: 24
           summary_ja: プレゼン・ドキュメントの作成・編集・書き出しと、コメントや閲覧分析の参照ができる。
+      claude:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://claude.com/marketplace/connectors/gamma
+        capabilities:
+          auth: unknown
+          summary_ja: プレゼン資料・ドキュメント・SNS素材・サイトをAIで作成できる。
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
   garagescout:
     name: GarageScout
     report_slug: null
@@ -1037,8 +1125,21 @@ services:
         source: https://support.google.com/gemini/answer/16176929?hl=en
         capabilities:
           auth: unknown
-          summary: Import and ask about a GitHub repository in the Gemini web app (read-only; up to 5,000 files and 100 MB, no commit history or PR metadata).
-          summary_ja: Gemini WebアプリのGitHub連携でリポジトリを取り込み、コードの解説・デバッグ・改善提案を依頼できる（読み取り専用。最大5,000ファイル・100MB、commit履歴やPRメタデータの取得および書き込みは不可）。Google Workspace Marketplaceの「GitHub Integration」は別経路でリポジトリ・Issue作成やコードレビュー操作に対応する旨が記載されている。
+          summary: Import and ask about a GitHub repository in the Gemini web app (read-only; up to 5,000
+            files and 100 MB, no commit history or PR metadata).
+          summary_ja: Gemini WebアプリのGitHub連携でリポジトリを取り込み、コードの解説・デバッグ・改善提案を依頼できる（読み取り専用。最大5,000ファイル・100MB、commit履歴やPRメタデータの取得および書き込みは不可）。Google
+            Workspace Marketplaceの「GitHub Integration」は別経路でリポジトリ・Issue作成やコードレビュー操作に対応する旨が記載されている。
+          verified_at: '2026-12-26'
+          access: read_only
+          tool_count: null
+      claude:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://claude.com/docs/connectors/github
+        capabilities:
+          auth: unknown
+          summary_ja: GitHub連携でリポジトリのファイルを会話やプロジェクトに追加し、コードについて質問できる（読み取り専用。commit履歴などは取得しない）。編集やPR作成はClaude
+            Codeを利用する。
           verified_at: '2026-12-26'
           access: read_only
           tool_count: null
@@ -1178,6 +1279,15 @@ services:
           verified_at: '2026-12-26'
           access: read_only
           tool_count: null
+      claude:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://claude.com/marketplace/connectors/granola
+        capabilities:
+          auth: unknown
+          summary_ja: 会議のメモ・文字起こし・文脈について質問できる。
+          verified_at: '2026-12-26'
+          tool_count: null
   groundquote:
     name: GroundQuote
     report_slug: null
@@ -1262,6 +1372,16 @@ services:
           auth: oauth
           summary: Create avatar videos and voiceovers.
           summary_ja: 台本やプロンプトからアバター動画と音声を生成できる。
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
+      claude:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://claude.com/marketplace/connectors/hyperframes
+        capabilities:
+          auth: unknown
+          summary_ja: HeyGenの「HyperFrames」コネクタで、HTMLベースのアニメーションスライドやモーショングラフィックスを作成・レンダリングできる（HeyGenの全機能ではない）。
           verified_at: '2026-12-26'
           access: read_write
           tool_count: null
@@ -1556,6 +1676,16 @@ services:
           verified_at: '2026-12-26'
           access: read_write
           tool_count: null
+      claude:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://claude.com/marketplace/connectors/linear
+        capabilities:
+          auth: unknown
+          summary_ja: Issue・プロジェクト・サイクル・ドキュメントを参照し、Issueやプロジェクトの作成・更新・コメントができる。
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
   linkedin:
     name: LinkedIn
     report_slug: null
@@ -1788,6 +1918,15 @@ services:
           verified_at: '2026-12-26'
           access: read_write
           tool_count: null
+      claude:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://claude.com/marketplace/connectors/monday
+        capabilities:
+          auth: unknown
+          summary_ja: monday.comのプロジェクト管理・CRM（ボード、タスク、ワークフロー、ダッシュボードなど）を利用できる。
+          verified_at: '2026-12-26'
+          tool_count: null
   moneyforward_me:
     name: Money Forward ME
     report_slug: null
@@ -1882,6 +2021,16 @@ services:
           auth: unknown
           summary: Search, create, and edit pages and databases.
           summary_ja: ページの検索・作成・編集、タスク管理、データベース構築ができる。
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
+      claude:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://claude.com/marketplace/connectors/notion
+        capabilities:
+          auth: unknown
+          summary_ja: ページ・データベース・コメントを検索・参照し、作成・更新・移動ができる。
           verified_at: '2026-12-26'
           access: read_write
           tool_count: null
@@ -2206,6 +2355,16 @@ services:
           verified_at: '2026-12-26'
           access: read_write
           tool_count: null
+      claude:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://claude.com/marketplace/connectors/posthog
+        capabilities:
+          auth: unknown
+          summary_ja: PostHogのインサイトを照会・分析・管理できる。
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
   postiz:
     name: Postiz
     report_slug: null
@@ -2410,12 +2569,24 @@ services:
         source: https://workspace.google.com/marketplace/app/salesforce_connector/823564434168
         capabilities:
           auth: unknown
-          summary: Supercharge your sales and service operations by taking Salesforce actions directly in Gemini.
-          summary_ja: Google Workspace MarketplaceのGoogle提供「Salesforce Connector」経由で、Geminiからリード・連絡先・ケースなどの営業・サポート業務を参照・管理できる（Workspace Studioにも対応）。
+          summary: Supercharge your sales and service operations by taking Salesforce actions directly
+            in Gemini.
+          summary_ja: Google Workspace MarketplaceのGoogle提供「Salesforce Connector」経由で、Geminiからリード・連絡先・ケースなどの営業・サポート業務を参照・管理できる（Workspace
+            Studioにも対応）。
           verified_at: '2026-12-26'
           access: read_write
           tool_count: null
           developer: Google
+      claude:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://claude.com/marketplace/connectors/salesforce
+        capabilities:
+          auth: unknown
+          summary_ja: Customer 360のデータを参照し、キャンペーン作成や更新の下書きなどができる（権限はSalesforce側の設定に従う）。
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
   salonrenter:
     name: SalonRenter for Muse
     report_slug: null
@@ -2576,6 +2747,15 @@ services:
           verified_at: '2026-12-26'
           access: read_only
           tool_count: null
+      claude:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://claude.com/marketplace/connectors/snowflake
+        capabilities:
+          auth: unknown
+          summary_ja: 構造化データと非構造化データを取得できる。
+          verified_at: '2026-12-26'
+          tool_count: null
   soclever:
     name: soclever
     report_slug: null
@@ -2690,6 +2870,16 @@ services:
           access: read_write
           tool_count: null
           summary_ja: 自分の事業の決済・顧客・商品・請求などを参照・操作できる（Stripe公式MCP経由）。
+      claude:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://claude.com/marketplace/connectors/stripe
+        capabilities:
+          auth: unknown
+          summary_ja: Stripe APIの操作とドキュメント検索ができる。アカウントを変更する操作も含まれる。
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
   stripe-link:
     name: Link by Stripe
     report_slug: null
@@ -3007,6 +3197,16 @@ services:
           access: read_write
           tool_count: null
           summary_ja: プロジェクトとデプロイの確認、承認済みの変更や購入ができる。
+      claude:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://claude.com/marketplace/connectors/vercel
+        capabilities:
+          auth: unknown
+          summary_ja: プロジェクトとデプロイの分析・デバッグ・管理ができる。
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
   viator:
     name: Viator
     report_slug: null
@@ -3190,6 +3390,16 @@ services:
           access: read_write
           tool_count: null
           summary_ja: Zapierで設定したアプリ横断のアクションを実行できる。コネクタのないアプリも対象にできる。
+      claude:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://claude.com/marketplace/connectors/zapier
+        capabilities:
+          auth: unknown
+          summary_ja: Zapier経由で多数のアプリの操作を実行し、自動化を作成できる。
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
   zendesk:
     name: Zendesk
     report_slug: null
