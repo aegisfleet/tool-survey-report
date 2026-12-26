@@ -112,6 +112,12 @@ layout: default
           <span>category: {{ site.data.categories[page.category] | default: '🔹' }} {{ page.category }}</span>
         </a>
         {%- endif -%}
+        {%- assign page_integrations = site.data.integrations_by_slug[page.slug] -%}
+        {%- for integration in page_integrations -%}
+        <span class="brief-pill brief-pill-integration" title="{{ integration.label }}対応（{{ integration.type }}）{% if integration.verified_at != '' %}・{{ integration.verified_at }}確認{% endif %}">
+          <span aria-hidden="true">🔌</span><span>{{ integration.label }}対応</span>
+        </span>
+        {%- endfor -%}
         {%- if page.developer -%}
         <div class="report-developer brief-pill brief-pill-dev">
           <span>developer: {{ page.developer }}</span>

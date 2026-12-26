@@ -28,6 +28,8 @@ permalink: /reports-summary.json
       "is_oss": {{ report.quick_summary.is_oss | jsonify }},
       "starting_price": {{ report.quick_summary.starting_price | jsonify }}
     },
+    {%- assign report_integrations = site.data.integrations_by_slug[report.slug] -%}
+    "integrations": {% if report_integrations %}{{ report_integrations | jsonify }}{% else %}[]{% endif %},
     "related_tools": {{ report.relationships.related_tools | jsonify }},
     "last_updated": {{ report.last_updated | jsonify }}
   }{%- unless forloop.last -%},{%- endunless -%}

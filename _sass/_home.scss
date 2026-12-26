@@ -1451,6 +1451,12 @@
             border-color: var(--home-spec-free-border);
         }
 
+        &.spec-integration {
+            background: var(--home-spec-oss-bg);
+            color: var(--home-spec-oss-text);
+            border-color: var(--home-spec-oss-border);
+        }
+
         &.spec-price {
             background: var(--home-spec-price-bg);
             color: var(--home-spec-price-text);
