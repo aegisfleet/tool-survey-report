@@ -1156,10 +1156,11 @@ document.addEventListener('DOMContentLoaded', () => {
     card._isMaterialized = true;
   }
 
-  const SUMMARY_QUERY = window.__SUMMARY_VERSION__
-    ? `?v=${encodeURIComponent(window.__SUMMARY_VERSION__)}`
-    : '';
-  const SUMMARY_ENDPOINT = `${(window.__SITE_BASEURL__ || '').replace(/\/+$/, '')}/reports-summary.json${SUMMARY_QUERY}`;
+  function getSummaryEndpoint() {
+    const base = (window.__SITE_BASEURL__ || '').replace(/\/+$/, '');
+    const query = window.__SUMMARY_VERSION__ ? `?v=${encodeURIComponent(window.__SUMMARY_VERSION__)}` : '';
+    return `${base}/reports-summary.json${query}`;
+  }
 
   // reports-summary.json の取得（search-modal.js と Promise を共有する）
   function fetchReportsSummary() {
@@ -1168,7 +1169,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const fetcher = typeof fetch === 'function' ? fetch : window.fetch;
     if (typeof fetcher !== 'function') return Promise.reject(new Error('fetch is unavailable'));
 
-    const promise = fetcher(SUMMARY_ENDPOINT)
+    const promise = fetcher(getSummaryEndpoint())
       .then((response) => {
         if (response?.ok !== true) {
           throw new Error(`Failed to load reports-summary.json: ${response?.status ?? 'unknown'}`);
