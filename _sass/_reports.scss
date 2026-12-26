@@ -2354,27 +2354,27 @@ h3:hover .heading-anchor {
   border: 0;
 }
 
-.muse-capabilities {
+.integration-capabilities {
   background-color: var(--report-primary-bg);
   border: 1px solid var(--report-primary-border);
   border-radius: 0.5rem;
   padding: 0.9rem 1.15rem;
   margin-bottom: 1.5rem;
 
-  .muse-capabilities-title {
+  .integration-capabilities-title {
     font-size: 0.95rem;
     font-weight: 700;
     color: var(--report-primary);
     margin: 0 0 0.4rem;
   }
 
-  .muse-capabilities-summary {
+  .integration-capabilities-summary {
     margin: 0 0 0.55rem;
     color: var(--report-text-primary);
     line-height: 1.6;
   }
 
-  .muse-capabilities-meta {
+  .integration-capabilities-meta {
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
@@ -2392,7 +2392,7 @@ h3:hover .heading-anchor {
     }
   }
 
-  .muse-capabilities-note {
+  .integration-capabilities-note {
     margin: 0.55rem 0 0;
     font-size: 0.78rem;
     color: var(--report-text-muted);

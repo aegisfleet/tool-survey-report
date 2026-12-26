@@ -357,7 +357,14 @@ services:
       chatgpt:
         type: app
         verified_at: '2026-12-26'
-        source: https://chatgpt.com/plugins
+        source: https://chatgpt.com/plugins/canva
+        capabilities:
+          auth: unknown
+          summary: Create and edit designs, videos, and images.
+          summary_ja: デザイン・動画・画像の生成と編集、リサイズ、ブランド管理ができる。
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
   capital_one_shopping:
     name: Capital One Shopping
     report_slug: null
@@ -810,7 +817,14 @@ services:
       chatgpt:
         type: app
         verified_at: '2026-12-26'
-        source: https://chatgpt.com/plugins
+        source: https://chatgpt.com/plugins/figma
+        capabilities:
+          auth: unknown
+          summary: Create and edit designs and FigJam boards.
+          summary_ja: デザインの作成・編集、FigJam、仕様書・スライドの作成ができる。
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
   filament:
     name: Filament
     report_slug: null
@@ -846,7 +860,14 @@ services:
       chatgpt:
         type: app
         verified_at: '2026-12-26'
-        source: https://chatgpt.com/plugins
+        source: https://chatgpt.com/plugins/firecrawl
+        capabilities:
+          auth: unknown
+          summary: Search and scrape the web.
+          summary_ja: Webの検索・スクレイピング・クロールで、ページ内容をテキストとして取得できる。
+          verified_at: '2026-12-26'
+          access: read_only
+          tool_count: null
   fireflies:
     name: Fireflies.ai
     report_slug: null
@@ -993,7 +1014,17 @@ services:
       chatgpt:
         type: app
         verified_at: '2026-12-26'
-        source: https://chatgpt.com/plugins
+        source: https://chatgpt.com/plugins/github
+        capabilities:
+          auth: unknown
+          summary: Access repositories, issues, and pull requests.
+          summary_ja: リポジトリ・Issue・PRの参照と操作、CIの確認ができる。
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
+          developer: OpenAI
+          plugin_version: 0.1.13-77c10e110b37
+          interactive: true
   glassnode:
     name: Glassnode
     report_slug: null
@@ -1122,7 +1153,14 @@ services:
       chatgpt:
         type: app
         verified_at: '2026-12-26'
-        source: https://chatgpt.com/plugins
+        source: https://chatgpt.com/plugins/granola
+        capabilities:
+          auth: unknown
+          summary: Search meeting history and read meeting notes.
+          summary_ja: 会議履歴の検索と議事内容の参照、資料作成への活用ができる（読み取り確認済み。Codex向けの記述に基づく）。
+          verified_at: '2026-12-26'
+          access: read_only
+          tool_count: null
   groundquote:
     name: GroundQuote
     report_slug: null
@@ -1202,7 +1240,14 @@ services:
       chatgpt:
         type: app
         verified_at: '2026-12-26'
-        source: https://chatgpt.com/plugins
+        source: https://chatgpt.com/plugins/heygen
+        capabilities:
+          auth: oauth
+          summary: Create avatar videos and voiceovers.
+          summary_ja: 台本やプロンプトからアバター動画と音声を生成できる。
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
   higgsfield:
     name: Higgsfield
     report_slug: null
@@ -1486,7 +1531,14 @@ services:
       chatgpt:
         type: app
         verified_at: '2026-12-26'
-        source: https://chatgpt.com/plugins
+        source: https://chatgpt.com/plugins/linear
+        capabilities:
+          auth: unknown
+          summary: Manage issues, projects, and workflows.
+          summary_ja: Issue・プロジェクト・ワークフローの管理ができる（Codex向けの記述に基づく。ChatGPT上での範囲は要確認）。
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
   linkedin:
     name: LinkedIn
     report_slug: null
@@ -1711,7 +1763,14 @@ services:
       chatgpt:
         type: app
         verified_at: '2026-12-26'
-        source: https://chatgpt.com/plugins
+        source: https://chatgpt.com/plugins/monday
+        capabilities:
+          auth: unknown
+          summary: Manage projects, tasks & CRM.
+          summary_ja: プロジェクト・タスク・CRMレコードの参照と管理ができる。
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
   moneyforward_me:
     name: Money Forward ME
     report_slug: null
@@ -1801,7 +1860,14 @@ services:
       chatgpt:
         type: app
         verified_at: '2026-12-26'
-        source: https://chatgpt.com/plugins
+        source: https://chatgpt.com/plugins/notion
+        capabilities:
+          auth: unknown
+          summary: Search, create, and edit pages and databases.
+          summary_ja: ページの検索・作成・編集、タスク管理、データベース構築ができる。
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
   novade:
     name: Novade
     report_slug: null
@@ -2111,7 +2177,14 @@ services:
       chatgpt:
         type: app
         verified_at: '2026-12-26'
-        source: https://chatgpt.com/plugins
+        source: https://chatgpt.com/plugins/posthog
+        capabilities:
+          auth: unknown
+          summary: Analyze your product data.
+          summary_ja: プロダクト分析（ファネル・イベント等）の参照と、フィーチャーフラグや実験の管理ができる。
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
   postiz:
     name: Postiz
     report_slug: null
@@ -2302,7 +2375,14 @@ services:
       chatgpt:
         type: app
         verified_at: '2026-12-26'
-        source: https://chatgpt.com/plugins
+        source: https://chatgpt.com/plugins/salesforce
+        capabilities:
+          auth: unknown
+          summary: Access CRM data and manage opportunities and campaigns.
+          summary_ja: CRMの参照、商談の更新、キャンペーン管理、見積・注文の作成ができる（管理者設定による）。
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
   salonrenter:
     name: SalonRenter for Muse
     report_slug: null
@@ -2455,7 +2535,14 @@ services:
       chatgpt:
         type: app
         verified_at: '2026-12-26'
-        source: https://chatgpt.com/plugins
+        source: https://chatgpt.com/plugins/snowflake
+        capabilities:
+          auth: unknown
+          summary: Explore tables and search services in Snowflake.
+          summary_ja: 承認済みテーブルやセマンティックビュー、検索サービスの探索とデータへの質問ができる。
+          verified_at: '2026-12-26'
+          access: read_only
+          tool_count: null
   soclever:
     name: soclever
     report_slug: null

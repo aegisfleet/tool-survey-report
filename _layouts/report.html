@@ -175,21 +175,27 @@ layout: default
       {%- endif -%}
     </div>
 
-    {%- assign muse_integration = page_integrations | where: "platform", "muse" | first -%}
-    {%- if muse_integration.capabilities -%}
-    {%- assign caps = muse_integration.capabilities -%}
-    <section class="muse-capabilities" aria-label="Museでできること">
-      <h2 class="muse-capabilities-title"><span aria-hidden="true">🔌</span> Museでできること</h2>
-      <p class="muse-capabilities-summary">{{ caps.summary_ja | default: caps.summary }}</p>
-      <ul class="muse-capabilities-meta">
+    {%- for integration in page_integrations -%}
+    {%- if integration.capabilities -%}
+    {%- assign caps = integration.capabilities -%}
+    <section class="integration-capabilities" aria-label="{{ integration.label }}でできること">
+      <h2 class="integration-capabilities-title"><span aria-hidden="true">🔌</span> {{ integration.label }}でできること</h2>
+      <p class="integration-capabilities-summary">{{ caps.summary_ja | default: caps.summary }}</p>
+      <ul class="integration-capabilities-meta">
         <li>{% if caps.access == "read_only" %}読み取りのみ{% elsif caps.access == "read_write" %}読み取り・書き込み可{% else %}権限範囲は要確認{% endif %}</li>
         <li>認証: {% case caps.auth %}{% when "oauth" %}OAuth（アカウント連携）{% when "github_app_oauth" %}OAuth＋GitHub Appインストール{% when "api_key" %}APIキー{% when "password" %}パスワード{% when "device_approval" %}デバイス承認{% else %}要確認{% endcase %}</li>
         {%- if caps.tool_count %}<li>操作ツール: {{ caps.tool_count }}件</li>{% endif -%}
+        {%- if caps.developer %}<li>開発元: {{ caps.developer }}</li>{% endif -%}
+        {%- if caps.plugin_version %}<li>バージョン: {{ caps.plugin_version }}</li>{% endif -%}
         {%- if caps.verified_at %}<li>{{ caps.verified_at }}確認</li>{% endif -%}
       </ul>
-      <p class="muse-capabilities-note">書き込み操作は、利用者の承認設定により実行前に確認が入る場合があります。</p>
+      {%- if integration.source != "" %}
+      <p class="integration-capabilities-note"><a href="{{ integration.source }}" target="_blank" rel="noopener">公式プラグイン詳細</a></p>
+      {%- endif %}
+      <p class="integration-capabilities-note">書き込み操作は、利用者の承認設定により実行前に確認が入る場合があります。</p>
     </section>
     {%- endif -%}
+    {%- endfor -%}
 
     <!-- Score Breakdown (加点・減点リスト) -->
     {%- if page.evaluation.plus_points or page.evaluation.minus_points or page.evaluation.summary -%}
