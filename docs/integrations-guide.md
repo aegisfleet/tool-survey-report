@@ -195,11 +195,11 @@ Google公式ヘルプ・公式ブログ・Google Workspace Marketplaceで確認�
 外部サービス6件に `support.gemini`（`type: app`）を登録した。
 
 - レポート収録済みで `capabilities` を登録した2件:
-  - GitHub（`source`: https://support.google.com/gemini/answer/16176929?hl=en ）
-    Gemini WebアプリのGitHub連携（読み取り専用・最大5,000ファイル・
-    100MB・commit履歴/PRメタデータ取得不可・書き込み不可）を基準に
-    `access: read_only` とし、Google Workspace Marketplaceの別経路
-    「GitHub Integration」との違いを `summary_ja` に明記した。
+  - GitHub（`source`: https://workspace.google.com/marketplace/app/github_integration/556146275714 ）
+    Google Workspace MarketplaceのGoogle提供「GitHub Integration」
+    （リポジトリ・Issue作成、コードレビュー管理等の操作が可能）を基準に
+    `access: read_write` とし、Gemini Webアプリの「コードをインポート」
+    機能（読み取り専用）との違いを `summary_ja` に明記した。
   - Salesforce（`source`: https://workspace.google.com/marketplace/app/salesforce_connector/823564434168 ）
     Google Workspace MarketplaceのGoogle提供「Salesforce Connector」
     に基づき登録した。
