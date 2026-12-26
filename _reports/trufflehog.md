@@ -44,6 +44,7 @@ relationships:
   related_tools:
     - Gitleaks
     - GitGuardian
+    - GitHub Secret Scanning
 ---
 
 # **TruffleHog 調査レポート**
