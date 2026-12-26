@@ -6,6 +6,8 @@
 platforms:
   muse:
     label: Muse
+  chatgpt:
+    label: ChatGPT
 services:
   accor:
     name: ALL Accor
@@ -14,6 +16,14 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+  acumen:
+    name: Acumen by Talarion
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   adobe:
     name: Adobe
     report_slug: null
@@ -21,6 +31,18 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
+  adobe-acrobat:
+    name: Adobe Acrobat
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   adspirer_search_ads:
     name: Adspirer Search Ads
     report_slug: null
@@ -98,6 +120,14 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+  apollo-io:
+    name: Apollo.io
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   app_00widget:
     name: 00Widget
     report_slug: null
@@ -161,6 +191,14 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+  atlassian-rovo:
+    name: Atlassian Rovo
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   aura_historia:
     name: Aura Historia
     report_slug: null
@@ -203,6 +241,14 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+  bigquery:
+    name: BigQuery
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   boat_trips_club:
     name: Boat Trips Club
     report_slug: null
@@ -231,6 +277,10 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   brix:
     name: Brix
     report_slug: null
@@ -280,6 +330,10 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   capital_one_shopping:
     name: Capital One Shopping
     report_slug: null
@@ -350,6 +404,14 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+  clickhouse:
+    name: ClickHouse
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   clipy:
     name: Clipy
     report_slug: null
@@ -392,6 +454,22 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+  consensus:
+    name: Consensus
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
+  coupler-io:
+    name: Coupler.io
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   crosswalk:
     name: crosswalk
     report_slug: null
@@ -420,6 +498,14 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+  databricks:
+    name: Databricks Genie
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   date_calculator:
     name: Date Calculator
     report_slug: null
@@ -637,6 +723,14 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+  fathom:
+    name: Fathom
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   fever:
     name: Fever
     report_slug: null
@@ -658,6 +752,10 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   filament:
     name: Filament
     report_slug: null
@@ -686,6 +784,22 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+  firecrawl:
+    name: Firecrawl
+    report_slug: firecrawl
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
+  fireflies:
+    name: Fireflies.ai
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   fitxr:
     name: FitXR
     report_slug: null
@@ -805,6 +919,10 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   glassnode:
     name: Glassnode
     report_slug: null
@@ -819,6 +937,10 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   google-travel:
     name: Google Travel
     report_slug: null
@@ -833,6 +955,10 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   google_contacts:
     name: Google Contacts
     report_slug: null
@@ -854,6 +980,10 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   google_forms:
     name: Google Forms
     report_slug: null
@@ -910,6 +1040,10 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   groundquote:
     name: GroundQuote
     report_slug: null
@@ -966,6 +1100,15 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+  hex:
+    name: Hex
+    report_slug: null
+    no_report_match: true
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   hey:
     name: HEY
     report_slug: null
@@ -973,6 +1116,22 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+  heygen:
+    name: HeyGen
+    report_slug: heygen
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
+  higgsfield:
+    name: Higgsfield
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   himalayas:
     name: Himalayas
     report_slug: null
@@ -987,6 +1146,14 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+  hostinger-mail:
+    name: Hostinger Mail
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   hubspot:
     name: HubSpot
     report_slug: null
@@ -994,6 +1161,10 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   ibotta:
     name: Ibotta
     report_slug: null
@@ -1225,6 +1396,18 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
+  linkedin:
+    name: LinkedIn
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   linko:
     name: Linko
     report_slug: null
@@ -1295,6 +1478,22 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+  magnific:
+    name: Magnific
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
+  mailopoly:
+    name: Mailopoly Inbox
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   mallary:
     name: Mallary
     report_slug: null
@@ -1386,6 +1585,46 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+  metricool:
+    name: Metricool
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
+  microsoft-teams:
+    name: Microsoft Teams
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
+  mixpanel:
+    name: Mixpanel
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
+  mobbin:
+    name: Mobbin
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
+  monday:
+    name: monday.com
+    report_slug: monday
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   moneyforward_me:
     name: Money Forward ME
     report_slug: null
@@ -1393,6 +1632,14 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+  motherduck:
+    name: MotherDuck
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   movemate:
     name: MoveMate
     report_slug: null
@@ -1456,6 +1703,10 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   novade:
     name: Novade
     report_slug: null
@@ -1505,6 +1756,14 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+  openart:
+    name: OpenArt
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   opendoor:
     name: Opendoor
     report_slug: null
@@ -1540,6 +1799,22 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+  otter-ai:
+    name: Otter.ai
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
+  outlook-email:
+    name: Outlook Email
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   outlook_calendar:
     name: Outlook Calendar
     report_slug: null
@@ -1547,6 +1822,10 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   outlook_contacts:
     name: Outlook Contacts
     report_slug: null
@@ -1680,6 +1959,14 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+  plaud:
+    name: Plaud
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   playdrop:
     name: PlayDrop
     report_slug: null
@@ -1722,6 +2009,14 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+  posthog:
+    name: PostHog
+    report_slug: posthog
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   postiz:
     name: Postiz
     report_slug: null
@@ -1785,6 +2080,14 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+  readwise:
+    name: Readwise
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   readwise_mcp:
     name: Readwise
     report_slug: null
@@ -1834,6 +2137,14 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+  ringcentral:
+    name: RingCentral
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   robinhood_mcp:
     name: Robinhood
     report_slug: null
@@ -1848,6 +2159,14 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+  runway:
+    name: Runway
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   runway_mcp:
     name: Runway
     report_slug: null
@@ -1876,6 +2195,10 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   salonrenter:
     name: SalonRenter for Muse
     report_slug: null
@@ -1939,6 +2262,14 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+  sharepoint:
+    name: SharePoint
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   shelvio:
     name: Shelvio
     report_slug: null
@@ -2002,6 +2333,10 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   snipd:
     name: Snipd
     report_slug: null
@@ -2009,6 +2344,14 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+  snowflake:
+    name: Snowflake
+    report_slug: snowflake
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   soclever:
     name: soclever
     report_slug: null
@@ -2149,6 +2492,10 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   swarm_by_foursquare:
     name: Swarm by Foursquare
     report_slug: null
@@ -2324,6 +2671,14 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+  trello:
+    name: Trello
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   tripcom:
     name: Trip.com
     report_slug: null
@@ -2380,6 +2735,14 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+  ubersuggest:
+    name: Ubersuggest
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   ucp:
     name: UCP
     report_slug: null
@@ -2464,6 +2827,14 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+  webflow:
+    name: Webflow
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   wem_price_compare:
     name: WEM Price Compare
     report_slug: null
@@ -2485,6 +2856,14 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+  windsor-ai:
+    name: Windsor.ai
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
   within:
     name: within
     report_slug: null
@@ -2583,3 +2962,15 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins
+  zoominfo:
+    name: ZoomInfo
+    report_slug: null
+    support:
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins

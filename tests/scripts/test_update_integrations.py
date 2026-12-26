@@ -84,6 +84,33 @@ class SyncIntegrationsTest(unittest.TestCase):
             "2026-12-26",
         )
 
+    def test_other_platform_only_entry_kept_and_matched(self):
+        existing = {
+            "platforms": {
+                "muse": {"label": "Muse"},
+                "chatgpt": {"label": "ChatGPT"},
+            },
+            "services": {
+                "firecrawl": {
+                    "name": "Firecrawl",
+                    "report_slug": None,
+                    "support": {"chatgpt": {"type": "app", "verified_at": "2026-12-26"}},
+                },
+                "hex": {
+                    "name": "Hex",
+                    "report_slug": None,
+                    "no_report_match": True,
+                    "support": {"chatgpt": {"type": "app", "verified_at": "2026-12-26"}},
+                },
+            },
+        }
+        data = sync_integrations(
+            existing, {}, {"firecrawl": "firecrawl", "hex": "hex"}, "2026-12-27"
+        )
+        self.assertEqual(data["services"]["firecrawl"]["report_slug"], "firecrawl")
+        self.assertIsNone(data["services"]["hex"]["report_slug"])
+        self.assertIn("chatgpt", data["services"]["hex"]["support"])
+
     def test_match_by_display_name(self):
         self.assertEqual(
             match_report_slug("google_slides", "Google Slides", {"googleslides": "google-slides"}),
