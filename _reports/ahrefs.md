@@ -48,6 +48,9 @@ evaluation:
   summary: 圧倒的なクロール規模・被リンクデータ精度と2026年後半のAI検索/エージェント機能強化が強み。一方で高めの料金体系やクレジット制限には注意が必要。
 links:
   documentation: https://docs.ahrefs.com/
+videos:
+  youtube: https://youtu.be/RJbBO0FSHlw
+  youtube_shorts: https://youtu.be/1SaUnWUi9hI
 relationships:
   related_tools:
     - Google 広告
