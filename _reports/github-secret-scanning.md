@@ -45,6 +45,7 @@ relationships:
   parent: GitHub
   related_tools:
     - Infisical
+    - GitGuardian
 ---
 
 # **GitHub Secret Scanning 調査レポート**

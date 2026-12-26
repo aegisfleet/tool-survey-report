@@ -44,6 +44,7 @@ relationships:
   related_tools:
     - GitHub Secret Scanning
     - Infisical
+    - GitGuardian
 ---
 
 # **Secretlint 調査レポート**

@@ -43,6 +43,7 @@ links:
 relationships:
   related_tools:
     - Gitleaks
+    - GitGuardian
 ---
 
 # **TruffleHog 調査レポート**
