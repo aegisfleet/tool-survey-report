@@ -221,7 +221,10 @@
     if (window.__REPORTS_SUMMARY_PROMISE__) return window.__REPORTS_SUMMARY_PROMISE__;
 
     const baseUrl = window.__SITE_BASEURL__ || '/tool-survey-report';
-    const endpoint = `${baseUrl.replace(/\/+$/, '')}/reports-summary.json`;
+    const summaryQuery = window.__SUMMARY_VERSION__
+      ? `?v=${encodeURIComponent(window.__SUMMARY_VERSION__)}`
+      : '';
+    const endpoint = `${baseUrl.replace(/\/+$/, '')}/reports-summary.json${summaryQuery}`;
 
     const promise = fetch(endpoint)
       .then((response) => {

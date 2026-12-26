@@ -994,6 +994,8 @@
 }
 
 .ai-platform-filter-bar {
+    flex-wrap: wrap;
+    overflow-x: visible;
     padding-top: 0.65rem;
 
     .ai-platform-filter-label {

@@ -1156,7 +1156,10 @@ document.addEventListener('DOMContentLoaded', () => {
     card._isMaterialized = true;
   }
 
-  const SUMMARY_ENDPOINT = `${(window.__SITE_BASEURL__ || '').replace(/\/+$/, '')}/reports-summary.json`;
+  const SUMMARY_QUERY = window.__SUMMARY_VERSION__
+    ? `?v=${encodeURIComponent(window.__SUMMARY_VERSION__)}`
+    : '';
+  const SUMMARY_ENDPOINT = `${(window.__SITE_BASEURL__ || '').replace(/\/+$/, '')}/reports-summary.json${SUMMARY_QUERY}`;
 
   // reports-summary.json の取得（search-modal.js と Promise を共有する）
   function fetchReportsSummary() {
