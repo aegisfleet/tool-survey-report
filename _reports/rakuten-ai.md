@@ -46,6 +46,7 @@ relationships:
     - Claude
     - Grok
     - さくらのAI
+    - Agent i
 ---
 
 # **Rakuten AI 調査レポート**
@@ -122,7 +123,7 @@ relationships:
 graph TD
     User[ユーザー/企業] -->|プロンプト/データ入力| RakutenCloud[楽天クラウド基盤]
     RakutenCloud -->|API連携| LLM[Rakuten AI モデル群]
-    LLM -->|生成・推論結果| RakutenCloud
+    LLM -->|"生成・推論結果"| RakutenCloud
     RakutenCloud -->|応答| User
 ```
 
