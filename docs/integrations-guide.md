@@ -128,3 +128,39 @@ GitHub Actionsで自動化する構成が望ましい（未着手）。
 Data Analytics（データ分析）、Product Design（製品設計・
 プロトタイピング）、Marketing（マーケティング）、Sales（営業支援）、
 Real Estate Agent（不動産業務支援）、Plugin Creator（プラグイン開発）。
+
+## Museでできること（capabilities）
+
+Muse対応バッジのあるレポートには、ヘッダー下に「Museでできること」
+欄を表示する。権限と範囲がサービス名から読めない、という利用者の
+声（2026-12-26）への対応。データは `support.muse.capabilities` に持つ。
+
+```yaml
+support:
+  muse:
+    type: connector
+    verified_at: '2026-12-26'
+    capabilities:
+      auth: oauth            # oauth / github_app_oauth / api_key /
+                             # password / device_approval / unknown
+      summary: "..."         # コネクタドキュメント冒頭の説明（英語）
+      summary_ja: "..."      # 手書きの日本語要約（あれば優先表示）
+      verified_at: '2026-12-26'
+      access: read_write     # read_only / read_write
+      tool_count: 153        # 直接ツール型CLIの操作数。MCPゲートウェイ型は null
+      # access_override: read_only  # 自動判定が誤っている場合の上書き
+```
+
+- 抽出は同期スクリプトが行う。対象はレポート収録済みサービスのみ
+  （未収録分まで持つとファイルが膨らむため）。
+- 直接ツール型CLIは `--help` のツール一覧から、接続しなくても
+  操作数と読み取り／書き込みを判定できる。書き込み判定はツール名の
+  動詞（create/delete等）からの推定で、検索系POSTのような例外は
+  誤判定しうる。その場合は `access_override` で直す。
+- MCPゲートウェイ型（list-tools/call-tool 方式）は接続しないと
+  ツール一覧が取れないため、ドキュメント本文から判定し
+  `tool_count: null` とする。
+- 認証方式はドキュメントから判定する。「承認が必要か」はコネクタ
+  固有ではなく利用者の承認設定次第なので、表示は一般論の注記に留める。
+- `summary_ja` と `access_override` は手書き修正として同期でも保持される。
+- ChatGPT側には同等の一次情報源がないため、当面この欄はMuse分のみ。
