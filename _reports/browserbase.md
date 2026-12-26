@@ -49,6 +49,7 @@ relationships:
     - Chrome DevTools for agents
     - Playwright CLI
     - CloakBrowser
+    - CUAWright
 ---
 
 # **Browserbase 調査レポート**
