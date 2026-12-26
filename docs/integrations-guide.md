@@ -237,3 +237,23 @@ Claude Code用プラグインは含めていない。
 - 個別注記:
   - HeyGen は「HyperFrames」コネクタとしての対応（HeyGen全体の機能ではない）。
   - Salesforce は通常版コネクタを参照（別掲載の「Salesforce - Beta」とは区別）。
+
+### Grok分の登録（2026-12-26 初回）
+
+Grok公式ドキュメント（https://docs.grok.com/grok/connectors ）に掲載されている
+Built-in コネクタおよびコネクタカタログの外部サービス15件に `support.grok`
+（`type: connector`）を登録し、ホーム画面の「🔌 AIツール対応」行に `Grok`
+フィルタを追加した。個人・自社構築のカスタムMCPサーバーは対象外とする。
+
+- レポート収録済みで `capabilities` を登録した7件:
+  - Built-in（組み込み）: Salesforce（OAuth認証、`access: read_write`）
+  - カタログ（OAuth連携）: Canva、Gamma、GitHub、Linear、Notion、Vercel
+    （公式ドキュメントのカタログ表には個別の読み書き区分・ツール数の明記がないため、
+    `auth: oauth`・`tool_count: null` とし、`access` は未設定）
+- レポート未収録（`report_slug: null`）で `support.grok` のみ登録した8件:
+  - Box、Gmail、Google Calendar、Google Drive、Google Docs、Google Sheets、
+    Google Slides、SharePoint
+- 運用方針: フルカタログ（https://grok.com/connectors ）はサインイン後にのみ
+  全件表示されるため、ChatGPT・Gemini・Claudeと同様に手動更新とする。
+  プラン制限やGrok Business/Enterpriseでの管理者承認要件・日本国内利用可否の
+  個別確認は行っていない。
