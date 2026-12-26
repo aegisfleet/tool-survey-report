@@ -437,13 +437,18 @@ document.addEventListener('DOMContentLoaded', () => {
     return andTerms.every((term) => cardMatchesFields(card, term, false));
   }
 
+  const INTEGRATION_FLAG_KEYS = ['muse', 'chatgpt', 'claude'];
+  const ALL_FLAG_KEYS = ['oss', 'free', ...INTEGRATION_FLAG_KEYS];
+
+  function cardMatchesIntegrations(card, flags) {
+    const integrations = (card.dataset.integrations || '').split(',');
+    return INTEGRATION_FLAG_KEYS.every((key) => !flags[key] || integrations.includes(key));
+  }
+
   function cardMatchesFlags(card, flags) {
     if (flags.oss && card.dataset.isOss !== 'true') return false;
     if (flags.free && card.dataset.hasFreePlan !== 'true') return false;
-    if (flags.muse && !(card.dataset.integrations || '').split(',').includes('muse')) return false;
-    if (flags.chatgpt && !(card.dataset.integrations || '').split(',').includes('chatgpt')) return false;
-    if (flags.claude && !(card.dataset.integrations || '').split(',').includes('claude')) return false;
-    return true;
+    return cardMatchesIntegrations(card, flags);
   }
 
   function cardMatchesTag(card, selectedTag) {
@@ -1338,11 +1343,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     setOrDeleteUrlParam(url, 'q', searchTerm);
     setOrDeleteUrlParam(url, 'tag', tag);
-    setOrDeleteUrlParam(url, 'oss', filterFlags.oss ? '1' : '');
-    setOrDeleteUrlParam(url, 'free', filterFlags.free ? '1' : '');
-    setOrDeleteUrlParam(url, 'muse', filterFlags.muse ? '1' : '');
-    setOrDeleteUrlParam(url, 'chatgpt', filterFlags.chatgpt ? '1' : '');
-    setOrDeleteUrlParam(url, 'claude', filterFlags.claude ? '1' : '');
+    for (const key of ALL_FLAG_KEYS) {
+      setOrDeleteUrlParam(url, key, filterFlags[key] ? '1' : '');
+    }
 
     if (category) {
       const originalCategoryName = resolveCategoryDisplayName(category);
@@ -1381,30 +1384,12 @@ document.addEventListener('DOMContentLoaded', () => {
       isParamSet = true;
     }
 
-    const ossParam = urlParams.get('oss');
-    if (ossParam !== null) {
-      filterFlags.oss = ossParam === '1' || ossParam === 'true';
-      isParamSet = true;
-    }
-    const freeParam = urlParams.get('free');
-    if (freeParam !== null) {
-      filterFlags.free = freeParam === '1' || freeParam === 'true';
-      isParamSet = true;
-    }
-    const museParam = urlParams.get('muse');
-    if (museParam !== null) {
-      filterFlags.muse = museParam === '1' || museParam === 'true';
-      isParamSet = true;
-    }
-    const chatgptParam = urlParams.get('chatgpt');
-    if (chatgptParam !== null) {
-      filterFlags.chatgpt = chatgptParam === '1' || chatgptParam === 'true';
-      isParamSet = true;
-    }
-    const claudeParam = urlParams.get('claude');
-    if (claudeParam !== null) {
-      filterFlags.claude = claudeParam === '1' || claudeParam === 'true';
-      isParamSet = true;
+    for (const key of ALL_FLAG_KEYS) {
+      const param = urlParams.get(key);
+      if (param !== null) {
+        filterFlags[key] = param === '1' || param === 'true';
+        isParamSet = true;
+      }
     }
 
     updateFlagPillStates();
