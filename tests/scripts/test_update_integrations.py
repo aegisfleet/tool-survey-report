@@ -63,6 +63,27 @@ class SyncIntegrationsTest(unittest.TestCase):
         # No support left at all: entry dropped.
         self.assertNotIn("dropped", data["services"])
 
+    def test_verified_at_kept_while_support_continues(self):
+        existing = {
+            "platforms": {"muse": {"label": "Muse"}},
+            "services": {
+                "ahrefs": {
+                    "name": "Ahrefs",
+                    "report_slug": "ahrefs",
+                    "support": {
+                        "muse": {"type": "connector", "verified_at": "2026-12-26"}
+                    },
+                }
+            },
+        }
+        data = sync_integrations(
+            existing, {"ahrefs": "Ahrefs"}, {"ahrefs": "ahrefs"}, "2026-12-27"
+        )
+        self.assertEqual(
+            data["services"]["ahrefs"]["support"]["muse"]["verified_at"],
+            "2026-12-26",
+        )
+
     def test_match_by_display_name(self):
         self.assertEqual(
             match_report_slug("google_slides", "Google Slides", {"googleslides": "google-slides"}),

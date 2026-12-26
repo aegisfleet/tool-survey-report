@@ -101,7 +101,13 @@ def merge_catalog_service(
             connector_id, display_name, report_index
         )
     support = dict(entry.get("support") or {})
-    support["muse"] = {"type": "connector", "verified_at": verified_at}
+    # Keep the original confirmation date while support continues, so a
+    # daily sync with no catalog change produces no diff.
+    previous = support.get("muse") or {}
+    support["muse"] = {
+        "type": "connector",
+        "verified_at": previous.get("verified_at") or verified_at,
+    }
     entry["support"] = support
     return entry
 
