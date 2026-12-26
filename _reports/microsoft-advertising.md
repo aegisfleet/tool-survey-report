@@ -42,6 +42,7 @@ links:
 relationships:
   related_tools:
     - Google 広告
+    - Ahrefs
 ---
 
 # **Microsoft 広告 調査レポート**
