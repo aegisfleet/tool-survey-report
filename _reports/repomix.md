@@ -49,6 +49,7 @@ relationships:
     - Cursor
     - Claude Code
     - GitReverse
+    - nanolize
 ---
 
 # **Repomix 調査レポート**

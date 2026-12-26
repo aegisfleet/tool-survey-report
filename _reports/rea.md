@@ -45,6 +45,7 @@ relationships:
     - Cline
     - OpenHands
     - Devin
+    - nanolize
 ---
 
 # **REA 調査レポート**

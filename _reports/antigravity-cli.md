@@ -45,6 +45,7 @@ relationships:
   related_tools:
     - Claude Code
     - Gemini API CLI
+    - nanolize
 ---
 
 # **Antigravity CLI 調査レポート**
