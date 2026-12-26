@@ -94,7 +94,9 @@ def merge_catalog_service(
     entry = dict(existing_entry or {})
     entry["name"] = display_name
     current_slug = entry.get("report_slug")
-    if current_slug and normalize(str(current_slug)) in report_index:
+    if entry.get("no_report_match"):
+        entry["report_slug"] = None
+    elif current_slug and normalize(str(current_slug)) in report_index:
         entry["report_slug"] = report_index[normalize(str(current_slug))]
     else:
         entry["report_slug"] = match_report_slug(
@@ -112,8 +114,14 @@ def merge_catalog_service(
     return entry
 
 
-def drop_stale_muse_support(services: dict, catalog: dict[str, str]) -> dict:
-    """Remove Muse support from services that left the catalog."""
+def drop_stale_muse_support(
+    services: dict, catalog: dict[str, str], report_index: dict[str, str]
+) -> dict:
+    """Remove Muse support from services that left the catalog.
+
+    Entries kept for other platforms (e.g. ChatGPT) also get their
+    report_slug matched, so a newly added report picks up its badge.
+    """
     kept = {}
     for connector_id, raw_entry in services.items():
         if connector_id in catalog:
@@ -124,6 +132,12 @@ def drop_stale_muse_support(services: dict, catalog: dict[str, str]) -> dict:
         support.pop("muse", None)
         if support:
             entry["support"] = support
+            if entry.get("no_report_match"):
+                entry["report_slug"] = None
+            elif not entry.get("report_slug"):
+                entry["report_slug"] = match_report_slug(
+                    connector_id, str(entry.get("name") or ""), report_index
+                )
             kept[connector_id] = entry
     return kept
 
@@ -146,7 +160,7 @@ def sync_integrations(
             report_index,
             verified_at,
         )
-    services = drop_stale_muse_support(services, catalog)
+    services = drop_stale_muse_support(services, catalog, report_index)
 
     return {
         "platforms": platforms,

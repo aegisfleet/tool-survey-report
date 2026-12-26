@@ -97,6 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
     oss: false,
     free: false,
     muse: false,
+    chatgpt: false,
   };
 
   // 表示件数の制御用変数
@@ -166,6 +167,7 @@ document.addEventListener('DOMContentLoaded', () => {
       oss: filterFlags.oss,
       free: filterFlags.free,
       muse: filterFlags.muse,
+      chatgpt: filterFlags.chatgpt,
     };
     sessionStorage.setItem(FILTER_STATE_KEY, JSON.stringify(state));
   }
@@ -207,6 +209,7 @@ document.addEventListener('DOMContentLoaded', () => {
     filterFlags.oss = Boolean(state.oss);
     filterFlags.free = Boolean(state.free);
     filterFlags.muse = Boolean(state.muse);
+    filterFlags.chatgpt = Boolean(state.chatgpt);
     updateFlagPillStates();
   }
 
@@ -435,6 +438,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (flags.oss && card.dataset.isOss !== 'true') return false;
     if (flags.free && card.dataset.hasFreePlan !== 'true') return false;
     if (flags.muse && !(card.dataset.integrations || '').split(',').includes('muse')) return false;
+    if (flags.chatgpt && !(card.dataset.integrations || '').split(',').includes('chatgpt')) return false;
     return true;
   }
 
@@ -502,7 +506,8 @@ document.addEventListener('DOMContentLoaded', () => {
       selectedCategory !== '' ||
       Boolean(flags.oss) ||
       Boolean(flags.free) ||
-      Boolean(flags.muse)
+      Boolean(flags.muse) ||
+      Boolean(flags.chatgpt)
     );
   }
 
@@ -542,6 +547,7 @@ document.addEventListener('DOMContentLoaded', () => {
     count += appendChipIfActive(listEl, activeState.oss, 'flag-oss', '📦 OSSのみ');
     count += appendChipIfActive(listEl, activeState.free, 'flag-free', '💚 無料枠あり');
     count += appendChipIfActive(listEl, activeState.muse, 'flag-muse', '🔌 Muse対応のみ');
+    count += appendChipIfActive(listEl, activeState.chatgpt, 'flag-chatgpt', '🔌 ChatGPT対応のみ');
     return count;
   }
 
@@ -1268,6 +1274,7 @@ document.addEventListener('DOMContentLoaded', () => {
       oss: filterFlags.oss,
       free: filterFlags.free,
       muse: filterFlags.muse,
+      chatgpt: filterFlags.chatgpt,
     });
 
     // Update visual states immediately
@@ -1327,6 +1334,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setOrDeleteUrlParam(url, 'oss', filterFlags.oss ? '1' : '');
     setOrDeleteUrlParam(url, 'free', filterFlags.free ? '1' : '');
     setOrDeleteUrlParam(url, 'muse', filterFlags.muse ? '1' : '');
+    setOrDeleteUrlParam(url, 'chatgpt', filterFlags.chatgpt ? '1' : '');
 
     if (category) {
       const originalCategoryName = resolveCategoryDisplayName(category);
@@ -1378,6 +1386,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const museParam = urlParams.get('muse');
     if (museParam !== null) {
       filterFlags.muse = museParam === '1' || museParam === 'true';
+      isParamSet = true;
+    }
+    const chatgptParam = urlParams.get('chatgpt');
+    if (chatgptParam !== null) {
+      filterFlags.chatgpt = chatgptParam === '1' || chatgptParam === 'true';
       isParamSet = true;
     }
 
@@ -1605,6 +1618,7 @@ document.addEventListener('DOMContentLoaded', () => {
     filterFlags.oss = false;
     filterFlags.free = false;
     filterFlags.muse = false;
+    filterFlags.chatgpt = false;
 
     updateFlagPillStates();
     updateHeroSearchClear();
@@ -1639,6 +1653,11 @@ document.addEventListener('DOMContentLoaded', () => {
         break;
       case 'flag-muse':
         filterFlags.muse = false;
+        updateFlagPillStates();
+        filterAndSort();
+        break;
+      case 'flag-chatgpt':
+        filterFlags.chatgpt = false;
         updateFlagPillStates();
         filterAndSort();
         break;

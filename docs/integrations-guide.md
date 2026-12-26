@@ -3,7 +3,7 @@
 レポート対象のツール／サービスが、どのAIプラットフォームから使えるか
 （Museのコネクタ、ChatGPTのアプリ、公式MCPサーバー提供など）を
 `_data/integrations.yml` で一元管理し、レポートページとホームのカードに
-「🔌 Muse対応」のようなバッジを表示する。
+「🔌 Muse対応」「🔌 ChatGPT対応」のようなバッジを表示する。
 
 ## スキーマ
 
@@ -11,8 +11,8 @@
 platforms:
   muse:
     label: Muse
-  # chatgpt:
-  #   label: ChatGPT
+  chatgpt:
+    label: ChatGPT
 services:
   ahrefs:                 # サービスID（Muse分はコネクタID）
     name: Ahrefs
@@ -21,10 +21,10 @@ services:
       muse:
         type: connector   # connector / app / mcp / api など対応形態
         verified_at: '2026-12-26'
-      # chatgpt:
-      #   type: app
-      #   verified_at: '2026-12-26'
-      #   source: https://example.com/  # 確認したURL
+      chatgpt:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://chatgpt.com/plugins  # 確認したURL
 ```
 
 - 紐付けキーはレポートの slug。ツール名の表記ゆれ・改名に影響されない。
@@ -67,3 +67,64 @@ uv run python3 scripts/update_integrations.py
 3. バッジ表示・`reports-summary.json` の `integrations` には自動で
    反映される。ホームの絞り込みピルはプラットフォームごとに
    `_layouts/home.html` と `assets/js/home.js` への追加が必要。
+
+## ChatGPT分の登録（2026-12-26 初回）
+
+ChatGPTの公式プラグイン（Apps・旧Connectors）について、ChatGPTから
+提供された調査結果（調査日 2026-12-26）を基に、外部サービス57件を
+`support.chatgpt`（`type: app`、`source: https://chatgpt.com/plugins`）
+として登録した。バッジ対象は次の2種類とし、非公式・個人開発の
+カスタムMCPは対象外とする。
+
+- OpenAI公式のプラグイン
+- サードパーティー製の公式ディレクトリ掲載プラグイン
+
+公式情報源:
+
+- ChatGPT公式プラグインディレクトリ: https://chatgpt.com/plugins
+- OpenAI公式プラグイン紹介ページ: https://openai.com/business/plugins/
+- OpenAI Help Center「Plugins in ChatGPT」:
+  https://help.openai.com/en/articles/20001256-plugins-in-chatgpt
+
+制約: 公式ディレクトリは動的にデータを読み込む構造で、全登録
+プラグインの取得には至っていない。日本国内での利用可否やプラン別の
+制限も個別確認していない。57件は暫定リストであり完全な一覧ではない。
+今後のメンテナンスは、プラグイン一覧の取得・差分検出・更新PR作成を
+GitHub Actionsで自動化する構成が望ましい（未着手）。
+
+登録時の照合メモ:
+
+- サービスIDは既存エントリ（MuseコネクタID）と正規化一致する場合は
+  既存IDに寄せた（例: `google-drive` → `google_drive`）。新規分は
+  調査結果のID案をそのまま使った。
+- レポート収録済みでバッジが付くのは12件（Canva、Figma、Firecrawl、
+  GitHub、Granola、HeyGen、Linear、monday.com、Notion、PostHog、
+  Salesforce、Snowflake）。残り45件は `report_slug: null` の
+  追加待ちで、レポートが追加されれば日次同期で自動的に紐付く。
+- Hex は既存レポート `_reports/hex.md`（anoma.ly/hex）とは別製品
+  （データ分析プラットフォーム）のため、`no_report_match: true` を
+  付けて自動紐付けを止めている。同名別製品が判明したらこの方式で
+  除外する。
+
+### 参考: 登録した外部サービス57件（カテゴリ別）
+
+- 生産性・プロジェクト管理: Notion、Google Drive、Google Calendar、
+  Outlook Calendar、SharePoint、Box、Trello、Linear、monday.com、
+  Atlassian Rovo、Granola、Fireflies.ai、Fathom、Otter.ai、Plaud
+- コミュニケーション: Gmail、Outlook Email、Slack、Microsoft Teams、
+  Zoom、Superhuman Mail、Hostinger Mail、Mailopoly Inbox、RingCentral
+- デザイン・画像・動画生成: Canva、Adobe、Adobe Acrobat、Figma、
+  Higgsfield、Magnific、HeyGen、OpenArt、Runway、Mobbin
+- 開発・データ分析: GitHub、Firecrawl、BigQuery、Snowflake、
+  Databricks Genie、ClickHouse、PostHog、Mixpanel、MotherDuck、Hex、
+  Coupler.io
+- マーケティング・営業: HubSpot、Salesforce、LinkedIn、Webflow、
+  Windsor.ai、Apollo.io、ZoomInfo、Metricool、Ubersuggest
+- 教育・研究: Consensus、Readwise、Acumen by Talarion
+
+### 参考: OpenAI自身が提供するプラグイン6件（バッジ対象外）
+
+外部サービスではないため `integrations.yml` には登録していない。
+Data Analytics（データ分析）、Product Design（製品設計・
+プロトタイピング）、Marketing（マーケティング）、Sales（営業支援）、
+Real Estate Agent（不動産業務支援）、Plugin Creator（プラグイン開発）。
