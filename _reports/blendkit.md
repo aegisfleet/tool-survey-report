@@ -43,6 +43,7 @@ relationships:
   related_tools:
     - Blender
     - Kenney
+    - NVIDIA SimReady Assets
 ---
 
 # **Blendkit 調査レポート**
