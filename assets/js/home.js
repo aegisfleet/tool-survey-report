@@ -1631,26 +1631,28 @@ document.addEventListener('DOMContentLoaded', () => {
     filterAndSort();
   }
 
+  const chipRemovalHandlers = {
+    search: () => {
+      if (heroSearchInput) heroSearchInput.value = '';
+      handleSearchChange(true);
+    },
+    category: () => {
+      if (categoryFilter) categoryFilter.value = '';
+      filterAndSort();
+    },
+    tag: () => {
+      if (tagFilter) tagFilter.value = '';
+      pendingTagSelection = '';
+      filterAndSort();
+    },
+  };
+
   function handleFilterChipRemoval(type) {
     if (type.startsWith('flag-')) {
       clearFlagFilter(type.slice(5));
       return;
     }
-    if (type === 'search') {
-      if (heroSearchInput) heroSearchInput.value = '';
-      handleSearchChange(true);
-      return;
-    }
-    if (type === 'category') {
-      if (categoryFilter) categoryFilter.value = '';
-      filterAndSort();
-      return;
-    }
-    if (type === 'tag') {
-      if (tagFilter) tagFilter.value = '';
-      pendingTagSelection = '';
-      filterAndSort();
-    }
+    chipRemovalHandlers[type]?.();
   }
 
   function setupActionButtons() {
