@@ -12,6 +12,8 @@ platforms:
     label: Gemini
   claude:
     label: Claude
+  grok:
+    label: Grok
 services:
   accor:
     name: ALL Accor
@@ -323,6 +325,10 @@ services:
         type: app
         verified_at: '2026-12-26'
         source: https://chatgpt.com/plugins
+      grok:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://docs.grok.com/grok/connectors
   brix:
     name: Brix
     report_slug: null
@@ -401,6 +407,16 @@ services:
           summary_ja: デザインの検索・内容の読み取り、生成、インポート・書き出し、フォルダーやコメントの操作ができる。
           verified_at: '2026-12-26'
           access: read_write
+          tool_count: null
+      grok:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://docs.grok.com/grok/connectors
+        capabilities:
+          auth: oauth
+          summary: Designs, presentations, and visual assets in Canva.
+          summary_ja: Canvaのデザイン・プレゼン資料・ビジュアル素材にGrokのコネクタカタログ経由（OAuth連携）でアクセスできる。
+          verified_at: '2026-12-26'
           tool_count: null
   capital_one_shopping:
     name: Capital One Shopping
@@ -1048,6 +1064,16 @@ services:
           verified_at: '2026-12-26'
           access: read_write
           tool_count: null
+      grok:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://docs.grok.com/grok/connectors
+        capabilities:
+          auth: oauth
+          summary: Presentations and documents created in Gamma.
+          summary_ja: Gammaで作成したプレゼン資料・ドキュメントにGrokのコネクタカタログ経由（OAuth連携）でアクセスできる。
+          verified_at: '2026-12-26'
+          tool_count: null
   garagescout:
     name: GarageScout
     report_slug: null
@@ -1144,6 +1170,16 @@ services:
           verified_at: '2026-12-26'
           access: read_only
           tool_count: null
+      grok:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://docs.grok.com/grok/connectors
+        capabilities:
+          auth: oauth
+          summary: Repositories, issues, pull requests, and code in GitHub.
+          summary_ja: GitHubのリポジトリ・Issue・プルリクエスト・コードにGrokのコネクタカタログ経由（OAuth連携）でアクセスできる。
+          verified_at: '2026-12-26'
+          tool_count: null
   glassnode:
     name: Glassnode
     report_slug: null
@@ -1162,6 +1198,10 @@ services:
         type: app
         verified_at: '2026-12-26'
         source: https://chatgpt.com/plugins
+      grok:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://docs.grok.com/grok/connectors
   google-travel:
     name: Google Travel
     report_slug: null
@@ -1180,6 +1220,10 @@ services:
         type: app
         verified_at: '2026-12-26'
         source: https://chatgpt.com/plugins
+      grok:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://docs.grok.com/grok/connectors
   google_contacts:
     name: Google Contacts
     report_slug: null
@@ -1194,6 +1238,10 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+      grok:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://docs.grok.com/grok/connectors
   google_drive:
     name: Google Drive
     report_slug: null
@@ -1205,6 +1253,10 @@ services:
         type: app
         verified_at: '2026-12-26'
         source: https://chatgpt.com/plugins
+      grok:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://docs.grok.com/grok/connectors
   google_forms:
     name: Google Forms
     report_slug: null
@@ -1226,6 +1278,10 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+      grok:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://docs.grok.com/grok/connectors
   google_slides:
     name: Google Slides
     report_slug: null
@@ -1233,6 +1289,10 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+      grok:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://docs.grok.com/grok/connectors
   google_tasks:
     name: Google Tasks
     report_slug: null
@@ -1687,6 +1747,16 @@ services:
           verified_at: '2026-12-26'
           access: read_write
           tool_count: null
+      grok:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://docs.grok.com/grok/connectors
+        capabilities:
+          auth: oauth
+          summary: Issues, projects, and roadmaps in Linear.
+          summary_ja: LinearのIssue・プロジェクト・ロードマップにGrokのコネクタカタログ経由（OAuth連携）でアクセスできる。
+          verified_at: '2026-12-26'
+          tool_count: null
   linkedin:
     name: LinkedIn
     report_slug: null
@@ -2034,6 +2104,16 @@ services:
           summary_ja: ページ・データベース・コメントを検索・参照し、作成・更新・移動ができる。
           verified_at: '2026-12-26'
           access: read_write
+          tool_count: null
+      grok:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://docs.grok.com/grok/connectors
+        capabilities:
+          auth: oauth
+          summary: Pages, databases, and workspaces in Notion.
+          summary_ja: Notionのページ・データベース・ワークスペースにGrokのコネクタカタログ経由（OAuth連携）でアクセスできる。
+          verified_at: '2026-12-26'
           tool_count: null
   novade:
     name: Novade
@@ -2588,6 +2668,17 @@ services:
           verified_at: '2026-12-26'
           access: read_write
           tool_count: null
+      grok:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://docs.grok.com/grok/connectors
+        capabilities:
+          auth: oauth
+          summary: Salesforce CRM - explore objects, query records, create and update.
+          summary_ja: Grokの組み込みコネクタ（OAuth連携）でSalesforce CRMのオブジェクト探索、レコード検索、作成・更新ができる。
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
   salonrenter:
     name: SalonRenter for Muse
     report_slug: null
@@ -2659,6 +2750,10 @@ services:
         type: app
         verified_at: '2026-12-26'
         source: https://chatgpt.com/plugins
+      grok:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://docs.grok.com/grok/connectors
   shelvio:
     name: Shelvio
     report_slug: null
@@ -3207,6 +3302,16 @@ services:
           summary_ja: プロジェクトとデプロイの分析・デバッグ・管理ができる。
           verified_at: '2026-12-26'
           access: read_write
+          tool_count: null
+      grok:
+        type: connector
+        verified_at: '2026-12-26'
+        source: https://docs.grok.com/grok/connectors
+        capabilities:
+          auth: oauth
+          summary: Projects, deployments, and logs in Vercel.
+          summary_ja: Vercelのプロジェクト・デプロイ・ログにGrokのコネクタカタログ経由（OAuth連携）でアクセスできる。
+          verified_at: '2026-12-26'
           tool_count: null
   viator:
     name: Viator

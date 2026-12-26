@@ -100,6 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
     chatgpt: false,
     gemini: false,
     claude: false,
+    grok: false,
   };
 
   // 表示件数の制御用変数
@@ -172,6 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
       chatgpt: filterFlags.chatgpt,
       gemini: filterFlags.gemini,
       claude: filterFlags.claude,
+      grok: filterFlags.grok,
     };
     sessionStorage.setItem(FILTER_STATE_KEY, JSON.stringify(state));
   }
@@ -216,6 +218,7 @@ document.addEventListener('DOMContentLoaded', () => {
     filterFlags.chatgpt = Boolean(state.chatgpt);
     filterFlags.gemini = Boolean(state.gemini);
     filterFlags.claude = Boolean(state.claude);
+    filterFlags.grok = Boolean(state.grok);
     updateFlagPillStates();
   }
 
@@ -440,7 +443,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return andTerms.every((term) => cardMatchesFields(card, term, false));
   }
 
-  const INTEGRATION_FLAG_KEYS = ['muse', 'chatgpt', 'gemini', 'claude'];
+  const INTEGRATION_FLAG_KEYS = ['muse', 'chatgpt', 'gemini', 'claude', 'grok'];
   const ALL_FLAG_KEYS = ['oss', 'free', ...INTEGRATION_FLAG_KEYS];
 
   function cardMatchesIntegrations(card, flags) {
@@ -559,6 +562,7 @@ document.addEventListener('DOMContentLoaded', () => {
     count += appendChipIfActive(listEl, activeState.chatgpt, 'flag-chatgpt', '🔌 ChatGPT対応のみ');
     count += appendChipIfActive(listEl, activeState.gemini, 'flag-gemini', '🔌 Gemini対応のみ');
     count += appendChipIfActive(listEl, activeState.claude, 'flag-claude', '🔌 Claude対応のみ');
+    count += appendChipIfActive(listEl, activeState.grok, 'flag-grok', '🔌 Grok対応のみ');
     return count;
   }
 
@@ -1288,6 +1292,7 @@ document.addEventListener('DOMContentLoaded', () => {
       chatgpt: filterFlags.chatgpt,
       gemini: filterFlags.gemini,
       claude: filterFlags.claude,
+      grok: filterFlags.grok,
     });
 
     // Update visual states immediately
