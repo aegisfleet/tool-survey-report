@@ -208,6 +208,7 @@ module SiteIndexes
           "verified_at" => detail["verified_at"].to_s,
           "service_id" => service_id.to_s,
           "name" => entry["name"].to_s,
+          "source" => detail["source"].to_s,
           "capabilities" => detail["capabilities"].is_a?(Hash) ? detail["capabilities"] : nil,
         }
       end

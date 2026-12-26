@@ -163,4 +163,28 @@ support:
 - 認証方式はドキュメントから判定する。「承認が必要か」はコネクタ
   固有ではなく利用者の承認設定次第なので、表示は一般論の注記に留める。
 - `summary_ja` と `access_override` は手書き修正として同期でも保持される。
-- ChatGPT側には同等の一次情報源がないため、当面この欄はMuse分のみ。
+- 表示はプラットフォーム共通処理で、`capabilities` を持つ対応
+  （Muse / ChatGPT）ごとに「○○でできること」欄が出る。両対応なら
+  両方表示される。
+
+### ChatGPT分のcapabilities（2026-12-26 初回）
+
+ChatGPTから提供された調査結果（公式プラグイン詳細ページに基づく
+7件）と、公式ディレクトリの掲載文等で確認できた5件を合わせ、
+レポート収録済み12件（Canva、Figma、Firecrawl、GitHub、Granola、
+HeyGen、Linear、monday.com、Notion、PostHog、Salesforce、Snowflake）
+に登録した。`source` は各プラグインの公式詳細ページ
+（`https://chatgpt.com/plugins/<slug>`）で、レポート画面から
+リンクする。
+
+- 認証方式と正確な操作ツール数は公開情報だけでは確定できない
+  ことが多いため、確認できたもの以外は `auth: unknown`、
+  `tool_count: null` とし、推測値を入れない。Skills数は
+  操作ツール数として扱わない。
+- LinearとGranolaはCodex向けの記述に基づくため、その旨を
+  `summary_ja` に明記した。ChatGPTとCodexで機能が異なる場合は
+  区別して書く。
+- 公式詳細ページはSPAで、素のHTTP取得ではシェルしか返らない
+  ことを実測済み（2026-12-26）。GitHub Actionsでの自動取得は
+  安定性未検証のため、現時点では手動更新とする。非公開APIや
+  認証済みセッションには依存しない。
