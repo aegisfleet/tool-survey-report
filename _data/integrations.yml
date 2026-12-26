@@ -1122,16 +1122,17 @@ services:
       gemini:
         type: app
         verified_at: '2026-12-26'
-        source: https://support.google.com/gemini/answer/16176929?hl=en
+        source: https://workspace.google.com/marketplace/app/github_integration/556146275714
         capabilities:
           auth: unknown
-          summary: Import and ask about a GitHub repository in the Gemini web app (read-only; up to 5,000
-            files and 100 MB, no commit history or PR metadata).
-          summary_ja: Gemini WebアプリのGitHub連携でリポジトリを取り込み、コードの解説・デバッグ・改善提案を依頼できる（読み取り専用。最大5,000ファイル・100MB、commit履歴やPRメタデータの取得および書き込みは不可）。Google
-            Workspace Marketplaceの「GitHub Integration」は別経路でリポジトリ・Issue作成やコードレビュー操作に対応する旨が記載されている。
+          summary: Take action on GitHub projects directly in Gemini Apps, from creating repositories
+            and issues to managing code reviews. Code import in the Gemini web app is read-only.
+          summary_ja: Google提供の「GitHub Integration」により、Gemini Appsからリポジトリ・Issue作成やコードレビュー管理などの操作ができる。なお、Gemini
+            Webアプリの「コードをインポート」機能は読み取り専用（最大5,000ファイル・100MB、commit履歴やPRメタデータの取得および書き込み不可）。
           verified_at: '2026-12-26'
-          access: read_only
+          access: read_write
           tool_count: null
+          developer: Google
       claude:
         type: connector
         verified_at: '2026-12-26'
