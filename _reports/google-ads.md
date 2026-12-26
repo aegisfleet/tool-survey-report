@@ -45,6 +45,7 @@ relationships:
     - Zapier
     - Data Studio
     - Microsoft 広告
+    - Ahrefs
 ---
 
 # **Google 広告 調査レポート**
