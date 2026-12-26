@@ -1624,31 +1624,32 @@ document.addEventListener('DOMContentLoaded', () => {
     filterAndSort();
   }
 
+  function clearFlagFilter(key) {
+    if (!Object.hasOwn(filterFlags, key)) return;
+    filterFlags[key] = false;
+    updateFlagPillStates();
+    filterAndSort();
+  }
+
   function handleFilterChipRemoval(type) {
-    switch (type) {
-      case 'search':
-        if (heroSearchInput) heroSearchInput.value = '';
-        handleSearchChange(true);
-        break;
-      case 'category':
-        if (categoryFilter) categoryFilter.value = '';
-        filterAndSort();
-        break;
-      case 'tag':
-        if (tagFilter) tagFilter.value = '';
-        pendingTagSelection = '';
-        filterAndSort();
-        break;
-      default:
-        if (type.startsWith('flag-')) {
-          const key = type.slice(5);
-          if (Object.hasOwn(filterFlags, key)) {
-            filterFlags[key] = false;
-            updateFlagPillStates();
-            filterAndSort();
-          }
-        }
-        break;
+    if (type.startsWith('flag-')) {
+      clearFlagFilter(type.slice(5));
+      return;
+    }
+    if (type === 'search') {
+      if (heroSearchInput) heroSearchInput.value = '';
+      handleSearchChange(true);
+      return;
+    }
+    if (type === 'category') {
+      if (categoryFilter) categoryFilter.value = '';
+      filterAndSort();
+      return;
+    }
+    if (type === 'tag') {
+      if (tagFilter) tagFilter.value = '';
+      pendingTagSelection = '';
+      filterAndSort();
     }
   }
 
