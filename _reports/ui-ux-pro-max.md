@@ -45,6 +45,9 @@ evaluation:
   summary: AIが生成するUIの画一化や品質ムラを、ローカル検索可能な体系的デザイン知識と決定論的推論ルールで解消する実用性の高いエージェントスキル基盤
 links:
   github: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+videos:
+  youtube: https://youtu.be/ZTmcRZuljRw
+  youtube_shorts: https://youtu.be/3i918BjcXq8
 relationships:
   related_tools:
     - Impeccable
