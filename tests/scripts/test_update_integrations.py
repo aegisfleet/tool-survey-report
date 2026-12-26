@@ -1,6 +1,12 @@
 import unittest
 
-from scripts.update_integrations import match_report_slug, sync_integrations
+from scripts.update_integrations import (
+    access_from_tools,
+    detect_auth,
+    match_report_slug,
+    merge_capabilities,
+    sync_integrations,
+)
 
 
 class SyncIntegrationsTest(unittest.TestCase):
@@ -110,6 +116,28 @@ class SyncIntegrationsTest(unittest.TestCase):
         self.assertEqual(data["services"]["firecrawl"]["report_slug"], "firecrawl")
         self.assertIsNone(data["services"]["hex"]["report_slug"])
         self.assertIn("chatgpt", data["services"]["hex"]["support"])
+
+    def test_capability_classification(self):
+        self.assertEqual(access_from_tools(["search-items", "get-item"]), "read_only")
+        self.assertEqual(
+            access_from_tools(["search-items", "CreateActionItem"]), "read_write"
+        )
+        self.assertEqual(detect_auth("Run authorize-url for OAuth"), "oauth")
+        self.assertEqual(
+            detect_auth("approve this device; an API key may be used"),
+            "device_approval",
+        )
+
+    def test_manual_capability_corrections_survive(self):
+        existing = {
+            "access": "read_write",
+            "summary_ja": "手書き要約",
+            "access_override": "read_only",
+        }
+        extracted = {"access": "read_write", "summary": "auto", "tool_count": 3}
+        merged = merge_capabilities(existing, extracted)
+        self.assertEqual(merged["access"], "read_only")
+        self.assertEqual(merged["summary_ja"], "手書き要約")
 
     def test_match_by_display_name(self):
         self.assertEqual(

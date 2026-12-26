@@ -85,6 +85,13 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+        capabilities:
+          auth: oauth
+          summary: 'Ahrefs SEO insights: backlinks, keywords, rank tracking, audits'
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: 153
+          summary_ja: 被リンク・キーワード・検索順位・サイト監査などのSEOデータを取得できる。プロジェクトやキーワードリストの管理（作成・更新・削除）も可能。
   ai_manga_studio:
     name: AI Manga Studio
     report_slug: null
@@ -184,6 +191,14 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+        capabilities:
+          auth: oauth
+          summary: Asana holds a team's projects and tasks. Run /opt/hatch/bin/asana, which calls Asana's
+            official MCP server with the account the user connects through Muse.
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
+          summary_ja: チームのプロジェクトとタスクを参照・作成・更新できる（Asana公式MCP経由）。
   aso_studio:
     name: ASO Studio
     report_slug: null
@@ -330,6 +345,15 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+        capabilities:
+          auth: oauth
+          summary: /opt/hatch/bin/canva calls Canva's official MCP server at https://mcp.canva.com/mcp
+            for designs, images, assets, exports, folders, comments, brand templates, brand kits and resizing.
+            It connects through OAuth.
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: 35
+          summary_ja: デザインの作成・編集・書き出し、画像生成、フォルダやコメント、ブランドテンプレートの操作ができる。
       chatgpt:
         type: app
         verified_at: '2026-12-26'
@@ -404,6 +428,14 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+        capabilities:
+          auth: oauth
+          summary: Search Circleback meeting notes, transcripts and action items, and update meetings,
+            action items, tags and sharing with approval.
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: 20
+          summary_ja: 会議メモ・文字起こし・アクションアイテムを検索でき、会議やタグ、共有設定の更新もできる。
   clickhouse:
     name: ClickHouse
     report_slug: null
@@ -433,6 +465,13 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+        capabilities:
+          auth: oauth
+          summary: Search Cloudflare documentation and manage resources through the Cloudflare API.
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: 4
+          summary_ja: Cloudflareのドキュメント検索と、API経由のリソース参照・作成・更新・削除ができる。
   clutch:
     name: Clutch
     report_slug: null
@@ -653,6 +692,13 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+        capabilities:
+          auth: oauth
+          summary: Operate ElevenLabs agents and their knowledge base
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: 167
+          summary_ja: ElevenLabsのエージェントとナレッジベースを操作できる（音声・会話AIの運用）。
   emos_advisor:
     name: EMOS Advisor
     report_slug: null
@@ -752,6 +798,15 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+        capabilities:
+          auth: oauth
+          summary: /opt/hatch/bin/figma calls Figma's official MCP server for the connected account. Use
+            it to read designs and design systems, download assets, and make the reviewed changes that
+            list-tools returns.
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
+          summary_ja: デザインとデザインシステムの読み取り、アセットのダウンロード、レビュー済み範囲での変更ができる。
       chatgpt:
         type: app
         verified_at: '2026-12-26'
@@ -870,6 +925,14 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+        capabilities:
+          auth: oauth
+          summary: Create, edit and export Gamma presentations, slide decks and documents, and read their
+            comments and viewer analytics.
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: 24
+          summary_ja: プレゼン・ドキュメントの作成・編集・書き出しと、コメントや閲覧分析の参照ができる。
   garagescout:
     name: GarageScout
     report_slug: null
@@ -919,6 +982,14 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+        capabilities:
+          auth: github_app_oauth
+          summary: /opt/hatch/bin/github calls GitHub's official MCP server for repositories on public
+            GitHub. It does not support GitHub Enterprise Server or another MCP endpoint.
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
+          summary_ja: リポジトリ・Issue・PRの参照と操作ができる（GitHub公式MCP経由。GitHub Enterprise Serverは対象外）。
       chatgpt:
         type: app
         verified_at: '2026-12-26'
@@ -1040,6 +1111,14 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+        capabilities:
+          auth: oauth
+          summary: Search, read and edit Granola meeting notes, summaries and folders, and read meeting
+            transcripts.
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: 19
+          summary_ja: 会議メモ・要約・フォルダの検索・参照・編集と、文字起こしの参照ができる。
       chatgpt:
         type: app
         verified_at: '2026-12-26'
@@ -1396,6 +1475,14 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+        capabilities:
+          auth: oauth
+          summary: Linear tracks software issues, projects and cycles. Run /opt/hatch/bin/linear, which
+            calls Linear's official MCP server with the account the user connects through Muse.
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
+          summary_ja: Issue・プロジェクト・サイクルの参照と更新ができる（Linear公式MCP経由）。
       chatgpt:
         type: app
         verified_at: '2026-12-26'
@@ -1703,6 +1790,14 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+        capabilities:
+          auth: oauth
+          summary: Notion holds the user's pages, notes and databases. Run /opt/hatch/bin/notion-cli,
+            which calls Notion's hosted MCP server.
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
+          summary_ja: ページ・メモ・データベースの参照と編集ができる（Notion公式MCP経由）。
       chatgpt:
         type: app
         verified_at: '2026-12-26'
@@ -2195,6 +2290,15 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+        capabilities:
+          auth: oauth
+          summary: Salesforce connects Muse to your org so you can ask questions and take action across
+            your CRM data. Summarize open opportunities closing this quarter, review recent activity and
+            key contacts for any account, or surface a
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: 4
+          summary_ja: CRMデータへの質問と、レコードの参照・更新などのアクションができる。
       chatgpt:
         type: app
         verified_at: '2026-12-26'
@@ -2457,6 +2561,15 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+        capabilities:
+          auth: oauth
+          summary: Stripe runs payments for the user's own business. Run /opt/hatch/bin/stripe, which
+            reaches Stripe's official MCP service. Paying a merchant as a shopper is the separate Link
+            by Stripe connector.
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
+          summary_ja: 自分の事業の決済・顧客・商品・請求などを参照・操作できる（Stripe公式MCP経由）。
   stripe-link:
     name: Link by Stripe
     report_slug: null
@@ -2538,6 +2651,15 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+        capabilities:
+          auth: device_approval
+          summary: Muse has a built-in Tailscale client that joins this VM to the user's private network,
+            their tailnet, requesting the device name muse. Run /opt/hatch/bin/tailscale, which is not
+            the upstream CLI, and never install the up
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: 3
+          summary_ja: このVMを自分のtailnetに参加させ、接続中のデバイスを確認できる。参加・離脱には承認が必要。
   taim:
     name: Taim
     report_slug: null
@@ -2757,6 +2879,14 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+        capabilities:
+          auth: oauth
+          summary: Use /opt/hatch/bin/vercel to inspect Vercel projects and deployments and make approved
+            changes and purchases.
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
+          summary_ja: プロジェクトとデプロイの確認、承認済みの変更や購入ができる。
   viator:
     name: Viator
     report_slug: null
@@ -2927,6 +3057,15 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+        capabilities:
+          auth: oauth
+          summary: /opt/hatch/bin/zapier calls Zapier's official MCP server in agentic mode. One connection
+            reaches the actions the user set up across their Zapier apps, so it can cover an app that
+            has no connector of its own.
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
+          summary_ja: Zapierで設定したアプリ横断のアクションを実行できる。コネクタのないアプリも対象にできる。
   zendesk:
     name: Zendesk
     report_slug: null

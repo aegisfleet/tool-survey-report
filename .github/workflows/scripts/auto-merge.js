@@ -86,6 +86,9 @@ function validateIntegrationSupport(serviceId, support, platforms) {
     if (!isMapping(detail) || typeof detail.type !== 'string' || !detail.type) {
       throw new Error(`service "${serviceId}" support.${platform} must have a string "type".`);
     }
+    if (detail.capabilities !== undefined && !isMapping(detail.capabilities)) {
+      throw new Error(`service "${serviceId}" support.${platform}.capabilities must be a mapping.`);
+    }
   }
 }
 
