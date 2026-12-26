@@ -44,6 +44,7 @@ relationships:
     - GitGuardian
     - Secretlint
     - TruffleHog
+    - GitHub Secret Scanning
 ---
 # **Gitleaks 調査レポート**
 
