@@ -51,6 +51,7 @@ relationships:
     - Claude Cowork
     - Microsoft Work IQ
     - Freefall
+    - CUAWright
 ---
 
 # **Microsoft Scout 調査レポート**

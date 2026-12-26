@@ -55,6 +55,7 @@ relationships:
     - OpenClaw
     - Claude Code
     - Orkas
+    - CUAWright
 ---
 
 # **Hermes Agent 調査レポート**
