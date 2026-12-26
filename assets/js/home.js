@@ -11,6 +11,16 @@ const FILTER_STATE_KEY = 'homeFilterState';
 const STRIP_EMOJI_RE = /^[\p{Extended_Pictographic}\uFE00-\uFE0F\u200D\u200C\s]+/u;
 const KATAKANA_HIRAGANA_RE = /[\u30a1-\u30f6]/g;
 
+// AIプラットフォーム対応チップのツールチップ文言
+function integrationChipTitle(integration, label) {
+  const verified = String(integration.verified_at ?? '').trim();
+  const type = String(integration.type ?? '').trim();
+  let title = `${label}対応`;
+  if (type) title += `（${type}）`;
+  if (verified) title += `・${verified}確認`;
+  return title;
+}
+
 // カテゴリバッジへ配色トーンクラスを適用する（再実行時は既存トーンを除去してから付与）
 function applyCategoryTone(categoryEl, category) {
   CATEGORY_TONE_CLASSES.forEach((toneClass) => {
@@ -873,12 +883,6 @@ document.addEventListener('DOMContentLoaded', () => {
         `開発元: ${developer}`,
       ),
     );
-  }
-
-  function integrationChipTitle(integration, label) {
-    const verified = String(integration.verified_at ?? '').trim();
-    const type = String(integration.type ?? '').trim();
-    return `${label}対応${type ? `（${type}）` : ''}${verified ? `・${verified}確認` : ''}`;
   }
 
   function appendIntegrationChips(specs, item) {

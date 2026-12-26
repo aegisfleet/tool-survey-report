@@ -60,6 +60,48 @@ async function validateCategoriesYaml(files, owner, repo, prNumber, github, core
  * scripts/update_integrations.py; a malformed file would break badges
  * site-wide, so auto-merge requires the documented schema.
  */
+function isMapping(value) {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+}
+
+function validateIntegrationPlatforms(platforms) {
+  if (!isMapping(platforms)) {
+    throw new Error('"platforms" must be a mapping.');
+  }
+  for (const [platform, info] of Object.entries(platforms)) {
+    if (!isMapping(info) || typeof info.label !== 'string' || !info.label) {
+      throw new Error(`platform "${platform}" must have a string "label".`);
+    }
+  }
+}
+
+function validateIntegrationSupport(serviceId, support, platforms) {
+  if (!isMapping(support)) {
+    throw new Error(`service "${serviceId}" must have a "support" mapping.`);
+  }
+  for (const [platform, detail] of Object.entries(support)) {
+    if (!(platform in platforms)) {
+      throw new Error(`service "${serviceId}" references unknown platform "${platform}".`);
+    }
+    if (!isMapping(detail) || typeof detail.type !== 'string' || !detail.type) {
+      throw new Error(`service "${serviceId}" support.${platform} must have a string "type".`);
+    }
+  }
+}
+
+function validateIntegrationService(serviceId, entry, platforms) {
+  if (!isMapping(entry)) {
+    throw new Error(`service "${serviceId}" must be a mapping.`);
+  }
+  if (typeof entry.name !== 'string' || !entry.name) {
+    throw new Error(`service "${serviceId}" must have a string "name".`);
+  }
+  if (entry.report_slug !== null && typeof entry.report_slug !== 'string') {
+    throw new Error(`service "${serviceId}" report_slug must be a string or null.`);
+  }
+  validateIntegrationSupport(serviceId, entry.support, platforms);
+}
+
 async function validateIntegrationsYaml(files, owner, repo, prNumber, github, core) {
   if (!files.includes('_data/integrations.yml')) {
     return;
@@ -69,44 +111,15 @@ async function validateIntegrationsYaml(files, owner, repo, prNumber, github, co
   try {
     const content = fs.readFileSync(getPath('_data/integrations.yml'), 'utf8');
     const parsed = yaml.load(content);
-    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    if (!isMapping(parsed)) {
       throw new Error('YAML content is not a valid mapping.');
     }
-    const platforms = parsed.platforms;
-    const services = parsed.services;
-    if (!platforms || typeof platforms !== 'object' || Array.isArray(platforms)) {
-      throw new Error('"platforms" must be a mapping.');
-    }
-    if (!services || typeof services !== 'object' || Array.isArray(services)) {
+    validateIntegrationPlatforms(parsed.platforms);
+    if (!isMapping(parsed.services)) {
       throw new Error('"services" must be a mapping.');
     }
-    for (const [platform, info] of Object.entries(platforms)) {
-      if (!info || typeof info !== 'object' || typeof info.label !== 'string' || !info.label) {
-        throw new Error(`platform "${platform}" must have a string "label".`);
-      }
-    }
-    for (const [serviceId, entry] of Object.entries(services)) {
-      if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
-        throw new Error(`service "${serviceId}" must be a mapping.`);
-      }
-      if (typeof entry.name !== 'string' || !entry.name) {
-        throw new Error(`service "${serviceId}" must have a string "name".`);
-      }
-      if (entry.report_slug !== null && typeof entry.report_slug !== 'string') {
-        throw new Error(`service "${serviceId}" report_slug must be a string or null.`);
-      }
-      const support = entry.support;
-      if (!support || typeof support !== 'object' || Array.isArray(support)) {
-        throw new Error(`service "${serviceId}" must have a "support" mapping.`);
-      }
-      for (const [platform, detail] of Object.entries(support)) {
-        if (!(platform in platforms)) {
-          throw new Error(`service "${serviceId}" references unknown platform "${platform}".`);
-        }
-        if (!detail || typeof detail !== 'object' || typeof detail.type !== 'string' || !detail.type) {
-          throw new Error(`service "${serviceId}" support.${platform} must have a string "type".`);
-        }
-      }
+    for (const [serviceId, entry] of Object.entries(parsed.services)) {
+      validateIntegrationService(serviceId, entry, parsed.platforms);
     }
     core.info('  ✅ _data/integrations.yml validation passed.');
   } catch (err) {

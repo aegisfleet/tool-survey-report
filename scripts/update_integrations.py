@@ -56,7 +56,7 @@ def read_connector_catalog(catalog_dir: Path) -> dict[str, str]:
         if not entry.is_dir() or not doc.is_file():
             continue
         match = re.search(
-            r"^#\s+(.+)$", doc.read_text(encoding="utf-8", errors="ignore"), re.M
+            r"^#[ \t]+([^\n]+)", doc.read_text(encoding="utf-8", errors="ignore"), re.M
         )
         catalog[entry.name] = match.group(1).strip() if match else entry.name
     return catalog
@@ -69,7 +69,7 @@ def read_report_index(reports_dir: Path) -> dict[str, str]:
         slug = path.stem
         index.setdefault(normalize(slug), slug)
         text = path.read_text(encoding="utf-8", errors="ignore")
-        match = re.search(r"^tool_name:\s*(.+)$", text, re.M)
+        match = re.search(r"^tool_name:[ \t]*([^\n]+)", text, re.M)
         if match:
             index.setdefault(normalize(match.group(1).strip().strip("\"'")), slug)
     return index
@@ -84,6 +84,44 @@ def match_report_slug(
     return None
 
 
+def merge_catalog_service(
+    existing_entry: dict | None,
+    connector_id: str,
+    display_name: str,
+    report_index: dict[str, str],
+    verified_at: str,
+) -> dict:
+    entry = dict(existing_entry or {})
+    entry["name"] = display_name
+    current_slug = entry.get("report_slug")
+    if current_slug and normalize(str(current_slug)) in report_index:
+        entry["report_slug"] = report_index[normalize(str(current_slug))]
+    else:
+        entry["report_slug"] = match_report_slug(
+            connector_id, display_name, report_index
+        )
+    support = dict(entry.get("support") or {})
+    support["muse"] = {"type": "connector", "verified_at": verified_at}
+    entry["support"] = support
+    return entry
+
+
+def drop_stale_muse_support(services: dict, catalog: dict[str, str]) -> dict:
+    """Remove Muse support from services that left the catalog."""
+    kept = {}
+    for connector_id, raw_entry in services.items():
+        if connector_id in catalog:
+            kept[connector_id] = raw_entry
+            continue
+        entry = dict(raw_entry or {})
+        support = dict(entry.get("support") or {})
+        support.pop("muse", None)
+        if support:
+            entry["support"] = support
+            kept[connector_id] = entry
+    return kept
+
+
 def sync_integrations(
     existing: dict,
     catalog: dict[str, str],
@@ -95,37 +133,26 @@ def sync_integrations(
     services = dict(existing.get("services") or {})
 
     for connector_id, display_name in catalog.items():
-        entry = dict(services.get(connector_id) or {})
-        entry["name"] = display_name
-        current_slug = entry.get("report_slug")
-        if current_slug and normalize(str(current_slug)) in report_index:
-            entry["report_slug"] = report_index[normalize(str(current_slug))]
-        else:
-            entry["report_slug"] = match_report_slug(
-                connector_id, display_name, report_index
-            )
-        support = dict(entry.get("support") or {})
-        support["muse"] = {"type": "connector", "verified_at": verified_at}
-        entry["support"] = support
-        services[connector_id] = entry
-
-    # Drop Muse support for services that left the catalog.
-    for connector_id in list(services):
-        if connector_id in catalog:
-            continue
-        entry = dict(services[connector_id] or {})
-        support = dict(entry.get("support") or {})
-        support.pop("muse", None)
-        if support:
-            entry["support"] = support
-            services[connector_id] = entry
-        else:
-            del services[connector_id]
+        services[connector_id] = merge_catalog_service(
+            services.get(connector_id),
+            connector_id,
+            display_name,
+            report_index,
+            verified_at,
+        )
+    services = drop_stale_muse_support(services, catalog)
 
     return {
         "platforms": platforms,
         "services": {key: services[key] for key in sorted(services)},
     }
+
+
+def resolve_within_repo(path: Path, label: str) -> Path:
+    resolved = path.resolve()
+    if not resolved.is_relative_to(REPO_ROOT.resolve()):
+        raise SystemExit(f"{label} must be inside the repository: {path}")
+    return resolved
 
 
 def main() -> None:
@@ -140,11 +167,17 @@ def main() -> None:
     parser.add_argument("--date", default=date.today().isoformat())
     args = parser.parse_args()
 
+    args.reports_dir = resolve_within_repo(args.reports_dir, "--reports-dir")
+    args.output = resolve_within_repo(args.output, "--output")
+    catalog_dir = args.catalog_dir.resolve()
+    if not catalog_dir.is_dir():
+        raise SystemExit(f"connector catalog not found: {args.catalog_dir}")
+
     existing = {}
     if args.output.is_file():
         existing = yaml.safe_load(args.output.read_text(encoding="utf-8")) or {}
 
-    catalog = read_connector_catalog(args.catalog_dir)
+    catalog = read_connector_catalog(catalog_dir)
     if not catalog:
         raise SystemExit(f"connector catalog is empty: {args.catalog_dir}")
     report_index = read_report_index(args.reports_dir)
