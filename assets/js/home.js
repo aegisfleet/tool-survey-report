@@ -98,6 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
     free: false,
     muse: false,
     chatgpt: false,
+    gemini: false,
     claude: false,
   };
 
@@ -169,6 +170,7 @@ document.addEventListener('DOMContentLoaded', () => {
       free: filterFlags.free,
       muse: filterFlags.muse,
       chatgpt: filterFlags.chatgpt,
+      gemini: filterFlags.gemini,
       claude: filterFlags.claude,
     };
     sessionStorage.setItem(FILTER_STATE_KEY, JSON.stringify(state));
@@ -212,6 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
     filterFlags.free = Boolean(state.free);
     filterFlags.muse = Boolean(state.muse);
     filterFlags.chatgpt = Boolean(state.chatgpt);
+    filterFlags.gemini = Boolean(state.gemini);
     filterFlags.claude = Boolean(state.claude);
     updateFlagPillStates();
   }
@@ -437,7 +440,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return andTerms.every((term) => cardMatchesFields(card, term, false));
   }
 
-  const INTEGRATION_FLAG_KEYS = ['muse', 'chatgpt', 'claude'];
+  const INTEGRATION_FLAG_KEYS = ['muse', 'chatgpt', 'gemini', 'claude'];
   const ALL_FLAG_KEYS = ['oss', 'free', ...INTEGRATION_FLAG_KEYS];
 
   function cardMatchesIntegrations(card, flags) {
@@ -513,11 +516,7 @@ document.addEventListener('DOMContentLoaded', () => {
       searchTerm !== '' ||
       selectedTag !== '' ||
       selectedCategory !== '' ||
-      Boolean(flags.oss) ||
-      Boolean(flags.free) ||
-      Boolean(flags.muse) ||
-      Boolean(flags.chatgpt) ||
-      Boolean(flags.claude)
+      ALL_FLAG_KEYS.some((key) => Boolean(flags[key]))
     );
   }
 
@@ -558,6 +557,7 @@ document.addEventListener('DOMContentLoaded', () => {
     count += appendChipIfActive(listEl, activeState.free, 'flag-free', '💚 無料枠あり');
     count += appendChipIfActive(listEl, activeState.muse, 'flag-muse', '🔌 Muse対応のみ');
     count += appendChipIfActive(listEl, activeState.chatgpt, 'flag-chatgpt', '🔌 ChatGPT対応のみ');
+    count += appendChipIfActive(listEl, activeState.gemini, 'flag-gemini', '🔌 Gemini対応のみ');
     count += appendChipIfActive(listEl, activeState.claude, 'flag-claude', '🔌 Claude対応のみ');
     return count;
   }
@@ -1286,6 +1286,7 @@ document.addEventListener('DOMContentLoaded', () => {
       free: filterFlags.free,
       muse: filterFlags.muse,
       chatgpt: filterFlags.chatgpt,
+      gemini: filterFlags.gemini,
       claude: filterFlags.claude,
     });
 
@@ -1613,11 +1614,9 @@ document.addEventListener('DOMContentLoaded', () => {
     pendingTagSelection = '';
     if (categoryFilter) categoryFilter.value = '';
     if (sortSelect) sortSelect.value = 'date-desc';
-    filterFlags.oss = false;
-    filterFlags.free = false;
-    filterFlags.muse = false;
-    filterFlags.chatgpt = false;
-    filterFlags.claude = false;
+    for (const key of ALL_FLAG_KEYS) {
+      filterFlags[key] = false;
+    }
 
     updateFlagPillStates();
     updateHeroSearchClear();
@@ -1640,32 +1639,15 @@ document.addEventListener('DOMContentLoaded', () => {
         pendingTagSelection = '';
         filterAndSort();
         break;
-      case 'flag-oss':
-        filterFlags.oss = false;
-        updateFlagPillStates();
-        filterAndSort();
-        break;
-      case 'flag-free':
-        filterFlags.free = false;
-        updateFlagPillStates();
-        filterAndSort();
-        break;
-      case 'flag-muse':
-        filterFlags.muse = false;
-        updateFlagPillStates();
-        filterAndSort();
-        break;
-      case 'flag-chatgpt':
-        filterFlags.chatgpt = false;
-        updateFlagPillStates();
-        filterAndSort();
-        break;
-      case 'flag-claude':
-        filterFlags.claude = false;
-        updateFlagPillStates();
-        filterAndSort();
-        break;
       default:
+        if (type.startsWith('flag-')) {
+          const key = type.slice(5);
+          if (Object.hasOwn(filterFlags, key)) {
+            filterFlags[key] = false;
+            updateFlagPillStates();
+            filterAndSort();
+          }
+        }
         break;
     }
   }

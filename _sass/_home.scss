@@ -856,7 +856,8 @@
 // ========================================
 // Horizontal Scrollable Quick Category & Flag Chips
 // ========================================
-.category-quick-bar {
+.category-quick-bar,
+.ai-platform-filter-bar {
     display: flex;
     align-items: center;
     gap: 0.45rem;
@@ -974,7 +975,38 @@
                     }
                 }
             }
+
+            &.ai-platform-pill {
+                &.active,
+                &[aria-pressed="true"] {
+                    background: linear-gradient(135deg, #0284c7, #0369a1);
+                    color: #ffffff;
+                    border-color: transparent;
+                    box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.4);
+
+                    &:hover {
+                        color: #ffffff;
+                    }
+                }
+            }
         }
+    }
+}
+
+.ai-platform-filter-bar {
+    padding-top: 0.65rem;
+
+    .ai-platform-filter-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: var(--home-text-muted);
+        white-space: nowrap;
+        flex-shrink: 0;
+        margin-right: 0.2rem;
+        letter-spacing: 0.02em;
     }
 }
 

@@ -171,9 +171,6 @@ layout: default
           <button type="button" class="quick-pill category-pill active" data-quick-category="" data-quick-type="all">すべて</button>
           <button type="button" class="quick-pill category-pill filter-flag-pill" data-filter-flag="oss" aria-pressed="false">📦 OSSのみ</button>
           <button type="button" class="quick-pill category-pill filter-flag-pill" data-filter-flag="free" aria-pressed="false">💚 無料枠あり</button>
-          <button type="button" class="quick-pill category-pill filter-flag-pill" data-filter-flag="muse" aria-pressed="false">🔌 Muse対応のみ</button>
-          <button type="button" class="quick-pill category-pill filter-flag-pill" data-filter-flag="chatgpt" aria-pressed="false">🔌 ChatGPT対応のみ</button>
-          <button type="button" class="quick-pill category-pill filter-flag-pill" data-filter-flag="claude" aria-pressed="false">🔌 Claude対応のみ</button>
           <span class="quick-pill-divider category-pill-divider" aria-hidden="true"></span>
           <button type="button" class="quick-pill category-pill" data-quick-category="自律型コーディングエージェント" data-quick-type="category" data-quick-value="自律型コーディングエージェント">💻 コーディングエージェント</button>
           <button type="button" class="quick-pill category-pill" data-quick-category="ai開発ワークフロー" data-quick-type="category" data-quick-value="ai開発ワークフロー">🤖 AI開発ワークフロー</button>
@@ -185,6 +182,15 @@ layout: default
           <button type="button" class="quick-pill category-pill" data-quick-category="ui/ux/作図" data-quick-type="category" data-quick-value="ui/ux/作図">🖌️ UI/UX/作図</button>
           <button type="button" class="quick-pill category-pill" data-quick-category="パッケージ管理" data-quick-type="category" data-quick-value="パッケージ管理">📦 パッケージ管理</button>
           <button type="button" class="quick-pill category-pill" data-quick-category="ナレッジベース/wiki" data-quick-type="category" data-quick-value="ナレッジベース/wiki">📚 ナレッジ/Wiki</button>
+        </div>
+
+        <!-- AIツール連携対応フィルタ（既存フィルタとは独立した行） -->
+        <div class="ai-platform-filter-bar" id="ai-platform-filter-bar" role="toolbar" aria-label="AIツール対応で絞り込み">
+          <span class="ai-platform-filter-label"><span aria-hidden="true">🔌</span> AIツール対応</span>
+          <button type="button" class="quick-pill filter-flag-pill ai-platform-pill" data-filter-flag="muse" aria-pressed="false">Muse</button>
+          <button type="button" class="quick-pill filter-flag-pill ai-platform-pill" data-filter-flag="chatgpt" aria-pressed="false">ChatGPT</button>
+          <button type="button" class="quick-pill filter-flag-pill ai-platform-pill" data-filter-flag="gemini" aria-pressed="false">Gemini</button>
+          <button type="button" class="quick-pill filter-flag-pill ai-platform-pill" data-filter-flag="claude" aria-pressed="false">Claude</button>
         </div>
 
         <!-- 3段目: フィルタ適用中のみ表示されるアクティブフィルタバー -->
