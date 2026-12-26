@@ -188,3 +188,27 @@ HeyGen、Linear、monday.com、Notion、PostHog、Salesforce、Snowflake）
   ことを実測済み（2026-12-26）。GitHub Actionsでの自動取得は
   安定性未検証のため、現時点では手動更新とする。非公開APIや
   認証済みセッションには依存しない。
+
+### Gemini分の登録（2026-12-26 初回）
+
+Google公式ヘルプ・公式ブログ・Google Workspace Marketplaceで確認できた
+外部サービス6件に `support.gemini`（`type: app`）を登録した。
+
+- レポート収録済みで `capabilities` を登録した2件:
+  - GitHub（`source`: https://support.google.com/gemini/answer/16176929?hl=en ）
+    Gemini WebアプリのGitHub連携（読み取り専用・最大5,000ファイル・
+    100MB・commit履歴/PRメタデータ取得不可・書き込み不可）を基準に
+    `access: read_only` とし、Google Workspace Marketplaceの別経路
+    「GitHub Integration」との違いを `summary_ja` に明記した。
+  - Salesforce（`source`: https://workspace.google.com/marketplace/app/salesforce_connector/823564434168 ）
+    Google Workspace MarketplaceのGoogle提供「Salesforce Connector」
+    に基づき登録した。
+- レポート未収録（`report_slug: null`）で `support.gemini` のみ登録した4件:
+  - Adobe、Webflow、Peloton（`source`: https://blog.google/innovation-and-ai/products/gemini-app/new-connected-apps-gemini/ ）
+  - Zocdoc（`source`: https://blog.google/innovation-and-ai/products/gemini-app/new-connected-apps-services-gemini-august-2026/ ）
+
+方針はChatGPT分と同じで、一括取得できる公開ディレクトリが存在しないため
+手動更新とし、公開情報で確定できない認証方式・操作ツール数は
+`auth: unknown` / `tool_count: null` として推測値を入れない。
+Linear・Granola・monday.com など二次記事でのみ言及されるサービスは、
+一次情報で確認できてから登録する。

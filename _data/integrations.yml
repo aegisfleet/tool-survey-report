@@ -8,6 +8,8 @@ platforms:
     label: Muse
   chatgpt:
     label: ChatGPT
+  gemini:
+    label: Gemini
 services:
   accor:
     name: ALL Accor
@@ -35,6 +37,10 @@ services:
         type: app
         verified_at: '2026-12-26'
         source: https://chatgpt.com/plugins
+      gemini:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://blog.google/innovation-and-ai/products/gemini-app/new-connected-apps-gemini/
   adobe-acrobat:
     name: Adobe Acrobat
     report_slug: null
@@ -1025,6 +1031,17 @@ services:
           developer: OpenAI
           plugin_version: 0.1.13-77c10e110b37
           interactive: true
+      gemini:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://support.google.com/gemini/answer/16176929?hl=en
+        capabilities:
+          auth: unknown
+          summary: Import and ask about a GitHub repository in the Gemini web app (read-only; up to 5,000 files and 100 MB, no commit history or PR metadata).
+          summary_ja: Gemini WebアプリのGitHub連携でリポジトリを取り込み、コードの解説・デバッグ・改善提案を依頼できる（読み取り専用。最大5,000ファイル・100MB、commit履歴やPRメタデータの取得および書き込みは不可）。Google Workspace Marketplaceの「GitHub Integration」は別経路でリポジトリ・Issue作成やコードレビュー操作に対応する旨が記載されている。
+          verified_at: '2026-12-26'
+          access: read_only
+          tool_count: null
   glassnode:
     name: Glassnode
     report_slug: null
@@ -2064,6 +2081,10 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+      gemini:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://blog.google/innovation-and-ai/products/gemini-app/new-connected-apps-gemini/
   peristyle_grocery_cart:
     name: Peristyle Grocery Cart
     report_slug: null
@@ -2383,6 +2404,18 @@ services:
           verified_at: '2026-12-26'
           access: read_write
           tool_count: null
+      gemini:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://workspace.google.com/marketplace/app/salesforce_connector/823564434168
+        capabilities:
+          auth: unknown
+          summary: Supercharge your sales and service operations by taking Salesforce actions directly in Gemini.
+          summary_ja: Google Workspace MarketplaceのGoogle提供「Salesforce Connector」経由で、Geminiからリード・連絡先・ケースなどの営業・サポート業務を参照・管理できる（Workspace Studioにも対応）。
+          verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
+          developer: Google
   salonrenter:
     name: SalonRenter for Muse
     report_slug: null
@@ -3052,6 +3085,10 @@ services:
         type: app
         verified_at: '2026-12-26'
         source: https://chatgpt.com/plugins
+      gemini:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://blog.google/innovation-and-ai/products/gemini-app/new-connected-apps-gemini/
   wem_price_compare:
     name: WEM Price Compare
     report_slug: null
@@ -3174,6 +3211,10 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+      gemini:
+        type: app
+        verified_at: '2026-12-26'
+        source: https://blog.google/innovation-and-ai/products/gemini-app/new-connected-apps-services-gemini-august-2026/
   zomato:
     name: Zomato
     report_slug: null
