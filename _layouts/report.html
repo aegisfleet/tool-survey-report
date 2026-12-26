@@ -175,28 +175,6 @@ layout: default
       {%- endif -%}
     </div>
 
-    {%- for integration in page_integrations -%}
-    {%- if integration.capabilities -%}
-    {%- assign caps = integration.capabilities -%}
-    <section class="integration-capabilities" aria-label="{{ integration.label }}でできること">
-      <h2 class="integration-capabilities-title"><span aria-hidden="true">🔌</span> {{ integration.label }}でできること</h2>
-      <p class="integration-capabilities-summary">{{ caps.summary_ja | default: caps.summary }}</p>
-      <ul class="integration-capabilities-meta">
-        {%- if caps.access == "read_only" %}<li>読み取りのみ</li>{% elsif caps.access == "read_write" %}<li>読み取り・書き込み可</li>{% endif -%}
-        {%- case caps.auth %}{% when "oauth" %}<li>認証: OAuth（アカウント連携）</li>{% when "github_app_oauth" %}<li>認証: OAuth＋GitHub Appインストール</li>{% when "api_key" %}<li>認証: APIキー</li>{% when "password" %}<li>認証: パスワード</li>{% when "device_approval" %}<li>認証: デバイス承認</li>{% endcase -%}
-        {%- if caps.tool_count %}<li>操作ツール: {{ caps.tool_count }}件</li>{% endif -%}
-        {%- if caps.developer %}<li>開発元: {{ caps.developer }}</li>{% endif -%}
-        {%- if caps.plugin_version %}<li>バージョン: {{ caps.plugin_version }}</li>{% endif -%}
-        {%- if caps.verified_at %}<li>{{ caps.verified_at }}確認</li>{% endif -%}
-      </ul>
-      {%- if integration.source != "" %}
-      <p class="integration-capabilities-note"><a href="{{ integration.source }}" target="_blank" rel="noopener">公式詳細ページ</a></p>
-      {%- endif %}
-      <p class="integration-capabilities-note">書き込み操作は、利用者の承認設定により実行前に確認が入る場合があります。</p>
-    </section>
-    {%- endif -%}
-    {%- endfor -%}
-
     <!-- Score Breakdown (加点・減点リスト) -->
     {%- if page.evaluation.plus_points or page.evaluation.minus_points or page.evaluation.summary -%}
     <div class="evaluation-details">
@@ -251,6 +229,51 @@ layout: default
       </div>
       {%- endif -%}
     </div>
+    {%- endif -%}
+
+    <!-- AIツール連携（スコア根拠の下にニュートラルな折りたたみカードとして配置） -->
+    {%- assign caps_integrations = page_integrations | where_exp: "item", "item.capabilities" -%}
+    {%- if caps_integrations and caps_integrations.size > 0 -%}
+    <details class="integration-capabilities">
+      <summary class="integration-capabilities-toggle">
+        <div class="integration-capabilities-header">
+          <span class="integration-capabilities-heading"><span aria-hidden="true">🔌</span> AIツール連携（{{ caps_integrations.size }}件）</span>
+          <span class="integration-capabilities-chevron" aria-hidden="true">詳細</span>
+        </div>
+        <div class="integration-capabilities-overview">
+          {%- for integration in caps_integrations -%}
+          {%- assign caps = integration.capabilities -%}
+          <span class="integration-overview-chip">
+            <strong>{{ integration.label }}</strong>
+            {%- if caps.access == "read_only" %}<span class="integration-overview-access">読み取りのみ</span>{% elsif caps.access == "read_write" %}<span class="integration-overview-access">読み書き可</span>{% endif -%}
+          </span>
+          {%- endfor -%}
+        </div>
+      </summary>
+      <div class="integration-capabilities-body">
+        {%- for integration in caps_integrations -%}
+        {%- assign caps = integration.capabilities -%}
+        <div class="integration-capabilities-item">
+          <div class="integration-item-head">
+            <span class="integration-item-name">{{ integration.label }}でできること</span>
+            {%- if integration.source != "" %}
+            <a class="integration-item-link" href="{{ integration.source }}" target="_blank" rel="noopener">公式詳細ページ ↗</a>
+            {%- endif %}
+          </div>
+          <p class="integration-capabilities-summary">{{ caps.summary_ja | default: caps.summary }}</p>
+          <ul class="integration-capabilities-meta">
+            {%- if caps.access == "read_only" %}<li>読み取りのみ</li>{% elsif caps.access == "read_write" %}<li>読み取り・書き込み可</li>{% endif -%}
+            {%- case caps.auth %}{% when "oauth" %}<li>認証: OAuth</li>{% when "github_app_oauth" %}<li>認証: OAuth＋GitHub App</li>{% when "api_key" %}<li>認証: APIキー</li>{% when "password" %}<li>認証: パスワード</li>{% when "device_approval" %}<li>認証: デバイス承認</li>{% endcase -%}
+            {%- if caps.tool_count %}<li>ツール: {{ caps.tool_count }}件</li>{% endif -%}
+            {%- if caps.developer %}<li>開発元: {{ caps.developer }}</li>{% endif -%}
+            {%- if caps.plugin_version %}<li>v{{ caps.plugin_version }}</li>{% endif -%}
+            {%- if caps.verified_at %}<li>{{ caps.verified_at }}確認</li>{% endif -%}
+          </ul>
+        </div>
+        {%- endfor -%}
+        <p class="integration-capabilities-note">※ 書き込み操作は、利用者の承認設定により実行前に確認が入る場合があります。</p>
+      </div>
+    </details>
     {%- endif -%}
 
     <!-- Tags -->
