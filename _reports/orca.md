@@ -47,6 +47,7 @@ links:
   documentation: https://orca.dev/docs
 relationships:
   related_tools:
+    - Alma
     - Claude Code
     - GitHub Copilot
     - Cursor

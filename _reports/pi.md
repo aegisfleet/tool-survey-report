@@ -44,6 +44,7 @@ relationships:
   children:
     - Jouzu
   related_tools:
+    - Alma
     - Cline
     - Freehand
     - muse-inference

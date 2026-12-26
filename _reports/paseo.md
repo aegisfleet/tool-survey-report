@@ -39,6 +39,7 @@ links:
   deepwiki: https://deepwiki.com/getpaseo/paseo
 relationships:
   related_tools:
+    - Alma
     - Claude Code
     - Codex cloud
     - Cursor
