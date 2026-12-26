@@ -1157,7 +1157,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function getSummaryEndpoint() {
-    const base = (window.__SITE_BASEURL__ || '').replace(/\/+$/, '');
+    let base = window.__SITE_BASEURL__ || '';
+    while (base.endsWith('/')) {
+      base = base.slice(0, -1);
+    }
     const query = window.__SUMMARY_VERSION__ ? `?v=${encodeURIComponent(window.__SUMMARY_VERSION__)}` : '';
     return `${base}/reports-summary.json${query}`;
   }

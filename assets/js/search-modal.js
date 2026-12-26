@@ -220,9 +220,12 @@
   function loadReportsSummary() {
     if (window.__REPORTS_SUMMARY_PROMISE__) return window.__REPORTS_SUMMARY_PROMISE__;
 
-    const baseUrl = window.__SITE_BASEURL__ || '/tool-survey-report';
+    let baseUrl = window.__SITE_BASEURL__ || '/tool-survey-report';
+    while (baseUrl.endsWith('/')) {
+      baseUrl = baseUrl.slice(0, -1);
+    }
     const summaryQuery = window.__SUMMARY_VERSION__ ? `?v=${encodeURIComponent(window.__SUMMARY_VERSION__)}` : '';
-    const endpoint = `${baseUrl.replace(/\/+$/, '')}/reports-summary.json${summaryQuery}`;
+    const endpoint = `${baseUrl}/reports-summary.json${summaryQuery}`;
 
     const promise = fetch(endpoint)
       .then((response) => {
