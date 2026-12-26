@@ -53,6 +53,75 @@ async function validateCategoriesYaml(files, owner, repo, prNumber, github, core
   }
 }
 
+
+/**
+ * Validates the structure of _data/integrations.yml if it has changed.
+ * The file is synced from the Muse connector catalog by
+ * scripts/update_integrations.py; a malformed file would break badges
+ * site-wide, so auto-merge requires the documented schema.
+ */
+async function validateIntegrationsYaml(files, owner, repo, prNumber, github, core) {
+  if (!files.includes('_data/integrations.yml')) {
+    return;
+  }
+
+  core.info('Validating _data/integrations.yml...');
+  try {
+    const content = fs.readFileSync(getPath('_data/integrations.yml'), 'utf8');
+    const parsed = yaml.load(content);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      throw new Error('YAML content is not a valid mapping.');
+    }
+    const platforms = parsed.platforms;
+    const services = parsed.services;
+    if (!platforms || typeof platforms !== 'object' || Array.isArray(platforms)) {
+      throw new Error('"platforms" must be a mapping.');
+    }
+    if (!services || typeof services !== 'object' || Array.isArray(services)) {
+      throw new Error('"services" must be a mapping.');
+    }
+    for (const [platform, info] of Object.entries(platforms)) {
+      if (!info || typeof info !== 'object' || typeof info.label !== 'string' || !info.label) {
+        throw new Error(`platform "${platform}" must have a string "label".`);
+      }
+    }
+    for (const [serviceId, entry] of Object.entries(services)) {
+      if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+        throw new Error(`service "${serviceId}" must be a mapping.`);
+      }
+      if (typeof entry.name !== 'string' || !entry.name) {
+        throw new Error(`service "${serviceId}" must have a string "name".`);
+      }
+      if (entry.report_slug !== null && typeof entry.report_slug !== 'string') {
+        throw new Error(`service "${serviceId}" report_slug must be a string or null.`);
+      }
+      const support = entry.support;
+      if (!support || typeof support !== 'object' || Array.isArray(support)) {
+        throw new Error(`service "${serviceId}" must have a "support" mapping.`);
+      }
+      for (const [platform, detail] of Object.entries(support)) {
+        if (!(platform in platforms)) {
+          throw new Error(`service "${serviceId}" references unknown platform "${platform}".`);
+        }
+        if (!detail || typeof detail !== 'object' || typeof detail.type !== 'string' || !detail.type) {
+          throw new Error(`service "${serviceId}" support.${platform} must have a string "type".`);
+        }
+      }
+    }
+    core.info('  ✅ _data/integrations.yml validation passed.');
+  } catch (err) {
+    const errorMsg = `❌ 対応状況データ検証エラー: _data/integrations.yml\n\nエラー詳細: ${err.message}`;
+    core.error(errorMsg);
+    await github.rest.issues.createComment({
+      owner,
+      repo,
+      issue_number: prNumber,
+      body: `${errorMsg}\n\n自動マージを中止しました。_data/integrations.yml を修正してください。`
+    });
+    throw new Error(`Validation failed for _data/integrations.yml: ${err.message}`);
+  }
+}
+
 /**
  * Finds the end marker of frontmatter in the file content.
  * @param {string} content Markdown file content
@@ -685,14 +754,15 @@ module.exports = async ({ github, context, core }) => {
 
   core.info(`Changed files:\n${files.join('\n')}`);
 
-  const allAllowedFiles = files.every(f => f.startsWith('_reports/') || f.startsWith('_trending/') || f === '_data/categories.yml');
+  const allAllowedFiles = files.every(f => f.startsWith('_reports/') || f.startsWith('_trending/') || f === '_data/categories.yml' || f === '_data/integrations.yml');
   if (!allAllowedFiles) {
-    core.info('At least one changed file is outside _reports/, _trending/, or is not _data/categories.yml — skipping auto-merge.');
+    core.info('At least one changed file is outside _reports/, _trending/, _data/categories.yml, or _data/integrations.yml — skipping auto-merge.');
     return;
   }
 
   // 1. Validate _data/categories.yml
   await validateCategoriesYaml(files, owner, repo, prNumber, github, core);
+  await validateIntegrationsYaml(files, owner, repo, prNumber, github, core);
 
   // 2. Validate frontmatter of Markdown files
   const needsFix = await validateMarkdownFrontmatter(files, owner, repo, prNumber, github, core);
@@ -712,7 +782,7 @@ module.exports = async ({ github, context, core }) => {
 
   // 4. Draft to Ready conversion if applicable
   if (pr.draft) {
-    core.info('PR is draft and only touches reports/categories — converting to ready and adding comment.');
+    core.info('PR is draft and only touches reports/categories/integrations — converting to ready and adding comment.');
     const execFile = require('node:util').promisify(require('node:child_process').execFile);
     try {
       const { stdout, stderr } = await execFile('gh', ['pr', 'ready', String(prNumber)]);
@@ -727,7 +797,7 @@ module.exports = async ({ github, context, core }) => {
       owner, 
       repo, 
       issue_number: prNumber, 
-      body: 'このドラフトPRは `_reports/`、`_trending/`、または `_data/categories.yml` のみを変更しているため、自動的にレビュー準備完了状態に変更され、マージされます。\n\nThis draft PR only modifies `_reports/`, `_trending/`, or `_data/categories.yml` and was automatically converted to ready-to-review; it will be merged automatically.' 
+      body: 'このドラフトPRは `_reports/`、`_trending/`、`_data/categories.yml`、または `_data/integrations.yml` のみを変更しているため、自動的にレビュー準備完了状態に変更され、マージされます。\n\nThis draft PR only modifies `_reports/`, `_trending/`, `_data/categories.yml`, or `_data/integrations.yml` and was automatically converted to ready-to-review; it will be merged automatically.' 
     });
 
     // Wait until state updates
@@ -763,7 +833,7 @@ module.exports = async ({ github, context, core }) => {
       owner, 
       repo, 
       issue_number: prNumber, 
-      body: 'Auto-merged: changes limited to `_reports/`, `_trending/`, or `_data/categories.yml`.' 
+      body: 'Auto-merged: changes limited to `_reports/`, `_trending/`, `_data/categories.yml`, or `_data/integrations.yml`.' 
     });
     core.info('PR merged successfully.');
 

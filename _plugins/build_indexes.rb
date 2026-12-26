@@ -180,6 +180,41 @@ module SiteIndexes
     }
   end
 
+  # _data/integrations.yml（AIプラットフォーム対応状況）を
+  # { "レポートslug" => [{platform:, label:, type:, verified_at:, service_id:, name:}] }
+  # に反転する。レポートページ・ホームカード・reports-summary.json が
+  # slug で直接引けるようにするための索引。
+  def build_integrations_by_slug(integrations)
+    return {} unless integrations.is_a?(Hash)
+
+    platforms = integrations["platforms"].is_a?(Hash) ? integrations["platforms"] : {}
+    services = integrations["services"].is_a?(Hash) ? integrations["services"] : {}
+    index = {}
+
+    services.each do |service_id, entry|
+      next unless entry.is_a?(Hash)
+
+      slug = entry["report_slug"].to_s
+      next if slug.empty?
+
+      support = entry["support"].is_a?(Hash) ? entry["support"] : {}
+      support.each do |platform, detail|
+        detail = {} unless detail.is_a?(Hash)
+        platform_info = platforms[platform].is_a?(Hash) ? platforms[platform] : {}
+        (index[slug] ||= []) << {
+          "platform" => platform.to_s,
+          "label" => platform_info["label"].to_s.empty? ? platform.to_s : platform_info["label"].to_s,
+          "type" => detail["type"].to_s,
+          "verified_at" => detail["verified_at"].to_s,
+          "service_id" => service_id.to_s,
+          "name" => entry["name"].to_s,
+        }
+      end
+    end
+
+    index
+  end
+
   def dedupe_summaries(docs)
     seen = {}
     docs.each_with_object([]) do |doc, result|
@@ -200,4 +235,5 @@ Jekyll::Hooks.register :site, :post_read do |site|
   site.data["related_tools_index"] = SiteIndexes.build_related_tools_index(reports)
   site.data["similar_reports_index"] = SiteIndexes.build_similar_reports_index(reports)
   site.data["report_neighbors_index"] = SiteIndexes.build_report_neighbors_index(reports)
+  site.data["integrations_by_slug"] = SiteIndexes.build_integrations_by_slug(site.data["integrations"])
 end

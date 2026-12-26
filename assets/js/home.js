@@ -86,6 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const filterFlags = {
     oss: false,
     free: false,
+    muse: false,
   };
 
   // 表示件数の制御用変数
@@ -154,6 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
       sort: sortSelect ? sortSelect.value : 'date-desc',
       oss: filterFlags.oss,
       free: filterFlags.free,
+      muse: filterFlags.muse,
     };
     sessionStorage.setItem(FILTER_STATE_KEY, JSON.stringify(state));
   }
@@ -194,6 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setValIfPresent(sortSelect, state.sort);
     filterFlags.oss = Boolean(state.oss);
     filterFlags.free = Boolean(state.free);
+    filterFlags.muse = Boolean(state.muse);
     updateFlagPillStates();
   }
 
@@ -421,6 +424,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function cardMatchesFlags(card, flags) {
     if (flags.oss && card.dataset.isOss !== 'true') return false;
     if (flags.free && card.dataset.hasFreePlan !== 'true') return false;
+    if (flags.muse && !(card.dataset.integrations || '').split(',').includes('muse')) return false;
     return true;
   }
 
@@ -483,7 +487,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function isAnyFilterActive(searchTerm, selectedTag, selectedCategory, flags) {
     return (
-      searchTerm !== '' || selectedTag !== '' || selectedCategory !== '' || Boolean(flags.oss) || Boolean(flags.free)
+      searchTerm !== '' ||
+      selectedTag !== '' ||
+      selectedCategory !== '' ||
+      Boolean(flags.oss) ||
+      Boolean(flags.free) ||
+      Boolean(flags.muse)
     );
   }
 
@@ -522,6 +531,7 @@ document.addEventListener('DOMContentLoaded', () => {
     count += appendChipIfActive(listEl, activeState.tag, 'tag', `タグ: ${activeState.tag}`);
     count += appendChipIfActive(listEl, activeState.oss, 'flag-oss', '📦 OSSのみ');
     count += appendChipIfActive(listEl, activeState.free, 'flag-free', '💚 無料枠あり');
+    count += appendChipIfActive(listEl, activeState.muse, 'flag-muse', '🔌 Muse対応のみ');
     return count;
   }
 
@@ -865,6 +875,28 @@ document.addEventListener('DOMContentLoaded', () => {
     );
   }
 
+  function integrationChipTitle(integration, label) {
+    const verified = String(integration.verified_at ?? '').trim();
+    const type = String(integration.type ?? '').trim();
+    return `${label}対応${type ? `（${type}）` : ''}${verified ? `・${verified}確認` : ''}`;
+  }
+
+  function appendIntegrationChips(specs, item) {
+    const integrations = Array.isArray(item.integrations) ? item.integrations : [];
+    integrations.forEach((integration) => {
+      if (!integration || typeof integration !== 'object') return;
+      const label = String(integration.label || integration.platform || '').trim();
+      if (!label) return;
+      specs.appendChild(
+        createSpecChip(
+          'spec-chip spec-integration card-integration-badge',
+          `🔌 ${label}対応`,
+          integrationChipTitle(integration, label),
+        ),
+      );
+    });
+  }
+
   function buildQuickSpecs(item) {
     const specs = createEl('div', 'report-quick-specs');
     const pricing = item.pricing && typeof item.pricing === 'object' ? item.pricing : {};
@@ -872,6 +904,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const hasFreePlan = pricing.has_free_plan === true;
 
     appendAvailabilityChip(specs, isOss, hasFreePlan);
+    appendIntegrationChips(specs, item);
     appendPriceChip(specs, pricing, isOss, hasFreePlan);
     appendTargetChip(specs, Array.isArray(item.target_users) ? item.target_users : []);
     appendDeveloperChip(specs, item.developer);
@@ -1054,6 +1087,10 @@ document.addEventListener('DOMContentLoaded', () => {
     card.dataset.targetUsers = toLowerString(targetUsers.join(','));
     card.dataset.isOss = String(pricing.is_oss === true);
     card.dataset.hasFreePlan = String(pricing.has_free_plan === true);
+    card.dataset.integrations = (Array.isArray(item.integrations) ? item.integrations : [])
+      .map((integration) => String(integration?.platform ?? '').trim())
+      .filter(Boolean)
+      .join(',');
     card.dataset.score = String(item.score ?? 0);
 
     card._rawReport = item;
@@ -1226,6 +1263,7 @@ document.addEventListener('DOMContentLoaded', () => {
       tag: tagState.applied,
       oss: filterFlags.oss,
       free: filterFlags.free,
+      muse: filterFlags.muse,
     });
 
     // Update visual states immediately
@@ -1284,6 +1322,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setOrDeleteUrlParam(url, 'tag', tag);
     setOrDeleteUrlParam(url, 'oss', filterFlags.oss ? '1' : '');
     setOrDeleteUrlParam(url, 'free', filterFlags.free ? '1' : '');
+    setOrDeleteUrlParam(url, 'muse', filterFlags.muse ? '1' : '');
 
     if (category) {
       const originalCategoryName = resolveCategoryDisplayName(category);
@@ -1330,6 +1369,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const freeParam = urlParams.get('free');
     if (freeParam !== null) {
       filterFlags.free = freeParam === '1' || freeParam === 'true';
+      isParamSet = true;
+    }
+    const museParam = urlParams.get('muse');
+    if (museParam !== null) {
+      filterFlags.muse = museParam === '1' || museParam === 'true';
       isParamSet = true;
     }
 
@@ -1556,6 +1600,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (sortSelect) sortSelect.value = 'date-desc';
     filterFlags.oss = false;
     filterFlags.free = false;
+    filterFlags.muse = false;
 
     updateFlagPillStates();
     updateHeroSearchClear();
@@ -1585,6 +1630,11 @@ document.addEventListener('DOMContentLoaded', () => {
         break;
       case 'flag-free':
         filterFlags.free = false;
+        updateFlagPillStates();
+        filterAndSort();
+        break;
+      case 'flag-muse':
+        filterFlags.muse = false;
         updateFlagPillStates();
         filterAndSort();
         break;

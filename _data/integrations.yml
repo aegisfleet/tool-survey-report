@@ -1,0 +1,2585 @@
+# AIプラットフォーム対応状況（Muse / ChatGPT / Claude など）
+# Muse分は scripts/update_integrations.py が Muse VM のコネクタカタログ
+# (/opt/hatch/connectors) から同期する。手で編集する場合は report_slug の
+# 付け替え程度に留め、他プラットフォームの support はそのまま保持される。
+# report_slug が null のサービスはレポート未収録（追加待ち）。
+platforms:
+  muse:
+    label: Muse
+services:
+  accor:
+    name: ALL Accor
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  adobe:
+    name: Adobe
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  adspirer_search_ads:
+    name: Adspirer Search Ads
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  agent_field_trip:
+    name: Agent Field Trip
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  agentman_skills:
+    name: Agentman Skills
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  agenttask:
+    name: AgentTask
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  agoda:
+    name: Agoda
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  ahrefs:
+    name: Ahrefs
+    report_slug: ahrefs
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  ai_manga_studio:
+    name: AI Manga Studio
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  airtable:
+    name: Airtable
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  akechi:
+    name: Akechi
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  allergen_detector:
+    name: Allergen Detector
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  ampac:
+    name: AmPac
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  app_00widget:
+    name: 00Widget
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  app_2lnr:
+    name: 2LNR
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  apple_healthkit:
+    name: Apple Health
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  apple_music:
+    name: Apple Music
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  argos:
+    name: Argos
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  arketa:
+    name: Arketa
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  arthr:
+    name: Arthr
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  asana:
+    name: Asana
+    report_slug: asana
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  aso_studio:
+    name: ASO Studio
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  aura_historia:
+    name: Aura Historia
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  automotion:
+    name: AutoMotion
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  babia:
+    name: Babia
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  basecamp:
+    name: Basecamp
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  bayut:
+    name: Bayut
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  beehiiv:
+    name: Beehiiv
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  boat_trips_club:
+    name: Boat Trips Club
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  body_trainer:
+    name: Body Trainer
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  boulanger:
+    name: Boulanger
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  box:
+    name: Box
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  brix:
+    name: Brix
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  bulkpublish:
+    name: BulkPublish
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  buzzfy:
+    name: Buzzfy
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  cadence_money:
+    name: Cadence Money
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  calendly:
+    name: Calendly
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  callbox:
+    name: Callbox
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  canva:
+    name: Canva
+    report_slug: canva
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  capital_one_shopping:
+    name: Capital One Shopping
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  car_rental_brain:
+    name: Car Rental Brain
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  careem:
+    name: Careem
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  carrefour:
+    name: Carrefour
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  certarc:
+    name: CertArc
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  chargingnear_me:
+    name: ChargingNear.me
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  chavruti:
+    name: Chavruti • חַבְרוּתִי
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  cheapestinindia:
+    name: CheapestInIndia
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  circle:
+    name: Circle
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  circleback:
+    name: Circleback
+    report_slug: circleback
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  clipy:
+    name: Clipy
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  close:
+    name: Close
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  cloudflare:
+    name: Cloudflare
+    report_slug: cloudflare
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  clutch:
+    name: Clutch
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  coinbase:
+    name: Coinbase
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  connily:
+    name: Connily
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  crosswalk:
+    name: crosswalk
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  crunchbase:
+    name: Crunchbase
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  cult_beauty:
+    name: CULT BEAUTY
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  cutwrap:
+    name: CutWrap
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  date_calculator:
+    name: Date Calculator
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  dayora:
+    name: Dayora
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  deal_ai:
+    name: Deal.ai
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  debenhams:
+    name: Debenhams
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  deepl:
+    name: DeepL
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  deglaze:
+    name: Deglaze
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  deluxefx:
+    name: DeluxeFX
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  descript:
+    name: Descript
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  despegar:
+    name: Flight search
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  dinner_button:
+    name: Dinner Button
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  distill_markets:
+    name: $Distill Markets
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  dmi_tools:
+    name: DMI Tools
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  dns_doctor:
+    name: DNS Doctor
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  doordash_mcp:
+    name: DoorDash
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  dreamrender:
+    name: Dream Render
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  dropbox:
+    name: Dropbox
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  dubizzle:
+    name: dubizzle
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  duffel:
+    name: Duffel
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  easyjet:
+    name: easyJet
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  eight_sleep:
+    name: Eight Sleep
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  elevenlabs:
+    name: ElevenLabs
+    report_slug: elevenlabs
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  emos_advisor:
+    name: EMOS Advisor
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  energy_drink_ratings:
+    name: Energy Drink Ratings
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  engentfy_cadence:
+    name: Engentfy Cadence
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  enshape:
+    name: Enshape
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  estimatekit:
+    name: EstimateKit
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  etx_connect:
+    name: ETX Connect
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  eventory:
+    name: Eventory
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  evernote:
+    name: Evernote
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  expedia:
+    name: Expedia
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  facebook_cli:
+    name: Facebook
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  fever:
+    name: Fever
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  fidexa:
+    name: Fidexa
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  figma:
+    name: Figma
+    report_slug: figma
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  filament:
+    name: Filament
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  financial_datasets:
+    name: Financial Datasets
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  find_a_pro:
+    name: Find a Pro
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  findtime_io:
+    name: findtime.io
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  fitxr:
+    name: FitXR
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  fizzy:
+    name: Fizzy
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  flightaware:
+    name: FlightAware
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  flow_state_endurance:
+    name: Flow State Endurance
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  flux:
+    name: FLUX by Black Forest Labs
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  forthclear:
+    name: ForthClear
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  frank_ai_researcher:
+    name: Frank AI Researcher
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  freddy_coach:
+    name: freddy.coach
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  function_health:
+    name: Function Health
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  gamma:
+    name: Gamma
+    report_slug: gamma
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  garagescout:
+    name: GarageScout
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  getmattered:
+    name: GetMattered
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  gett_rides:
+    name: Gett rides
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  getyourguide:
+    name: GetYourGuide
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  ghl:
+    name: HighLevel
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  gift_genius:
+    name: Gift Genius
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  github:
+    name: GitHub
+    report_slug: github
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  glassnode:
+    name: Glassnode
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  gmail:
+    name: Gmail
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  google-travel:
+    name: Google Travel
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  google_calendar:
+    name: Google Calendar
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  google_contacts:
+    name: Google Contacts
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  google_docs:
+    name: Google Docs
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  google_drive:
+    name: Google Drive
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  google_forms:
+    name: Google Forms
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  google_health_connect:
+    name: Health Connect
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  google_sheets:
+    name: Google Sheets
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  google_slides:
+    name: Google Slides
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  google_tasks:
+    name: Google Tasks
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  gopuff:
+    name: Gopuff
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  grab_mcp:
+    name: Grab
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  granola:
+    name: Granola
+    report_slug: granola
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  groundquote:
+    name: GroundQuote
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  grubhub:
+    name: Grubhub
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  guidejar:
+    name: Guidejar
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  gumroad_mcp:
+    name: Gumroad
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  gusto:
+    name: Gusto
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  haven:
+    name: Haven
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  healthex:
+    name: HealthEx
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  help_me_find_jobs:
+    name: Help Me Find Jobs
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  hey:
+    name: HEY
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  himalayas:
+    name: Himalayas
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  hootsuite:
+    name: Hootsuite
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  hubspot:
+    name: HubSpot
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  ibotta:
+    name: Ibotta
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  idealo:
+    name: idealo
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  ifttt:
+    name: IFTTT
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  ilu_rennik:
+    name: Ilu Rennik
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  imap_email:
+    name: IMAP Email
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  inkmotion:
+    name: InkMotion
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  inkspired:
+    name: Inkspired
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  instacart:
+    name: Instacart
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  instagram:
+    name: Instagram
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  instagram_messages:
+    name: Instagram Messages
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  instaport:
+    name: Instaport
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  instore:
+    name: instore
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  intellist:
+    name: Intellist
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  introwise:
+    name: Introwise
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  invitio:
+    name: Invitio
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  ioconnex_document_converter:
+    name: IOConnex Document Converter
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  jellypod:
+    name: Jellypod
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  jinko:
+    name: Jinko
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  justpark:
+    name: JustPark
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  kaizer:
+    name: Kaizer
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  kakaopay:
+    name: KakaoPay
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  kavak:
+    name: Kavak
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  keywordise:
+    name: Keywordise
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  klaviyo:
+    name: Klaviyo
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  klook:
+    name: Klook
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  klynx:
+    name: Klynx
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  krea:
+    name: Krea
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  kukini:
+    name: Kukini
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  lemlist:
+    name: lemlist
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  lemonpost:
+    name: Lemonpost
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  lena:
+    name: Lena
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  life360:
+    name: Life360
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  linear:
+    name: Linear
+    report_slug: linear
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  linko:
+    name: Linko
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  litehost:
+    name: Litehost
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  local_falcon:
+    name: Local Falcon
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  lookfantastic:
+    name: LOOKFANTASTIC
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  lovable:
+    name: Lovable
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  luau:
+    name: Luau
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  lugg:
+    name: Lugg
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  lulu_hypermarket:
+    name: Lulu Hypermarket
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  luma:
+    name: Luma
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  magalu_commerce:
+    name: Magalu - Commerce
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  mallary:
+    name: Mallary
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  manifest:
+    name: Manifest
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  manufact:
+    name: Manufact
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  meang:
+    name: 覓安居 Meang
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  meltflex:
+    name: MeltFlex
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  mempipe:
+    name: Mempipe
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  mercari_inc:
+    name: Mercari
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  mercury:
+    name: Mercury
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  messenger_read:
+    name: Messenger
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  meta_ads:
+    name: Meta Business Manager
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  meta_ai:
+    name: Meta AI
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  meta_catalog_search:
+    name: Meta Catalog
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  meta_interests:
+    name: Interests Connector
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  moneyforward_me:
+    name: Money Forward ME
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  movemate:
+    name: MoveMate
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  muse_mail:
+    name: Muse Mail
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  myaster:
+    name: myAster
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  myprotein:
+    name: MYPROTEIN
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  myrealtrip_inc:
+    name: Myrealtrip
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  networkos:
+    name: NetworkOS
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  newt:
+    name: NEWT
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  nikky:
+    name: Nikky (日記習慣)
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  notion:
+    name: Notion
+    report_slug: notion
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  novade:
+    name: Novade
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  nubank:
+    name: Nubank
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  nyc_rsvps:
+    name: NYC RSVPs
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  omakase:
+    name: Omakase
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  onepassword:
+    name: 1Password
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  onsa:
+    name: Onsa
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  ontopo:
+    name: Ontopo
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  opendoor:
+    name: Opendoor
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  opentable:
+    name: OpenTable
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  opusclip:
+    name: OpusClip
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  ors_clean:
+    name: ORS Clean
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  otter:
+    name: Otter
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  outlook_calendar:
+    name: Outlook Calendar
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  outlook_contacts:
+    name: Outlook Contacts
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  outlook_mail:
+    name: Outlook Mail
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  ozvermont_southern_vermont_stays:
+    name: Ozvermont Southern Vermont Stays
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  pandadoc:
+    name: PandaDoc
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  pantry_persona:
+    name: Pantry Persona
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  pantryfy:
+    name: Pantryfy
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  paperoffice_ai:
+    name: PaperOffice AI
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  partypal:
+    name: PartyPal
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  paypal:
+    name: PayPal
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  pcexpress:
+    name: PCExpress
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  peloton:
+    name: Peloton
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  peristyle_grocery_cart:
+    name: Peristyle Grocery Cart
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  perspective_ai:
+    name: Perspective AI
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  pethubble:
+    name: PetHubble
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  philips_hue:
+    name: Philips Hue
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  piki:
+    name: Piki
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  pixmoto_recipe_videos:
+    name: Pixmoto Recipe Videos
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  places:
+    name: Places
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  plaid:
+    name: Plaid
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  playdrop:
+    name: PlayDrop
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  pod_benchmark:
+    name: POD Benchmark
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  pointbagel:
+    name: 'PointBagel: Credit Card Rewards'
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  pool:
+    name: Pool
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  poppy:
+    name: Personal Agent Protocol
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  poptin:
+    name: Poptin - Email Marketing & Pop Ups
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  postiz:
+    name: Postiz
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  postpone:
+    name: Postpone
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  printify:
+    name: Printify
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  prophecy_ai:
+    name: Prophecy AI
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  quickbooks:
+    name: QuickBooks
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  radisson_hotel_group:
+    name: Radisson Hotel Group
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  rankify:
+    name: Rankify
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  rappi_mcp:
+    name: Rappi
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  readezvous:
+    name: Readezvous
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  readwise_mcp:
+    name: Readwise
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  relay:
+    name: Relay
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  rememberthemilk:
+    name: Remember The Milk
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  rentradar:
+    name: RentRadar
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  replit:
+    name: Replit
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  rescale:
+    name: ReScale
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  revup:
+    name: Revup
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  robinhood_mcp:
+    name: Robinhood
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  royalbook:
+    name: RoyalBook
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  runway_mcp:
+    name: Runway
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  ryanair:
+    name: Ryanair
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  ryze_ai:
+    name: Ryze AI
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  salesforce:
+    name: Salesforce
+    report_slug: salesforce
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  salonrenter:
+    name: SalonRenter for Muse
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  secondpage:
+    name: SecondPage
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  security_ctf:
+    name: Security Capture the Flag
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  seller_profit_doctor:
+    name: Seller Profit Doctor
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  sengi:
+    name: Sengi
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  sentisense:
+    name: SentiSense
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  sentworth:
+    name: Sentworth
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  sequenzy:
+    name: Sequenzy
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  servicepros_hub:
+    name: ServicePros Hub
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  shelvio:
+    name: Shelvio
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  shop-pay:
+    name: Shop Pay
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  shopback_mcp:
+    name: ShopBack
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  shopee:
+    name: Shopee
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  shopify:
+    name: Shopify
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  shopsbuilder:
+    name: ShopsBuilder
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  siftivo:
+    name: Siftivo
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  siteship:
+    name: 'SiteShip: Business Websites'
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  slack:
+    name: Slack
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  snipd:
+    name: Snipd
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  soclever:
+    name: soclever
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  solmarrow:
+    name: SolMarrow
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  sorted_travel:
+    name: Sorted Travel - Find Better Trips
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  sos_invoice:
+    name: SOS Invoice
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  source_verified_tax:
+    name: Source Verified Tax by ai2fin
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  sparkl_gg:
+    name: Sparkl.gg
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  speakapp:
+    name: SpeakApp
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  spill_singapore_deals:
+    name: 'Spill: Singapore Deals'
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  spotify:
+    name: Spotify
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  spreeflo:
+    name: Spreeflo
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  starbucks:
+    name: Starbucks
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  staythere:
+    name: StayThere
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  stayvisible:
+    name: StayVisible
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  stocklens:
+    name: StockLens
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  stripe:
+    name: Stripe
+    report_slug: stripe
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  stripe-link:
+    name: Link by Stripe
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  studocu:
+    name: Studocu
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  subo_the_survey_bot:
+    name: Subo the Survey Bot
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  super_ai:
+    name: Super AI
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  superhuman:
+    name: Superhuman Mail
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  swarm_by_foursquare:
+    name: Swarm by Foursquare
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  sweetgreen:
+    name: Sweetgreen
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  swiggy:
+    name: Swiggy
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  tabico:
+    name: Tabico
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  tai_ecosistema:
+    name: TAI - Ecosistema Inteligente
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  tailscale:
+    name: Tailscale
+    report_slug: tailscale
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  taim:
+    name: Taim
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  tella:
+    name: Tella
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  tern_visa:
+    name: Tern Australian Visa Info
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  tessie:
+    name: Tessie
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  testbunny:
+    name: TestBunny
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  testerswap:
+    name: TesterSwap
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  textforge:
+    name: TextForge
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  the_meal_plan_vault:
+    name: The Meal Plan Vault
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  the_prompting_company:
+    name: The Prompting Company
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  thetravelclub_ai:
+    name: TheTravelClub.ai
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  threads:
+    name: Threads
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  threads_messages:
+    name: Threads Messages
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  ticketmaster:
+    name: Ticketmaster
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  timeline_trips_places:
+    name: 'Timeline: Trips & Places'
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  tix_au:
+    name: TIX – theatre and live event ticket deals
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  todoist:
+    name: Todoist
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  total_parks:
+    name: Total Parks
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  tpc_benchmarks:
+    name: TPC Benchmarks
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  trainingdojo:
+    name: TrainingDojo
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  tripcom:
+    name: Trip.com
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  trustandwill:
+    name: Trust & Will
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  trvlrr:
+    name: Trvlrr
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  turkish_airlines:
+    name: Turkish Airlines
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  turo:
+    name: Turo
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  typeform:
+    name: Typeform
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  uber_courier:
+    name: Uber Courier
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  uber_eats:
+    name: Uber Eats
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  ucp:
+    name: UCP
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  vercel:
+    name: Vercel
+    report_slug: vercel
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  viator:
+    name: Viator
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  vidiq_mcp:
+    name: vidIQ
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  voder:
+    name: VODER
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  vritto:
+    name: Vritto
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  vurbalize:
+    name: Vurbalize
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  walmart:
+    name: Walmart
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  wander:
+    name: Wander
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  warp:
+    name: Warp
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  wavelength:
+    name: Wavelength
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  webcad:
+    name: WebCAD
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  wem_price_compare:
+    name: WEM Price Compare
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  wendy:
+    name: Wendy
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  wigoo:
+    name: Wigoo
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  within:
+    name: within
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  withings:
+    name: Withings
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  wix:
+    name: Wix
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  wondering:
+    name: Wondering
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  woopsocial:
+    name: WoopSocial
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  workouter:
+    name: Workouter
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  xero:
+    name: Xero
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  xevol:
+    name: Xevol
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  zapier:
+    name: Zapier
+    report_slug: zapier
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  zendesk:
+    name: Zendesk
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  zmanim_by_kavana:
+    name: Zmanim by Kavaná
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  zocdoc:
+    name: Zocdoc
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  zomato:
+    name: Zomato
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
+  zoom:
+    name: Zoom
+    report_slug: null
+    support:
+      muse:
+        type: connector
+        verified_at: '2026-12-26'
