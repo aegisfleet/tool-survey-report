@@ -212,3 +212,28 @@ Google公式ヘルプ・公式ブログ・Google Workspace Marketplaceで確認�
 `auth: unknown` / `tool_count: null` として推測値を入れない。
 Linear・Granola・monday.com など二次記事でのみ言及されるサービスは、
 一次情報で確認できてから登録する。
+
+### Claude分の登録（2026-12-26 初回）
+
+レポート収録済み22件のうち21件に `support.claude`（`type: connector`）と
+`capabilities` を登録し、ホーム画面の絞り込みピル（`🔌 Claude対応のみ`）も
+追加した。対象は公式ディレクトリ掲載のコネクタで、レポート未収録サービスと
+Claude Code用プラグインは含めていない。
+
+- 対象外（1件）: Tailscale（公式ディレクトリの掲載を確認できないため）。
+- 情報源と手動更新: 公開APIで一括取得できないため手動更新とする。
+  公式内容を確認できたのは GitHub、Salesforce、HyperFrames の3件。
+  それ以外の掲載有無・説明文の多くは非公式のディレクトリ転載一覧
+  （https://github.com/UsmanHaider15/claude-connectors-list ）を基にしており、
+  マージ前に各 `source` URLの公式確認が必要。
+- 権限区分（`access`）と認証・ツール数:
+  - 認証方式は全件 `auth: unknown`、ツール数は `tool_count: null`。
+  - 読み書き区分は、GitHub（`read_only`）、Asana・Canva・Figma・Linear・
+    Notion（非公式解説 https://claude-for.com/guides/claude-connectors 参照）、
+    ElevenLabs・Gamma・PostHog・Stripe・Vercel・Zapier・Salesforce・
+    HyperFrames（掲載説明文ベース）のみ設定。
+  - Ahrefs・Circleback・Cloudflare・Firecrawl・Granola・monday.com・
+    Snowflake は未設定（「権限範囲は要確認」と表示）。
+- 個別注記:
+  - HeyGen は「HyperFrames」コネクタとしての対応（HeyGen全体の機能ではない）。
+  - Salesforce は通常版コネクタを参照（別掲載の「Salesforce - Beta」とは区別）。
