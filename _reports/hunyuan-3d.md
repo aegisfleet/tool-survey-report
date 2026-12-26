@@ -44,6 +44,7 @@ relationships:
     - OpenLive3D
     - Tripo Studio
     - GNM
+    - NVIDIA SimReady Assets
 ---
 
 # **Hunyuan 3D 調査レポート**

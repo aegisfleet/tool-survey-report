@@ -54,6 +54,7 @@ relationships:
     - TensorFlow
     - UI-TARS Desktop
     - AMD TokenLab
+    - NVIDIA SimReady Assets
 ---
 
 # **Hugging Face 調査レポート**

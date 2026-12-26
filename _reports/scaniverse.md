@@ -41,6 +41,7 @@ relationships:
   related_tools:
     - Blender
     - Luma AI
+    - NVIDIA SimReady Assets
 ---
 
 # **Scaniverse 調査レポート**
