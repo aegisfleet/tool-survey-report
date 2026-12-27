@@ -189,6 +189,16 @@ HeyGen、Linear、monday.com、Notion、PostHog、Salesforce、Snowflake）
   安定性未検証のため、現時点では手動更新とする。非公開APIや
   認証済みセッションには依存しない。
 
+#### ChatGPT分の追加確認（2026-12-27）
+
+レポート収録済みで未登録だった11件を再確認し、公式プラグイン・アプリが確認できた10件に `support.chatgpt`（`type: app`）と `capabilities` を追加した。
+
+- 追加した10件:
+  - `read_only`: Money Forward ME（Apps in ChatGPT。公式リリース・ヘルプでデータ更新不可を明記）
+  - `read_write`: Asana、Cloudflare、ElevenLabs、Gamma、Vercel、Zapier（OpenAI公式プラグインページまたは各社公式ドキュメントで作成・更新・デプロイ等の操作を明記）
+  - `access` 未設定: Ahrefs、Circleback、Stripe（公式ページ上で読み書き境界の明記がないため省略）
+- 対象外（1件）: Tailscale（公式ChatGPTプラグイン・アプリの確認ができないため除外。サードパーティ製MCPサーバーは対象外）
+
 ### Gemini分の登録（2026-12-26 初回）
 
 Google公式ヘルプ・公式ブログ・Google Workspace Marketplaceで確認できた
