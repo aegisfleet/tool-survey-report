@@ -102,6 +102,16 @@ services:
           access: read_write
           tool_count: 153
           summary_ja: 被リンク・キーワード・検索順位・サイト監査などのSEOデータを取得できる。プロジェクトやキーワードリストの管理（作成・更新・削除）も可能。
+      chatgpt:
+        type: app
+        verified_at: '2026-12-27'
+        source: https://openai.com/business/plugins/ahrefs/
+        capabilities:
+          auth: unknown
+          summary: Analyze keywords, rankings, traffic trends, backlinks, competitor performance, and AI search visibility.
+          summary_ja: キーワード・検索順位・トラフィック推移・被リンク・競合比較・AI検索での言及状況をChatGPTから分析できる。
+          verified_at: '2026-12-27'
+          tool_count: null
       claude:
         type: connector
         verified_at: '2026-12-26'
@@ -218,6 +228,17 @@ services:
           access: read_write
           tool_count: null
           summary_ja: チームのプロジェクトとタスクを参照・作成・更新できる（Asana公式MCP経由）。
+      chatgpt:
+        type: app
+        verified_at: '2026-12-27'
+        source: https://openai.com/business/plugins/asana/
+        capabilities:
+          auth: unknown
+          summary: Pull project status, create projects and tasks, assign work, and update items in Asana.
+          summary_ja: Asanaのプロジェクト・ポートフォリオ状況の参照や、チャット内容からのプロジェクト・タスク作成、担当割り当て、更新ができる。
+          verified_at: '2026-12-27'
+          access: read_write
+          tool_count: null
       claude:
         type: connector
         verified_at: '2026-12-26'
@@ -496,6 +517,16 @@ services:
           access: read_write
           tool_count: 20
           summary_ja: 会議メモ・文字起こし・アクションアイテムを検索でき、会議やタグ、共有設定の更新もできる。
+      chatgpt:
+        type: app
+        verified_at: '2026-12-27'
+        source: https://openai.com/business/plugins/circleback/
+        capabilities:
+          auth: unknown
+          summary: Access Circleback meeting notes, transcripts, and action items in ChatGPT.
+          summary_ja: Circlebackの会議メモ・文字起こし・アクションアイテムをChatGPTから参照・活用できる。
+          verified_at: '2026-12-27'
+          tool_count: null
       claude:
         type: connector
         verified_at: '2026-12-26'
@@ -541,6 +572,17 @@ services:
           access: read_write
           tool_count: 4
           summary_ja: Cloudflareのドキュメント検索と、API経由のリソース参照・作成・更新・削除ができる。
+      chatgpt:
+        type: app
+        verified_at: '2026-12-27'
+        source: https://openai.com/business/plugins/cloudflare/
+        capabilities:
+          auth: unknown
+          summary: Search Cloudflare docs, discover API endpoints, and read, create, update, or delete account resources.
+          summary_ja: Cloudflareのドキュメント検索・APIエンドポイント探索に加え、アカウント内のリソース参照・作成・更新・削除ができる。
+          verified_at: '2026-12-27'
+          access: read_write
+          tool_count: null
       claude:
         type: connector
         verified_at: '2026-12-26'
@@ -777,6 +819,17 @@ services:
           access: read_write
           tool_count: 167
           summary_ja: ElevenLabsのエージェントとナレッジベースを操作できる（音声・会話AIの運用）。
+      chatgpt:
+        type: app
+        verified_at: '2026-12-27'
+        source: https://openai.com/ja-JP/business/plugins/elevenlabs/
+        capabilities:
+          auth: unknown
+          summary: Create and manage voice agents, review conversations, and manage knowledge and tools in ElevenLabs.
+          summary_ja: ElevenLabsの音声エージェントの作成・管理、会話ログの確認、ナレッジやツールの操作ができる。
+          verified_at: '2026-12-27'
+          access: read_write
+          tool_count: null
       claude:
         type: connector
         verified_at: '2026-12-26'
@@ -1054,6 +1107,17 @@ services:
           access: read_write
           tool_count: 24
           summary_ja: プレゼン・ドキュメントの作成・編集・書き出しと、コメントや閲覧分析の参照ができる。
+      chatgpt:
+        type: app
+        verified_at: '2026-12-27'
+        source: https://openai.com/business/plugins/gamma/
+        capabilities:
+          auth: unknown
+          summary: Create and edit Gamma presentations, documents, and social posts from ChatGPT.
+          summary_ja: ChatGPTの会話内容からGammaのプレゼン資料・ドキュメント・SNS投稿を作成・編集できる。
+          verified_at: '2026-12-27'
+          access: read_write
+          tool_count: null
       claude:
         type: connector
         verified_at: '2026-12-26'
@@ -2015,6 +2079,17 @@ services:
           tool_count: null
           summary_ja: 連携済みの銀行・カード・証券・電子マネー口座の残高や入出金、カテゴリ別の月次集計を読み取れる。送金や明細の編集、口座連携の変更はできない読み取り専用。
           access_override: read_only
+      chatgpt:
+        type: app
+        verified_at: '2026-12-27'
+        source: https://chatgpt.com/plugins/plugin_asdk_app_6a8589d5de448191be4fcb4a38610d05
+        capabilities:
+          auth: unknown
+          summary: View income, expenses, assets, and liabilities from Money Forward ME.
+          summary_ja: マネーフォワード MEの入出金・家計簿・資産・負債データを参照し、収支確認や固定費・資産推移の分析ができる（閲覧のみ・データ更新不可）。
+          verified_at: '2026-12-27'
+          access: read_only
+          tool_count: null
   motherduck:
     name: MotherDuck
     report_slug: null
@@ -2976,6 +3051,16 @@ services:
           access: read_write
           tool_count: null
           summary_ja: 自分の事業の決済・顧客・商品・請求などを参照・操作できる（Stripe公式MCP経由）。
+      chatgpt:
+        type: app
+        verified_at: '2026-12-27'
+        source: https://openai.com/business/plugins/stripe/
+        capabilities:
+          auth: unknown
+          summary: Analyze live revenue, customers, subscriptions, disputes, and refunds, and build Stripe payment integrations.
+          summary_ja: Stripeの売上・顧客・サブスクリプション・不審請求・返金データの分析や、決済連携の構築支援ができる。
+          verified_at: '2026-12-27'
+          tool_count: null
       claude:
         type: connector
         verified_at: '2026-12-26'
@@ -3303,6 +3388,17 @@ services:
           access: read_write
           tool_count: null
           summary_ja: プロジェクトとデプロイの確認、承認済みの変更や購入ができる。
+      chatgpt:
+        type: app
+        verified_at: '2026-12-27'
+        source: https://openai.com/business/plugins/vercel/
+        capabilities:
+          auth: unknown
+          summary: Search Vercel docs and deploy apps from ChatGPT.
+          summary_ja: Vercelのドキュメント検索やアプリのデプロイなどをChatGPTから行える。
+          verified_at: '2026-12-27'
+          access: read_write
+          tool_count: null
       claude:
         type: connector
         verified_at: '2026-12-26'
@@ -3506,6 +3602,17 @@ services:
           access: read_write
           tool_count: null
           summary_ja: Zapierで設定したアプリ横断のアクションを実行できる。コネクタのないアプリも対象にできる。
+      chatgpt:
+        type: app
+        verified_at: '2026-12-27'
+        source: https://docs.zapier.com/mcp/get-started/connect/chatgpt
+        capabilities:
+          auth: unknown
+          summary: Build Zaps with the Zapier plugin and run actions across connected apps via Zapier MCP.
+          summary_ja: ZapierプラグインでのZap作成に加え、上位プランではZapier MCP経由で連携アプリのアクション実行ができる。
+          verified_at: '2026-12-27'
+          access: read_write
+          tool_count: null
       claude:
         type: connector
         verified_at: '2026-12-26'
