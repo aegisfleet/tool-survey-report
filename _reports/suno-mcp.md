@@ -53,6 +53,7 @@ relationships:
     - ElevenLabs
     - ProducerAI
     - earshot
+    - gflow-cli
 ---
 
 # **Suno MCP 調査レポート**

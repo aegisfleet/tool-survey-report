@@ -41,6 +41,7 @@ relationships:
   related_tools:
     - ComfyUI
     - Stable Diffusion
+    - gflow-cli
 ---
 
 # **Open Generative AI 調査レポート**

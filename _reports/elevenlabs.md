@@ -56,6 +56,7 @@ relationships:
     - VibeVoice
     - ACE Music
     - earshot
+    - gflow-cli
 ---
 # **ElevenLabs 調査レポート**
 
