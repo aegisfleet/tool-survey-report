@@ -46,6 +46,7 @@ relationships:
     - Claude Code
     - Gemini API CLI
     - nanolize
+    - Agent Sprite Forge
 ---
 
 # **Antigravity CLI 調査レポート**
