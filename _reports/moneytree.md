@@ -43,6 +43,7 @@ relationships:
   related_tools:
     - タックスナップ
     - TOKIUM
+    - マネーフォワード ME
 ---
 
 # **Moneytree 調査レポート**
@@ -94,7 +95,7 @@ graph TD
     User([ユーザー]) -->|アプリ/Web| MT[Moneytree<br/>Cloud Safe基盤]
     MT -->|認証| Auth[Moneytree ID]
     MT -->|データ取得| Bank[(金融機関<br/>銀行/カード/証券)]
-    Bank -->|明細・残高データ| AI[AI自動分類・検出エンジン]
+    Bank -->|"明細・残高データ"| AI[AI自動分類・検出エンジン]
     AI -->|カテゴリ自動振分| MT
     User -->|レシート撮影| Receipt[レシート画像]
     Receipt -->|保存| Storage[(Cloud Storage)]
