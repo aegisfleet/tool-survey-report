@@ -47,6 +47,7 @@ relationships:
     - SmartHR
     - KING OF TIME
     - ジョブカン勤怠管理
+    - マネーフォワード ME
 ---
 # **マネーフォワード クラウド勤怠 調査レポート**
 
