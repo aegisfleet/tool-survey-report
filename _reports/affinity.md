@@ -46,6 +46,7 @@ relationships:
     - Figma
     - GIMP
     - Blender
+    - コミカライザー
 ---
 # **Affinity 調査レポート**
 

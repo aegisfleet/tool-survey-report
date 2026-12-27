@@ -45,6 +45,7 @@ relationships:
     - Canva
     - Figma
     - Apple Creator Studio
+    - コミカライザー
 ---
 # **GIMP 調査レポート**
 
@@ -125,7 +126,7 @@ graph TD
     subgraph Local Environment [ローカル環境]
         GIMPClient -->|画像処理| CoreEngine(コアエンジン / 画像処理モジュール)
         CoreEngine <-->|読み書き| LocalStorage[(ローカルファイル / 画像・設定)]
-        GIMPClient -->|機能拡張・自動化| PluginSystem(プラグインシステム)
+        GIMPClient -->|"機能拡張・自動化"| PluginSystem(プラグインシステム)
         PluginSystem <-->|スクリプト実行| Scripts(Python / Scheme スクリプト)
     end
 ```
