@@ -98,7 +98,7 @@ services:
         capabilities:
           auth: oauth
           summary: 'Ahrefs SEO insights: backlinks, keywords, rank tracking, audits'
-          verified_at: '2026-12-26'
+          verified_at: '2026-12-27'
           access: read_write
           tool_count: 153
           summary_ja: 被リンク・キーワード・検索順位・サイト監査などのSEOデータを取得できる。プロジェクトやキーワードリストの管理（作成・更新・削除）も可能。
@@ -214,7 +214,7 @@ services:
           auth: oauth
           summary: Asana holds a team's projects and tasks. Run /opt/hatch/bin/asana, which calls Asana's
             official MCP server with the account the user connects through Muse.
-          verified_at: '2026-12-26'
+          verified_at: '2026-12-27'
           access: read_write
           tool_count: null
           summary_ja: チームのプロジェクトとタスクを参照・作成・更新できる（Asana公式MCP経由）。
@@ -383,7 +383,7 @@ services:
           summary: /opt/hatch/bin/canva calls Canva's official MCP server at https://mcp.canva.com/mcp
             for designs, images, assets, exports, folders, comments, brand templates, brand kits and resizing.
             It connects through OAuth.
-          verified_at: '2026-12-26'
+          verified_at: '2026-12-27'
           access: read_write
           tool_count: 35
           summary_ja: デザインの作成・編集・書き出し、画像生成、フォルダやコメント、ブランドテンプレートの操作ができる。
@@ -492,7 +492,7 @@ services:
           auth: oauth
           summary: Search Circleback meeting notes, transcripts and action items, and update meetings,
             action items, tags and sharing with approval.
-          verified_at: '2026-12-26'
+          verified_at: '2026-12-27'
           access: read_write
           tool_count: 20
           summary_ja: 会議メモ・文字起こし・アクションアイテムを検索でき、会議やタグ、共有設定の更新もできる。
@@ -537,7 +537,7 @@ services:
         capabilities:
           auth: oauth
           summary: Search Cloudflare documentation and manage resources through the Cloudflare API.
-          verified_at: '2026-12-26'
+          verified_at: '2026-12-27'
           access: read_write
           tool_count: 4
           summary_ja: Cloudflareのドキュメント検索と、API経由のリソース参照・作成・更新・削除ができる。
@@ -773,7 +773,7 @@ services:
         capabilities:
           auth: oauth
           summary: Operate ElevenLabs agents and their knowledge base
-          verified_at: '2026-12-26'
+          verified_at: '2026-12-27'
           access: read_write
           tool_count: 167
           summary_ja: ElevenLabsのエージェントとナレッジベースを操作できる（音声・会話AIの運用）。
@@ -891,7 +891,7 @@ services:
           summary: /opt/hatch/bin/figma calls Figma's official MCP server for the connected account. Use
             it to read designs and design systems, download assets, and make the reviewed changes that
             list-tools returns.
-          verified_at: '2026-12-26'
+          verified_at: '2026-12-27'
           access: read_write
           tool_count: null
           summary_ja: デザインとデザインシステムの読み取り、アセットのダウンロード、レビュー済み範囲での変更ができる。
@@ -1050,7 +1050,7 @@ services:
           auth: oauth
           summary: Create, edit and export Gamma presentations, slide decks and documents, and read their
             comments and viewer analytics.
-          verified_at: '2026-12-26'
+          verified_at: '2026-12-27'
           access: read_write
           tool_count: 24
           summary_ja: プレゼン・ドキュメントの作成・編集・書き出しと、コメントや閲覧分析の参照ができる。
@@ -1127,7 +1127,7 @@ services:
           auth: github_app_oauth
           summary: /opt/hatch/bin/github calls GitHub's official MCP server for repositories on public
             GitHub. It does not support GitHub Enterprise Server or another MCP endpoint.
-          verified_at: '2026-12-26'
+          verified_at: '2026-12-27'
           access: read_write
           tool_count: null
           summary_ja: リポジトリ・Issue・PRの参照と操作ができる（GitHub公式MCP経由。GitHub Enterprise Serverは対象外）。
@@ -1325,7 +1325,7 @@ services:
           auth: oauth
           summary: Search, read and edit Granola meeting notes, summaries and folders, and read meeting
             transcripts.
-          verified_at: '2026-12-26'
+          verified_at: '2026-12-27'
           access: read_write
           tool_count: 19
           summary_ja: 会議メモ・要約・フォルダの検索・参照・編集と、文字起こしの参照ができる。
@@ -1722,7 +1722,7 @@ services:
           auth: oauth
           summary: Linear tracks software issues, projects and cycles. Run /opt/hatch/bin/linear, which
             calls Linear's official MCP server with the account the user connects through Muse.
-          verified_at: '2026-12-26'
+          verified_at: '2026-12-27'
           access: read_write
           tool_count: null
           summary_ja: Issue・プロジェクト・サイクルの参照と更新ができる（Linear公式MCP経由）。
@@ -2000,11 +2000,21 @@ services:
           tool_count: null
   moneyforward_me:
     name: Money Forward ME
-    report_slug: null
+    report_slug: moneyforward-me
     support:
       muse:
         type: connector
         verified_at: '2026-12-26'
+        capabilities:
+          auth: oauth
+          summary: 'Money Forward ME reads the bank, card, securities and e-money accounts the user links
+            in its app. Run /opt/hatch/bin/moneyforward-me <command>, add --help to any command for its
+            options, and read the JSON it returns for '
+          verified_at: '2026-12-27'
+          access: read_only
+          tool_count: null
+          summary_ja: 連携済みの銀行・カード・証券・電子マネー口座の残高や入出金、カテゴリ別の月次集計を読み取れる。送金や明細の編集、口座連携の変更はできない読み取り専用。
+          access_override: read_only
   motherduck:
     name: MotherDuck
     report_slug: null
@@ -2080,7 +2090,7 @@ services:
           auth: oauth
           summary: Notion holds the user's pages, notes and databases. Run /opt/hatch/bin/notion-cli,
             which calls Notion's hosted MCP server.
-          verified_at: '2026-12-26'
+          verified_at: '2026-12-27'
           access: read_write
           tool_count: null
           summary_ja: ページ・メモ・データベースの参照と編集ができる（Notion公式MCP経由）。
@@ -2629,7 +2639,7 @@ services:
           summary: Salesforce connects Muse to your org so you can ask questions and take action across
             your CRM data. Summarize open opportunities closing this quarter, review recent activity and
             key contacts for any account, or surface a
-          verified_at: '2026-12-26'
+          verified_at: '2026-12-27'
           access: read_write
           tool_count: 4
           summary_ja: CRMデータへの質問と、レコードの参照・更新などのアクションができる。
@@ -2962,7 +2972,7 @@ services:
           summary: Stripe runs payments for the user's own business. Run /opt/hatch/bin/stripe, which
             reaches Stripe's official MCP service. Paying a merchant as a shopper is the separate Link
             by Stripe connector.
-          verified_at: '2026-12-26'
+          verified_at: '2026-12-27'
           access: read_write
           tool_count: null
           summary_ja: 自分の事業の決済・顧客・商品・請求などを参照・操作できる（Stripe公式MCP経由）。
@@ -3062,7 +3072,7 @@ services:
           summary: Muse has a built-in Tailscale client that joins this VM to the user's private network,
             their tailnet, requesting the device name muse. Run /opt/hatch/bin/tailscale, which is not
             the upstream CLI, and never install the up
-          verified_at: '2026-12-26'
+          verified_at: '2026-12-27'
           access: read_write
           tool_count: 3
           summary_ja: このVMを自分のtailnetに参加させ、接続中のデバイスを確認できる。参加・離脱には承認が必要。
@@ -3289,7 +3299,7 @@ services:
           auth: oauth
           summary: Use /opt/hatch/bin/vercel to inspect Vercel projects and deployments and make approved
             changes and purchases.
-          verified_at: '2026-12-26'
+          verified_at: '2026-12-27'
           access: read_write
           tool_count: null
           summary_ja: プロジェクトとデプロイの確認、承認済みの変更や購入ができる。
@@ -3492,7 +3502,7 @@ services:
           summary: /opt/hatch/bin/zapier calls Zapier's official MCP server in agentic mode. One connection
             reaches the actions the user set up across their Zapier apps, so it can cover an app that
             has no connector of its own.
-          verified_at: '2026-12-26'
+          verified_at: '2026-12-27'
           access: read_write
           tool_count: null
           summary_ja: Zapierで設定したアプリ横断のアクションを実行できる。コネクタのないアプリも対象にできる。
