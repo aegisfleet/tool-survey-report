@@ -49,6 +49,7 @@ relationships:
     - Cline
     - OpenAI Codex CLI
     - Grok-Wiki
+    - Agent Sprite Forge
 ---
 
 # **Grok CLI 調査レポート**
