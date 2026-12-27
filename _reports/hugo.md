@@ -43,6 +43,9 @@ links:
   github: https://github.com/gohugoio/hugo
   deepwiki: https://deepwiki.com/gohugoio/hugo
   documentation: https://gohugo.io/documentation/
+videos:
+  youtube: https://youtu.be/uXREr7XfaNw
+  youtube_shorts: https://youtu.be/T97UX5078bY
 relationships:
   related_tools:
     - Astro
