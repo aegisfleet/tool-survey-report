@@ -43,6 +43,7 @@ evaluation:
 relationships:
   related_tools:
     - Stable Diffusion
+    - コミカライザー
 links:
   github: https://github.com/potechitakusan/MangaAgentsStudio-A
 ---
