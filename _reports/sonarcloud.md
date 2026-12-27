@@ -47,6 +47,7 @@ relationships:
   related_tools:
     - SonarQube
     - Snyk Code
+    - JaCoCo
 ---
 
 # **SonarQube Cloud 調査レポート**
