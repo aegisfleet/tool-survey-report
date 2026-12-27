@@ -51,6 +51,7 @@ relationships:
     - Microsoft 365 Copilot
     - Speaker Deck
     - Presenton
+    - MiriCanvas
 ---
 # **Gamma 調査レポート**
 
