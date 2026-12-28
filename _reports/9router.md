@@ -44,6 +44,7 @@ relationships:
     - FreeLLMAPI
     - Free Claude Code
     - OmniRoute
+    - magpie
 ---
 # **9router 調査レポート**
 
