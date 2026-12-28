@@ -45,6 +45,9 @@ evaluation:
   summary: AIによる2Dゲーム素材生成の最大の課題であるフレーム間の崩れ・サイズ不統一を決定論的Pythonツールで解決する意欲的なOSSスキル集。実機検証や手動QAの余地は残るが、APIキー不要で導入できる点は大きな強み。
 links:
   github: https://github.com/0x0funky/agent-sprite-forge
+videos:
+  youtube: https://youtu.be/us5VvKgTacE
+  youtube_shorts: https://youtu.be/GwNBYC7nHqE
 relationships:
   related_tools:
     - Claude Code
