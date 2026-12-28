@@ -45,6 +45,7 @@ links:
 relationships:
   related_tools:
     - Square
+    - メルカリ
 ---
 
 # **STORES 調査レポート**
