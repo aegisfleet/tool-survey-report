@@ -54,6 +54,7 @@ relationships:
     - Namecheap
     - Let's Encrypt
     - Pangolin
+    - Portkey
 ---
 
 # **Cloudflare 調査レポート**
