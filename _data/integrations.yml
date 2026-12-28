@@ -1971,6 +1971,17 @@ services:
           access: read_write
           tool_count: 16
           summary_ja: メルカリの商品検索や自分の出品・購入・取引状況の確認に加え、出品下書きの作成・公開、出品内容や価格の編集、停止・再開ができる。購入手続きを行う操作は含まれていない。
+      chatgpt:
+        type: app
+        verified_at: '2026-12-28'
+        source: https://about.mercari.com/press/news/articles/20260623chatgpt/
+        capabilities:
+          auth: unknown
+          summary: Search Mercari listings and create listing drafts from ChatGPT.
+          summary_ja: ChatGPTの会話から「@メルカリ」で商品検索（多言語対応）と出品下書きの作成（タイトル・カテゴリー・商品説明の自動生成）ができる。
+          verified_at: '2026-12-28'
+          access: read_write
+          tool_count: null
   mercury:
     name: Mercury
     report_slug: null
