@@ -239,6 +239,17 @@ services:
           verified_at: '2026-12-27'
           access: read_write
           tool_count: null
+      gemini:
+        type: app
+        verified_at: '2026-12-28'
+        source: https://workspace.google.com/marketplace/app/asana_connector/991974521385
+        capabilities:
+          auth: unknown
+          summary: Access Asana in Gemini to turn emails into tasks, create projects from docs, and add comments.
+          summary_ja: Google提供のAsana Connector経由でGeminiからAsanaを操作でき、メールからのタスク作成・ドキュメントからのプロジェクト作成・コメント追加に対応。
+          verified_at: '2026-12-28'
+          access: read_write
+          tool_count: null
       claude:
         type: connector
         verified_at: '2026-12-26'
@@ -418,6 +429,16 @@ services:
           summary_ja: デザイン・動画・画像の生成と編集、リサイズ、ブランド管理ができる。
           verified_at: '2026-12-26'
           access: read_write
+          tool_count: null
+      gemini:
+        type: app
+        verified_at: '2026-12-28'
+        source: https://www.canva.com/ja_jp/help/connect-gemini-to-canva/
+        capabilities:
+          auth: unknown
+          summary: Connect Canva to Gemini as a connected app via MCP.
+          summary_ja: Geminiの連携されたアプリ（Connected Apps / MCP連携）としてCanvaアカウントを接続し、デザイン作成・活用ができる。
+          verified_at: '2026-12-28'
           tool_count: null
       claude:
         type: connector
@@ -1404,6 +1425,16 @@ services:
           verified_at: '2026-12-26'
           access: read_only
           tool_count: null
+      gemini:
+        type: app
+        verified_at: '2026-12-28'
+        source: https://blog.google/innovation-and-ai/products/gemini-app/new-connected-apps-services-gemini-august-2026/
+        capabilities:
+          auth: unknown
+          summary: Summarize meetings using Granola as a connected app in Gemini.
+          summary_ja: Geminiの連携されたアプリ（Connected Apps）としてGranolaを接続し、会議内容の要約・参照ができる。
+          verified_at: '2026-12-28'
+          tool_count: null
       claude:
         type: connector
         verified_at: '2026-12-26'
@@ -1801,6 +1832,16 @@ services:
           verified_at: '2026-12-26'
           access: read_write
           tool_count: null
+      gemini:
+        type: app
+        verified_at: '2026-12-28'
+        source: https://blog.google/innovation-and-ai/products/gemini-app/new-connected-apps-gemini/
+        capabilities:
+          auth: unknown
+          summary: Connect Linear to Gemini as a connected app to manage projects and workflows.
+          summary_ja: Geminiの連携されたアプリ（Connected Apps）としてLinearを接続できる（別途Workspace MarketplaceのLinear IntegrationはGoogle Sheetsのみ対応）。
+          verified_at: '2026-12-28'
+          tool_count: null
       claude:
         type: connector
         verified_at: '2026-12-26'
@@ -2070,6 +2111,16 @@ services:
           summary_ja: プロジェクト・タスク・CRMレコードの参照と管理ができる。
           verified_at: '2026-12-26'
           access: read_write
+          tool_count: null
+      gemini:
+        type: app
+        verified_at: '2026-12-28'
+        source: https://blog.google/innovation-and-ai/products/gemini-app/new-connected-apps-gemini/
+        capabilities:
+          auth: unknown
+          summary: Connect monday.com to Gemini as a connected app to manage projects and workflows.
+          summary_ja: Geminiの連携されたアプリ（Connected Apps）としてmonday.comを接続し、プロジェクトやワークフロー管理に活用できる。
+          verified_at: '2026-12-28'
           tool_count: null
       claude:
         type: connector
@@ -3179,6 +3230,16 @@ services:
           access: read_write
           tool_count: 3
           summary_ja: このVMを自分のtailnetに参加させ、接続中のデバイスを確認できる。参加・離脱には承認が必要。
+      grok:
+        type: connector
+        verified_at: '2026-12-28'
+        source: https://tailscale.com/blog/oauth-apps-ga
+        capabilities:
+          auth: oauth
+          summary: Connect Grok Bot to private MCP servers on a tailnet via the Tailscale plugin.
+          summary_ja: Grok Bot（デスクトップ版）の公式Tailscaleプラグイン経由で、OAuthアプリとしてtailnet上のプライベートMCPサーバーに接続できる（grok.com/connectorsとは別枠）。
+          verified_at: '2026-12-28'
+          tool_count: null
   taim:
     name: Taim
     report_slug: null
@@ -3639,6 +3700,17 @@ services:
           auth: unknown
           summary_ja: Zapier経由で多数のアプリの操作を実行し、自動化を作成できる。
           verified_at: '2026-12-26'
+          access: read_write
+          tool_count: null
+      grok:
+        type: connector
+        verified_at: '2026-12-28'
+        source: https://zapier.com/apps/ai-tools/grok-bot
+        capabilities:
+          auth: unknown
+          summary: Search, create, update, and send across 10,000+ apps using Zapier MCP in Grok Bot and Grok chat.
+          summary_ja: Grok BotのZapierプラグイン（およびgrok.comのPlugins）経由で、Zapier MCPを通じて10,000以上のアプリに対する検索・作成・更新・送信などの操作を実行できる。
+          verified_at: '2026-12-28'
           access: read_write
           tool_count: null
   zendesk:
