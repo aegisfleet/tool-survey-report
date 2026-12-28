@@ -53,6 +53,7 @@ relationships:
     - Kong AI Gateway
     - 9router
     - FreeLLMAPI
+    - magpie
 ---
 
 # **OmniRoute 調査レポート**
