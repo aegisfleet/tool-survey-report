@@ -55,6 +55,7 @@ relationships:
     - Presenton
     - Gamma
     - Slidev
+    - Google Vids
 ---
 
 # **Google Slides API 調査レポート**
