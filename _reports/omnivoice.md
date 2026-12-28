@@ -48,6 +48,7 @@ links:
 relationships:
   related_tools:
     - Irodori-TTS
+    - Fish Audio
 ---
 
 # **OmniVoice 調査レポート**

@@ -48,6 +48,7 @@ relationships:
     - VoxCPM
     - Notely Voice
     - OpenAI Whisper
+    - Fish Audio
 ---
 
 # **VibeVoice 調査レポート**
