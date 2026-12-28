@@ -6,7 +6,7 @@ category: CDN/セキュリティ
 developer: Cloudflare, Inc.
 official_site: https://www.cloudflare.com/
 date: '2026-02-04'
-last_updated: '2026-09-21'
+last_updated: '2026-12-28'
 tags:
   - クラウド
   - セキュリティ
@@ -22,7 +22,7 @@ quick_summary:
     - Webサイト運営者
     - 開発者
     - 企業のIT担当者
-  latest_highlight: 2026年9月にUnified Routingの一般提供やBrowser Runのインスペクト機能などを追加
+  latest_highlight: 2026年12月にAutonomous WAF（クローズドベータ）やGlobal Rate Limitingを発表、WorkersのネイティブgRPC対応やObservabilityの高速化も実現
   update_frequency: 高
 evaluation:
   score: 82
@@ -86,42 +86,76 @@ relationships:
   * **エッジコンピューティング**: Cloudflare Workersを利用して、サーバーを管理せずにアプリケーションロジックをエッジで実行する。
   * **Zero Trustアクセス**: Cloudflare Zero Trustにより、社内リソースへのアクセスをIDベースで制御する。
 
+### **2.1 代表的な利用フロー**
+
+```mermaid
+swimlane-beta TB
+  subgraph User["利用者 (ブラウザ・APIクライアント)"]
+    A["Webサイト・APIへリクエスト送信"]
+    F["高速・安全なレスポンスを受信"]
+  end
+  subgraph Edge["Cloudflareエッジ (CDN・WAF)"]
+    B["Anycast DNSで最寄りデータセンターへ誘導"]
+    C["DDoS防御・WAF・グローバルレート制限を適用"]
+  end
+  subgraph Compute["Workers / AI / Containers"]
+    D["エッジロジック・gRPC・AI推論を実行"]
+  end
+  subgraph Backend["オリジンサーバー・R2 / D1"]
+    E["キャッシュ未ヒット時にデータ取得・応答返却"]
+  end
+  A --> B
+  B --> C
+  C -->|"動的処理・API要求"| D
+  C -->|"静的キャッシュ未ヒット"| E
+  D -->|"DB/ストレージ参照"| E
+  E --> D
+  D -->|"応答・Observability記録"| F
+  C -->|"キャッシュヒット"| F
+```
+
 ## **3. 主要機能**
 
-* **CDN (Content Delivery Network)**: 世界330都市以上に展開するエッジネットワークでコンテンツをキャッシュし、配信を高速化。
-* **WAF (Web Application Firewall)**: OWASP Top 10などの脅威からアプリケーションを保護。マネージドルールセットで容易に導入可能。
+* **CDN (Content Delivery Network)**: 世界340以上のデータセンターに展開するエッジネットワークでコンテンツをキャッシュし、配信を高速化。
+* **WAF (Web Application Firewall)**: OWASP Top 10などの脅威からアプリケーションを保護。マネージドルールセットに加え、AIエージェントの多段階攻撃を検知する**Autonomous WAF**（クローズドベータ）や**Global Rate Limiting**（早期アクセス）も提供。
 * **DDoS防御**: L3/L4/L7のあらゆるレイヤーでのDDoS攻撃を自動検知・緩和。容量無制限の保護を提供。
-* **Cloudflare Workers**: 高速な起動時間を持つサーバーレス実行環境。JavaScript, Rust, Pythonなどで記述可能。
+* **Cloudflare Workers**: 高速な起動時間を持つサーバーレス実行環境。JavaScript, Rust, Pythonなどで記述でき、全4種メソッド（双方向ストリーミング含む）の**ネイティブgRPC API**やHyperdrive経由のPostgreSQL/MySQL接続に対応。
+* **Cloudflare Containers**: サーバーレスで稼働し、アイドル時はゼロスケール（課金停止）するコンテナ実行基盤。Workersエコシステムと密接に統合。
 * **Cloudflare R2**: エグレス料金（データ転送料）が無料のS3互換オブジェクトストレージ。
 * **Cloudflare Access (Zero Trust)**: VPN不要で社内アプリやSaaSへのセキュアなアクセスを提供。
 * **Browser Run**: ブラウザセッションを記録し、ログやネットワークリクエスト、DOMのインスペクトが可能。
-* **Workers AI**: Cloudflareのグローバルネットワーク上でサーバーレスにAIモデル（Llama, Stable Diffusion等）を実行・推論。
+* **Workers AI**: Cloudflareのグローバルネットワーク上でサーバーレスにAIモデル（Llama, DeepSeek, Stable Diffusion等）を実行・推論。
+* **Cloudflare Observability**: ログ・トレースの高速取り込み（遅延中央値12秒）および高速クエリ分析を提供。
 
 ## **4. 動作原理・システム構成**
 
 * **アーキテクチャ**: グローバルに分散したエッジネットワーク（クラウド完結型SaaS）
 * **主要コンポーネントとデータフロー**:
   * ユーザーのアクセスは最寄りのCloudflareエッジサーバーにルーティングされる（Anycast DNSを使用）。
-  * エッジサーバー内で、DDoS保護、WAF、CDNキャッシュの処理が実行される。
-  * Cloudflare Workersがエッジで実行され、データベース(HyperdriveやD1など)や外部APIと通信し、動的コンテンツを生成する。
+  * エッジサーバー内で、DDoS保護、WAF（Autonomous WAF・Global Rate Limitingを含む）、CDNキャッシュの処理が実行される。
+  * Cloudflare WorkersがエッジでHTTP/gRPCリクエストを実行し、Cloudflare Containers、データベース（HyperdriveやD1など）、外部APIと通信して動的コンテンツを生成する。
+  * 各エッジ処理のログ・トレースはCloudflare Observabilityへ非同期で収集され、低遅延でクエリ可能になる。
 * **特筆すべき要素技術**:
   * **V8 Isolates**: Workersの実行環境として使用され、コールドスタートゼロの高速なサーバーレス実行を実現。
   * **Anycast**: 世界中のデータセンターで同じIPアドレスを共有し、最寄りのサーバーへの高速ルーティングを提供。
+  * **階層型非同期レプリケーション**: Global Rate Limitingで340以上のデータセンター間のカウンターを性能劣化なしに同期。
 
 ```mermaid
 graph TD
-    User([ユーザー]) -->|Anycast Routing| Edge[Cloudflare Edge Network]
+    User(["ユーザー・APIクライアント"]) -->|"Anycastルーティング"| Edge_Network
 
-    subgraph Edge[Cloudflare Edge Network]
-        DNS[Anycast DNS] --> DDoS[DDoS Protection]
-        DDoS --> WAF[Web Application Firewall]
-        WAF --> CDN[CDN Cache / R2]
-        WAF --> Workers[Cloudflare Workers / AI]
+    subgraph Edge_Network["Cloudflare グローバルエッジネットワーク (340+データセンター)"]
+        DNS["Anycast DNS"] --> DDoS["DDoS防御"]
+        DDoS --> WAF["WAF・Autonomous WAF・グローバルレート制限"]
+        WAF --> CDN["CDNキャッシュ / R2"]
+        WAF --> Workers["Cloudflare Workers (HTTP / gRPC) / AI"]
+        Workers --> Containers["Cloudflare Containers (ゼロスケール)"]
     end
 
-    CDN -.-> Origin[オリジンサーバー]
+    CDN -.-> Origin["オリジンサーバー"]
     Workers -.-> Origin
-    Workers -.-> DB[(D1 / Hyperdrive)]
+    Workers -.-> DB[("D1 / Hyperdrive")]
+    Workers -.-> Obs["Cloudflare Observability (ログ・トレース)"]
 ```
 
 ## **5. 開始手順・セットアップ**
@@ -158,11 +192,13 @@ graph TD
 | プラン名 | 料金 | 主な特徴 |
 |---------|------|---------|
 | **Free** | 無料 | 個人・趣味向け。DDoS防御、CDN、SSL、Workers (10万リクエスト/日)。 |
-| **Pro** | $20/月 | プロフェッショナル向け。WAF、画像最適化、キャッシュ分析の強化。 |
-| **Business** | $200/月 | 中小企業向け。100% SLA、24時間チャットサポート、カスタムWAFルール。 |
-| **Enterprise** | 要問い合わせ | 大規模組織向け。高度なセキュリティ、専任サポート、ログ保持期間延長。 |
+| **Pro** | $20/月（年払）/ $25/月（月払） | プロフェッショナル向け。WAF、画像最適化、キャッシュ分析の強化。 |
+| **Business** | $200/月（年払）/ $250/月（月払） | 中小企業向け。100%稼働SLA、PCI DSS 4.0準拠、優先サポート、カスタムWAFルール。 |
+| **Enterprise** | 要問い合わせ | 大規模組織向け。高度なセキュリティ、専任サポート、ログ保持期間延長、Autonomous WAFクローズドベータ等。 |
 
-* **課金体系**: プランはドメインごとの月額固定。Workers, R2, Imagesなどは使用量に応じた従量課金。
+* **課金体系**: プランはドメイン（ゾーン）ごとの月額固定（年払いで約20%割引）。Workers、Containers、R2、Workers AI、Imagesなどは使用量に応じた従量課金。
+  * **Workers Paid / Cloudflare Containers**: 基本料金 $5/月（Containersの月間無料枠：375 vCPU分、25 GiB時間、200 GBディスク時間を含む）。超過分は稼働時のみ課金（アクティブCPU $0.000020/vCPU秒、メモリ $0.0000025/GiB秒、ディスク $0.00000007/GB秒）。エグレスは北米・欧州 $0.025/GB（1 TB/月まで無料）等。
+  * **Workers AI**: 1日10,000 Neuronsまで無料、超過分は $0.011 / 1,000 Neurons。
 * **無料トライアル**: Enterpriseプラン以外はトライアルなし（Freeプランで十分試用可能）。
 
 ## **9. 導入実績・事例**
@@ -207,7 +243,7 @@ graph TD
 
 * **認証**: ダッシュボードへの2要素認証(2FA)、SSO(Enterprise)。Access機能によるアプリへの認証統合。
 * **データ管理**: Data Localization Suiteにより、データの保存・処理地域を制御可能（GDPR対応等）。
-* **準拠規格**: PCI DSS Level 1, SOC 2 Type II, ISO 27001, GDPR, FedRAMP Moderateなど多数取得。
+* **準拠規格・先進的セキュリティ**: PCI DSS Level 1（Business以上でPCI DSS 4.0対応）, SOC 2 Type II, ISO 27001, GDPR, FedRAMP Moderateなど多数取得。耐量子暗号への移行支援（「Project Quantum Leap」）やAIエージェント攻撃に対抗するAutonomous WAFなども推進。
 
 ## **13. 操作性 (UI/UX) と学習コスト**
 
@@ -241,6 +277,15 @@ graph TD
 
 ## **16. 直近半年のアップデート情報**
 
+* **2026-12-22**: AIエージェントによる多段階攻撃を時系列の振る舞いパターンで検知し、カスタムWAFルールを推奨する「Autonomous WAF」をEnterprise向けクローズドベータとして発表
+* **2026-12-21**: 世界340以上のデータセンター間でカウンターを非同期同期し、APIキーやセッショントークン単位の制限を実現する「Global Rate Limiting」を早期アクセスで提供開始
+* **2026-12-18**: Node.jsのDoS・メモリ破損脆弱性（CVE-2026-143945）に対するCloudflare Managed Rulesetの緊急WAFルールを公開
+* **2026-12-11**: Microsoft IISのRCE脆弱性（CVE-2026-105519）向けの緊急WAF保護ルールを追加
+* **2026-12**: Cloudflare Workersで全4種メソッド（双方向フルデュプレックスストリーミング含む）のネイティブgRPC APIに対応
+* **2026-12**: Cloudflare Observabilityの性能を大幅改善（p99クエリ最大2.1倍高速化、タイムアウト80%削減、ゾーンフィルタ付きトレースクエリ最大13.5倍高速化、取り込み遅延中央値12秒）
+* **2026-11**: Cloudflare Tunnel（`cloudflared` v2026.11.0）でAccess保護を強化するURL正規化機能を拡張、Flagship用公式Rust SDK（`cloudflare-flagship`）を公開、Stream MP4ダウンロード生成を最大40%高速化
+* **2026-10**: Brotli・Next.js画像最適化エンドポイント関連（CVE-2026-111497）およびPHP脆弱性向けの緊急WAFルールを展開
+* **2026-09-28〜2026-10-02**: 創業16周年の「Birthday Week 2026」にて、`cf` CLI・Forge・EmDash・Vinext 1.0などのOSSツールやエージェント向けインターネット基盤、耐量子暗号対応など計46件を発表
 * **2026-09-18**: Browser Run Session Recordingsにてログ、ネットワークリクエスト、DOMのインスペクト機能が追加
 * **2026-09-18**: Cloudflare WANおよびMagic TransitにてUnified Routingの一般提供（GA）を開始
 * **2026-09-17**: Workers AIにて同期推論リクエスト時の rejectIfBusy オプションを追加
@@ -248,7 +293,7 @@ graph TD
 * **2026-09-16**: Python WorkersからHyperdriveを経由したPostgreSQL/MySQLへの接続をサポート
 * **2026-09-15**: Workflowsインスタンスイベントのストリーミングサブスクライブ機能を追加
 
-(出典: [Cloudflare Release Notes](https://developers.cloudflare.com/release-notes/))
+(出典: [Cloudflare Changelog](https://developers.cloudflare.com/changelog/) / [Cloudflare Blog](https://blog.cloudflare.com/))
 
 ## **17. 類似ツールとの比較**
 
@@ -256,11 +301,11 @@ graph TD
 
 | 機能カテゴリ | 機能項目 | Cloudflare | Vercel | Google Cloud |
 |:---:|:---|:---:|:---:|:---:|
-| **配信性能** | CDN/キャッシュ | ◎<br><small>グローバル規模・強力</small> | ◎<br><small>Fluid Compute等</small> | ◯<br><small>Cloud CDN</small> |
-| **セキュリティ** | WAF/DDoS | ◎<br><small>強力・低価格</small> | △<br><small>基本機能</small> | ◎<br><small>Cloud Armor等</small> |
-| **開発機能** | エッジ/AI処理 | ◎<br><small>Workers/Workers AI</small> | ◎<br><small>AI SDK, v0等</small> | ◎<br><small>Gemini 3.5/Vertex AI</small> |
+| **配信性能** | CDN/キャッシュ | ◎<br><small>グローバル規模 (340+データセンター)</small> | ◎<br><small>Fluid Compute等</small> | ◯<br><small>Cloud CDN</small> |
+| **セキュリティ** | WAF/DDoS | ◎<br><small>強力・低価格 (Autonomous WAF等)</small> | △<br><small>基本機能</small> | ◎<br><small>Cloud Armor等</small> |
+| **開発機能** | エッジ/AI処理 | ◎<br><small>Workers (gRPC対応)/Workers AI</small> | ◎<br><small>AI SDK, v0等</small> | ◎<br><small>Gemini 3.5/Vertex AI</small> |
 | **コスト** | 無料プラン/安さ | ◎<br><small>圧倒的(転送量無料等)</small> | ◯<br><small>無料枠あり</small> | △<br><small>基本従量課金</small> |
-| **環境** | コンテナ/K8s | ×<br><small>非対応</small> | ×<br><small>SaaSのみ</small> | ◎<br><small>GKE (本家)</small> |
+| **環境** | コンテナ/K8s | ◯<br><small>Cloudflare Containers (サーバーレス)</small> | ×<br><small>SaaSのみ</small> | ◎<br><small>GKE (本家)</small> |
 
 ### **17.2 詳細比較**
 
