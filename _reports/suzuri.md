@@ -41,6 +41,7 @@ links:
 relationships:
   related_tools:
     - STORES
+    - メルカリ
 ---
 # **SUZURI 調査レポート**
 
