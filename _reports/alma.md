@@ -44,6 +44,9 @@ evaluation:
   summary: 複数コーディングエージェントの統合管理と自前エージェントハーネスをネイティブUI・E2E暗号化モバイル連携で実現する先進的OSSツール。
 links:
   github: https://github.com/yetone/alma
+videos:
+  youtube: https://youtu.be/C-84dhBWZwA
+  youtube_shorts: https://youtu.be/SgmThCSZFfc
 relationships:
   related_tools:
     - Pi
