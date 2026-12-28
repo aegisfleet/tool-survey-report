@@ -54,6 +54,7 @@ relationships:
     - n8n
     - Microsoft Power Automate
     - Microsoft Copilot Studio
+    - Google Vids
 ---
 
 # **Google Workspace Studio 調査レポート**

@@ -48,6 +48,7 @@ relationships:
   related_tools:
     - ElevenLabs
     - Dreamina
+    - Google Vids
 ---
 
 # **HeyGen 調査レポート**
