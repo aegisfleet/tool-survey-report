@@ -42,6 +42,9 @@ evaluation:
   summary: 非常に多機能で強力な統合プラットフォームだが、近年のサービス安定性と設定の複雑さには注意が必要
 links:
   documentation: https://developers.cloudflare.com/
+videos:
+  youtube: https://youtu.be/RxbX2ym3yeo
+  youtube_shorts: https://youtu.be/VMluCufkg3U
 relationships:
   children:
     - Cloudflare Workers
