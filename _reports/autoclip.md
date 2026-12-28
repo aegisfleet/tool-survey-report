@@ -44,6 +44,7 @@ links:
   github: https://github.com/zhouxiaoka/autoclip
 relationships:
   related_tools:
+    - OpenShorts
     - video-use
     - OpenCut
     - OBS Studio
