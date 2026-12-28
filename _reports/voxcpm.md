@@ -50,6 +50,7 @@ relationships:
     - VibeVoice
     - Irodori-TTS
     - ElevenLabs
+    - Fish Audio
 ---
 # **VoxCPM 調査レポート**
 
