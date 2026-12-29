@@ -1,57 +1,57 @@
 ---
-title: "Horizon 調査レポート"
-tool_name: "Horizon"
-tool_reading: "ホライゾン"
-category: "特定用途AIアシスタント"
-developer: "Thysrael (OSSコミュニティ)"
-official_site: "https://thysrael.github.io/Horizon/"
-date: "2026-12-30"
-last_updated: "2026-12-30"
+title: Horizon 調査レポート
+tool_name: Horizon
+tool_reading: ホライゾン
+category: 特定用途AIアシスタント
+developer: Thysrael (OSSコミュニティ)
+official_site: https://thysrael.github.io/Horizon/
+date: '2026-12-30'
+last_updated: '2026-12-30'
 tags:
-  - "AI"
-  - "オープンソース"
-  - "大規模言語モデル"
-  - "自動化"
-  - "Python"
-  - "MCP"
-description: "RSS・Hacker News・Reddit・Bluesky・X・GitHubなど11種の情報源を自動収集し、カスタムプロファイルとLLMによる採点・重複排除・背景補完を経て多言語の日次ブリーフィングを生成するオープンソースのAIニュースレーダー。"
+  - AI
+  - オープンソース
+  - 大規模言語モデル
+  - 自動化
+  - Python
+  - MCP
+description: RSS・Hacker News・Reddit・Bluesky・X・GitHubなど11種の情報源を自動収集し、カスタムプロファイルとLLMによる採点・重複排除・背景補完を経て多言語の日次ブリーフィングを生成するオープンソースのAIニュースレーダー。
 quick_summary:
   has_free_plan: true
   is_oss: true
-  starting_price: "無料（LLM API利用料は別途）"
+  starting_price: 無料（LLM API利用料は別途）
   target_users:
-    - "開発者"
-    - "技術リサーチャー"
-    - "個人利用者"
-  latest_highlight: "2026年12月28日にv2.1.0をリリースし、Bluesky・GitHub Trending・OpenBBフィリング連携、WeCom配信、アラビア語/フランス語対応を追加"
-  update_frequency: "高"
+    - 開発者
+    - 技術リサーチャー
+    - 個人利用者
+  latest_highlight: 2026年12月28日にv2.1.0をリリースし、Bluesky・GitHub Trending・OpenBBフィリング連携、WeCom配信、アラビア語/フランス語対応を追加
+  update_frequency: 高
 evaluation:
   score: 82
   base_score: 70
   plus_points:
     - point: 8
-      reason: "11種の情報源、Processing Profilesによる種別ごとの採点・出力制御、クロスソース重複排除、過去記事BM25検索、MCPサーバーなど機能が極めて充実"
+      reason: 11種の情報源、Processing Profilesによる種別ごとの採点・出力制御、クロスソース重複排除、過去記事BM25検索、MCPサーバーなど機能が極めて充実
     - point: 4
-      reason: "MITライセンスのOSSとして無料でセルフホストでき、GitHub Actionsでのサーバーレス自動運用にも対応"
+      reason: MITライセンスのOSSとして無料でセルフホストでき、GitHub Actionsでのサーバーレス自動運用にも対応
     - point: 5
-      reason: "2026年2月公開から約10ヶ月でGitHub 23,700スター超・Trending週間1位を獲得し、v2.1.0まで極めて活発に更新"
+      reason: 2026年2月公開から約10ヶ月でGitHub 23,700スター超・Trending週間1位を獲得し、v2.1.0まで極めて活発に更新
     - point: 3
-      reason: "OpenAI・Anthropic・Gemini・Ollama・ChatGPT OAuth・LiteLLMなど多様なLLMプロバイダとフォールバックに対応"
+      reason: OpenAI・Anthropic・Gemini・Ollama・ChatGPT OAuth・LiteLLMなど多様なLLMプロバイダとフォールバックに対応
   minus_points:
     - point: -3
-      reason: "日本語READMEはあるものの、固定UIラベル（見出し・日付等）はen/zh/ru/ar/frの5言語のみで、日本語指定時は固定文言が英語フォールバック"
+      reason: 日本語READMEはあるものの、固定UIラベル（見出し・日付等）はen/zh/ru/ar/frの5言語のみで、日本語指定時は固定文言が英語フォールバック
     - point: -3
-      reason: "全収集アイテムをLLMで採点するためAPIコストが発生し、小型のローカルLLMではスコアリング精度が不安定になりやすい"
+      reason: 全収集アイテムをLLMで採点するためAPIコストが発生し、小型のローカルLLMではスコアリング精度が不安定になりやすい
     - point: -2
-      reason: "v1.xからv2.0.0で設定スキーマに破壊的変更があり、初期構築や移行に一定の学習コストを要する"
-  summary: "情報過多に悩む開発者・リサーチャー向けに、収集から採点・背景補完・配信までを高度にカスタマイズできる最有力OSS AIニュースレーダー。"
+      reason: v1.xからv2.0.0で設定スキーマに破壊的変更があり、初期構築や移行に一定の学習コストを要する
+  summary: 情報過多に悩む開発者・リサーチャー向けに、収集から採点・背景補完・配信までを高度にカスタマイズできる最有力OSS AIニュースレーダー。
 links:
-  github: "https://github.com/Thysrael/Horizon"
-  documentation: "https://thysrael.github.io/Horizon/configuration"
+  github: https://github.com/Thysrael/Horizon
+  documentation: https://thysrael.github.io/Horizon/configuration
 relationships:
   related_tools:
-    - "Firecrawl"
-    - "RustXNG"
+    - Firecrawl
+    - RustXNG
 ---
 
 # **Horizon 調査レポート**
