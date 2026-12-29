@@ -52,6 +52,7 @@ relationships:
     - Socket
     - Dependency-Check
     - SonarQube
+    - Snyk Open Source
 ---
 
 # **Dependabot 調査レポート**
