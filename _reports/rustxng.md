@@ -46,6 +46,7 @@ relationships:
   related_tools:
     - Perplexity
     - Model Context Protocol
+    - Horizon
 ---
 
 # **RustXNG 調査レポート**
