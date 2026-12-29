@@ -49,6 +49,7 @@ relationships:
   related_tools:
     - TensorFlow
     - Core AI Models
+    - MATLAB
 ---
 
 # **PyTorch 調査レポート**

@@ -48,6 +48,7 @@ relationships:
     - Hugging Face
     - PyTorch
     - Core AI Models
+    - MATLAB
 ---
 
 # **TensorFlow 調査レポート**
