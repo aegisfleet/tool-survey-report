@@ -48,6 +48,9 @@ evaluation:
 links:
   github: https://github.com/mutonby/openshorts
   documentation: https://github.com/mutonby/openshorts#readme
+videos:
+  youtube: https://youtu.be/hJLrd3GAdGc
+  youtube_shorts: https://youtu.be/v3AG_KIzgik
 relationships:
   related_tools:
     - AutoClip
