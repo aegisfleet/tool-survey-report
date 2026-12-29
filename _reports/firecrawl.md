@@ -54,6 +54,7 @@ relationships:
     - ScraperAPI
     - Browserbase
     - MarkItDown
+    - Horizon
 ---
 
 # **Firecrawl 調査レポート**
