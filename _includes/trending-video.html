@@ -1,0 +1,81 @@
+{%- assign yt_data = site.data.youtube_videos -%}
+{%- assign trending_video = nil -%}
+{%- if yt_data.trending.size > 0 -%}
+  {%- assign page_date_iso = page.date | date: "%Y-%m-%d" -%}
+  {%- for video in yt_data.trending -%}
+    {%- if video.article_date == page_date_iso -%}
+      {%- assign trending_video = video -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- unless trending_video -%}
+    {%- assign page_date_dot = page.date | date: "%Y.%m.%d" -%}
+    {%- for video in yt_data.trending -%}
+      {%- if video.published_date == page_date_dot -%}
+        {%- assign trending_video = video -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endunless -%}
+{%- endif -%}
+{%- if trending_video -%}
+<section
+  class="report-video-card trending-video-card"
+  aria-label="この日のトレンド動画"
+  data-youtube-url="{{ trending_video.url | escape }}"
+  data-shorts-url=""
+  data-tool-name="{{ trending_video.title | escape }}"
+>
+  <div class="report-video-header">
+    <div class="report-video-title-group">
+      <span class="report-video-eyebrow">TRENDING VIDEO</span>
+      <h2 class="report-video-heading">🎬 この日のトレンド動画</h2>
+    </div>
+
+    <div class="report-video-controls">
+      <a
+        href="{{ trending_video.url | escape }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="report-video-external"
+        data-video-external-link
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <line x1="10" y1="14" x2="21" y2="3"></line>
+        </svg>
+        <span>YouTube で開く</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="report-video-stage-wrap">
+    <div class="report-video-stage is-landscape" data-video-stage>
+      <button
+        type="button"
+        class="report-video-facade"
+        data-video-play
+        aria-label="{{ trending_video.title | escape }} を再生"
+      >
+        <img
+          class="report-video-thumb"
+          data-video-thumb
+          src="{{ trending_video.thumbnail | escape }}"
+          alt="{{ trending_video.title | escape }} サムネイル"
+          loading="lazy"
+          decoding="async"
+        >
+        <span class="report-video-scrim" aria-hidden="true"></span>
+        <span class="report-video-play-btn" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+          </svg>
+        </span>
+        <span class="report-video-play-caption" data-video-caption>クリックして再生</span>
+      </button>
+    </div>
+  </div>
+</section>
+<script src="{{ '/assets/js/report-video.js' | relative_url }}" defer></script>
+{%- endif -%}

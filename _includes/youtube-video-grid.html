@@ -1,12 +1,35 @@
+{%- assign grid_limit = include.limit | default: 6 -%}
 <div class="youtube-videos-grid" data-yt-panel="{{ include.panel | escape }}"{% if include.hidden %} hidden{% endif %}>
-  {%- for video in include.videos limit: 6 -%}
+  {%- for video in include.videos limit: grid_limit -%}
   {%- assign matched_report = nil -%}
-  {%- for rep in site.reports -%}
-    {%- if rep.videos.youtube contains video.id or rep.videos.youtube_shorts contains video.id -%}
-      {%- assign matched_report = rep -%}
-      {%- break -%}
+  {%- assign matched_trending = nil -%}
+  {%- if include.link_type == 'trending' -%}
+    {%- if video.article_date -%}
+      {%- for doc in site.trending -%}
+        {%- assign doc_date = doc.date | date: "%Y-%m-%d" -%}
+        {%- if doc_date == video.article_date -%}
+          {%- assign matched_trending = doc -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
     {%- endif -%}
-  {%- endfor -%}
+    {%- unless matched_trending -%}
+      {%- for doc in site.trending -%}
+        {%- assign doc_date = doc.date | date: "%Y.%m.%d" -%}
+        {%- if doc_date == video.published_date -%}
+          {%- assign matched_trending = doc -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endunless -%}
+  {%- else -%}
+    {%- for rep in site.reports -%}
+      {%- if rep.videos.youtube contains video.id or rep.videos.youtube_shorts contains video.id -%}
+        {%- assign matched_report = rep -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
   <article class="youtube-video-card">
     <div class="youtube-thumb-stage" data-yt-stage data-video-id="{{ video.id | escape }}" data-video-title="{{ video.title | escape }}">
       <button type="button" class="youtube-thumb-btn" aria-label="{{ video.title | escape }} を再生">
@@ -41,7 +64,11 @@
         <a href="{{ video.url | escape }}" target="_blank" rel="noopener noreferrer" class="youtube-watch-link">
           <span>YouTubeで見る</span>
         </a>
-        {%- if matched_report -%}
+        {%- if matched_trending -%}
+        <a href="{{ matched_trending.url | relative_url }}" class="youtube-report-link">
+          <span>📰 トレンド記事を読む →</span>
+        </a>
+        {%- elsif matched_report -%}
         <a href="{{ matched_report.url | relative_url }}" class="youtube-report-link">
           <span>📄 レポートを読む →</span>
         </a>

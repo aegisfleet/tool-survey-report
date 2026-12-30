@@ -2036,12 +2036,18 @@ function restoreYoutubePanelStages(panel, savedStages) {
 }
 
 function initYoutubeVideosSection() {
-  const section = document.getElementById('youtube-videos-section');
-  if (!section) return;
+  // Tool videos (#youtube-videos-section, with format tabs) and trending
+  // videos (#trending-videos-section, no tabs) share the thumbnail facade.
+  const sections = document.querySelectorAll('.youtube-videos-section');
+  sections.forEach((section) => {
+    initYoutubeVideosSectionElement(section);
+  });
+}
 
+function initYoutubeVideosSectionElement(section) {
   const tabs = section.querySelectorAll('[data-yt-tab]');
   const panels = section.querySelectorAll('[data-yt-panel]');
-  const playlistLink = document.getElementById('youtube-playlist-link');
+  const playlistLink = section.querySelector('.youtube-playlist-link');
   const savedStages = new WeakMap();
 
   tabs.forEach((tab) => {

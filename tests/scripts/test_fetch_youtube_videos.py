@@ -3,6 +3,7 @@ import unittest
 from datetime import datetime, timezone
 
 from scripts.fetch_youtube_videos import (
+    annotate_trending_article_dates,
     build_videos_payload,
     fetch_playlist_videos_resilient,
     parse_api_playlist_items,
@@ -116,13 +117,68 @@ class TestFetchYoutubeVideos(unittest.TestCase):
 
     def test_build_videos_payload_uses_both_playlists(self) -> None:
         payload = build_videos_payload(
-            playlist_ids={"landscape": "PL_MAIN", "shorts": "PL_SHORTS"},
+            playlist_ids={
+                "landscape": "PL_MAIN",
+                "shorts": "PL_SHORTS",
+                "trending": "PL_TRENDING",
+            },
             fetcher=lambda _pid: SAMPLE_FEED_XML,
         )
         self.assertEqual(payload["landscape_playlist_url"], "https://www.youtube.com/playlist?list=PL_MAIN")
         self.assertEqual(payload["shorts_playlist_url"], "https://www.youtube.com/playlist?list=PL_SHORTS")
+        self.assertEqual(
+            payload["trending_playlist_url"],
+            "https://www.youtube.com/playlist?list=PL_TRENDING",
+        )
         self.assertEqual(len(payload["landscape"]), 2)
         self.assertEqual(len(payload["shorts"]), 2)
+        self.assertEqual(len(payload["trending"]), 2)
+
+    def test_build_videos_payload_trending_failure_keeps_existing(self) -> None:
+        existing = [{"id": "trendVideo01", "title": "【12/30】今日のAI開発トレンド"}]
+
+        def fetcher(pid: str) -> str:
+            if pid == "PL_TRENDING":
+                raise OSError("HTTP Error 503: Service Unavailable")
+            return SAMPLE_FEED_XML
+
+        payload = build_videos_payload(
+            playlist_ids={
+                "landscape": "PL_MAIN",
+                "shorts": "PL_SHORTS",
+                "trending": "PL_TRENDING",
+            },
+            fetcher=fetcher,
+            existing_trending=existing,
+        )
+        self.assertEqual(len(payload["landscape"]), 2)
+        self.assertEqual(payload["trending"], existing)
+        self.assertEqual(payload["sources"]["trending"], "fallback")
+
+    def test_annotate_trending_article_dates(self) -> None:
+        items = annotate_trending_article_dates(
+            [
+                {
+                    "id": "trendVideo01",
+                    "title": "【12/30】今日のAI開発トレンド｜緊急セキュリティ3件ほか",
+                    "published": "2026-12-30T05:30:00+00:00",
+                },
+                {
+                    "id": "trendVideo02",
+                    "title": "【12/31】今日のAI開発トレンド",
+                    # Published Jan 1 JST: belongs to the previous year.
+                    "published": "2026-12-31T16:30:00+00:00",
+                },
+                {
+                    "id": "trendVideo03",
+                    "title": "日付なしタイトル",
+                    "published": "2026-12-30T05:30:00+00:00",
+                },
+            ]
+        )
+        self.assertEqual(items[0]["article_date"], "2026-12-30")
+        self.assertEqual(items[1]["article_date"], "2026-12-31")
+        self.assertNotIn("article_date", items[2])
 
     def test_parse_api_playlist_items_filters_deleted_and_sorts_newest_first(self) -> None:
         items = parse_api_playlist_items(SAMPLE_API_PAYLOAD)

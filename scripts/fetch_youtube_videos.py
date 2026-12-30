@@ -25,7 +25,11 @@ from typing import Any
 PLAYLIST_IDS: dict[str, str] = {
     "landscape": "PLXVgReDnqtlg",
     "shorts": "PLN_9hnY8ZxHs",
+    "trending": "PLR_TfgrjbF1M",
 }
+
+# Trending video titles carry the article date as 【M/D】 (e.g. 【12/30】今日のAI開発トレンド｜...)
+TRENDING_TITLE_DATE_RE = re.compile(r"【\s*(\d{1,2})/(\d{1,2})\s*】")
 
 API_PLAYLIST_ITEMS_URL = "https://www.googleapis.com/youtube/v3/playlistItems"
 RSS_URL_TEMPLATE = "https://www.youtube.com/feeds/videos.xml?playlist_id={playlist_id}"
@@ -352,12 +356,59 @@ def load_existing_items_by_id(path: Path) -> dict[str, dict[str, str]]:
     except (OSError, ValueError):
         return {}
     by_id: dict[str, dict[str, str]] = {}
-    for key in ("landscape", "shorts"):
+    for key in ("landscape", "shorts", "trending"):
         for item in data.get(key) or []:
             vid = item.get("id")
             if isinstance(vid, str) and vid:
                 by_id[vid] = item
     return by_id
+
+
+def load_existing_trending_items(path: Path) -> list[dict[str, str]]:
+    if not path.exists():
+        return []
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    items = data.get("trending")
+    if not isinstance(items, list):
+        return []
+    return [item for item in items if isinstance(item, dict) and item.get("id")]
+
+
+def annotate_trending_article_dates(items: list[dict[str, str]]) -> list[dict[str, str]]:
+    """Add article_date (YYYY-MM-DD) parsed from the 【M/D】 title prefix.
+
+    The year comes from the publish date (JST), adjusted across the year
+    boundary (a 【12/31】 video published on Jan 1 belongs to the prior year).
+    Items without a parseable title date or publish date are left unchanged.
+    """
+    annotated: list[dict[str, str]] = []
+    for item in items:
+        enriched = dict(item)
+        match = TRENDING_TITLE_DATE_RE.search(enriched.get("title") or "")
+        published_raw = (enriched.get("published") or "").strip()
+        if match and published_raw:
+            try:
+                published_jst = parse_iso_datetime(published_raw).astimezone(JST)
+            except ValueError:
+                published_jst = None
+            if published_jst is not None:
+                month, day = int(match.group(1)), int(match.group(2))
+                year = published_jst.year
+                if month == 12 and published_jst.month == 1:
+                    year -= 1
+                elif month == 1 and published_jst.month == 12:
+                    year += 1
+                try:
+                    article_date = datetime(year, month, day).date()
+                except ValueError:
+                    article_date = None
+                if article_date is not None:
+                    enriched["article_date"] = article_date.isoformat()
+        annotated.append(enriched)
+    return annotated
 
 
 def fetch_playlist_videos_resilient(
@@ -413,12 +464,19 @@ def build_videos_payload(
     *,
     api_key: str | None = None,
     existing_by_id: dict[str, dict[str, str]] | None = None,
+    existing_trending: list[dict[str, str]] | None = None,
 ) -> dict[str, Any]:
-    ids = playlist_ids or PLAYLIST_IDS
+    ids = {**PLAYLIST_IDS, **(playlist_ids or {})}
     if fetcher is not None:
         landscape_items = parse_playlist_feed(fetcher(ids["landscape"]))
         shorts_items = parse_playlist_feed(fetcher(ids["shorts"]))
-        sources = {"landscape": "rss", "shorts": "rss"}
+        try:
+            trending_items = parse_playlist_feed(fetcher(ids["trending"]))
+            trending_src = "rss"
+        except (ET.ParseError, OSError, ValueError):
+            trending_items = list(existing_trending or [])
+            trending_src = "fallback"
+        sources = {"landscape": "rss", "shorts": "rss", "trending": trending_src}
     else:
         resolved_key = (
             os.environ.get("YOUTUBE_API_KEY", "").strip() if api_key is None else api_key.strip()
@@ -429,15 +487,35 @@ def build_videos_payload(
         shorts_items, shorts_src = fetch_playlist_videos_resilient(
             ids["shorts"], api_key=resolved_key, existing_by_id=existing_by_id
         )
-        sources = {"landscape": landscape_src, "shorts": shorts_src}
+        # Trending is a newer, separate series: a fetch failure there must not
+        # break the existing landscape/shorts data or the site build.
+        try:
+            trending_items, trending_src = fetch_playlist_videos_resilient(
+                ids["trending"], api_key=resolved_key, existing_by_id=existing_by_id
+            )
+        except (ET.ParseError, OSError, RuntimeError, ValueError) as exc:
+            trending_items = list(existing_trending or [])
+            trending_src = "fallback"
+            print(
+                f"Warning: Failed to refresh trending playlist ({exc}); "
+                f"keeping {len(trending_items)} existing trending item(s).",
+                file=sys.stderr,
+            )
+        sources = {
+            "landscape": landscape_src,
+            "shorts": shorts_src,
+            "trending": trending_src,
+        }
 
     return {
         "updated_at": datetime.now(JST).isoformat(),
         "sources": sources,
         "landscape_playlist_url": PLAYLIST_URL_TEMPLATE.format(playlist_id=ids["landscape"]),
         "shorts_playlist_url": PLAYLIST_URL_TEMPLATE.format(playlist_id=ids["shorts"]),
+        "trending_playlist_url": PLAYLIST_URL_TEMPLATE.format(playlist_id=ids["trending"]),
         "landscape": landscape_items,
         "shorts": shorts_items,
+        "trending": annotate_trending_article_dates(trending_items),
     }
 
 
@@ -445,9 +523,12 @@ def main() -> int:
     repo_root = Path(__file__).resolve().parent.parent
     output_path = repo_root / "_data" / "youtube_videos.json"
     existing_by_id = load_existing_items_by_id(output_path)
+    existing_trending = load_existing_trending_items(output_path)
 
     try:
-        payload = build_videos_payload(existing_by_id=existing_by_id)
+        payload = build_videos_payload(
+            existing_by_id=existing_by_id, existing_trending=existing_trending
+        )
     except (ET.ParseError, OSError, RuntimeError, ValueError) as exc:
         if output_path.exists():
             print(
@@ -467,7 +548,8 @@ def main() -> int:
     print(
         f"Updated {output_path} "
         f"(landscape={len(payload['landscape'])} [{sources.get('landscape', '?')}], "
-        f"shorts={len(payload['shorts'])} [{sources.get('shorts', '?')}])"
+        f"shorts={len(payload['shorts'])} [{sources.get('shorts', '?')}], "
+        f"trending={len(payload['trending'])} [{sources.get('trending', '?')}])"
     )
     return 0
 
