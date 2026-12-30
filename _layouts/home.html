@@ -492,12 +492,42 @@ layout: default
       </div>
 
       {%- if yt_data.landscape.size > 0 -%}
-      {% include youtube-video-grid.html videos=yt_data.landscape panel="landscape" hidden=false %}
+      {% include youtube-video-grid.html videos=yt_data.landscape panel="landscape" hidden=false limit=3 %}
       {%- endif -%}
 
       {%- if yt_data.shorts.size > 0 -%}
-      {% include youtube-video-grid.html videos=yt_data.shorts panel="shorts" hidden=yt_has_landscape %}
+      {% include youtube-video-grid.html videos=yt_data.shorts panel="shorts" hidden=yt_has_landscape limit=3 %}
       {%- endif -%}
+    </section>
+    {%- endif -%}
+
+    {%- if yt_data.trending.size > 0 -%}
+    <!-- 今日のAI開発トレンド動画（YouTube再生リスト連動） -->
+    <section class="youtube-videos-section" id="trending-videos-section" aria-labelledby="trending-videos-title">
+      <div class="youtube-videos-header">
+        <div class="section-heading-with-icon">
+          <div class="section-icon-box" aria-hidden="true">📰</div>
+          <div>
+            <h2 id="trending-videos-title">今日のAI開発トレンド動画</h2>
+            <p class="youtube-videos-desc">潮見巡とトレボが毎日のトレンドを短く解説（公開順）</p>
+          </div>
+        </div>
+        <div class="youtube-videos-actions">
+          <a
+            href="{{ yt_data.trending_playlist_url | default: 'https://www.youtube.com/playlist?list=PLR_TfgrjbF1M' | escape }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="youtube-playlist-link"
+          >
+            <span>再生リストを見る</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      {% include youtube-video-grid.html videos=yt_data.trending panel="trending" hidden=false limit=3 link_type="trending" %}
     </section>
     {%- endif -%}
     {%- endif -%}

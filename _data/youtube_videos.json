@@ -2,6 +2,7 @@
   "updated_at": "2026-12-15T14:24:19.861851+09:00",
   "landscape_playlist_url": "https://www.youtube.com/playlist?list=PLXVgReDnqtlg",
   "shorts_playlist_url": "https://www.youtube.com/playlist?list=PLN_9hnY8ZxHs",
+  "trending_playlist_url": "https://www.youtube.com/playlist?list=PLR_TfgrjbF1M",
   "landscape": [
     {
       "id": "N2wVvq1xdVs",
@@ -188,6 +189,17 @@
       "published": "2026-12-12T13:11:36+00:00",
       "published_date": "2026.12.12",
       "thumbnail": "https://i3.ytimg.com/vi/rSGZfyqmTS0/hqdefault.jpg"
+    }
+  ],
+  "trending": [
+    {
+      "id": "9uJRpnEbjIQ",
+      "title": "【12/30】今日のAI開発トレンド｜緊急セキュリティ3件・注目ツールほか",
+      "url": "https://youtu.be/9uJRpnEbjIQ",
+      "published": "2026-12-30T16:28:01+00:00",
+      "published_date": "2026.12.31",
+      "thumbnail": "https://i2.ytimg.com/vi/9uJRpnEbjIQ/hqdefault.jpg",
+      "article_date": "2026-12-30"
     }
   ]
 }
