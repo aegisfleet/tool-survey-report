@@ -48,6 +48,9 @@ evaluation:
   summary: 圧倒的なプライバシー設計とエコシステム統合力、Apple Intelligenceによる刷新を無料（ハードウェア保有者向け）で備える個人向け健康管理の有力基盤。ただしAndroid非対応や国内電子カルテ直接連携の未対応が制約となる。
 links:
   documentation: https://developer.apple.com/documentation/healthkit/
+relationships:
+  related_tools:
+    - Health Connect
 ---
 
 # **Apple ヘルスケア 調査レポート**
