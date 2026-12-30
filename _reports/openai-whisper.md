@@ -52,6 +52,7 @@ relationships:
     - VibeVoice
     - Notely Voice
     - Aqua Voice
+    - tinyasr
 ---
 
 # **OpenAI Whisper 調査レポート**
