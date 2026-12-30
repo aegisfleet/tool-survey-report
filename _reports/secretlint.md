@@ -45,6 +45,7 @@ relationships:
     - GitHub Secret Scanning
     - Infisical
     - GitGuardian
+    - TruffleHog
 ---
 
 # **Secretlint 調査レポート**
