@@ -48,6 +48,9 @@ evaluation:
 links:
   github: https://github.com/Thysrael/Horizon
   documentation: https://thysrael.github.io/Horizon/configuration
+videos:
+  youtube: https://youtu.be/GCbn5lZAU3Y
+  youtube_shorts: https://youtu.be/yeKQQiAHcP0
 relationships:
   related_tools:
     - Firecrawl
