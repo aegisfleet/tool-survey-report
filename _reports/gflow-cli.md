@@ -50,6 +50,7 @@ relationships:
     - Open Generative AI
     - Suno MCP
     - ElevenLabs
+    - GFlow4AI
 ---
 
 # **gflow-cli 調査レポート**
