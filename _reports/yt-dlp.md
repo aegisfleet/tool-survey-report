@@ -48,6 +48,7 @@ relationships:
     - FFmpeg
     - GreenVideo
     - NewPipe
+    - youtube-agent-skill
 ---
 # **yt-dlp 調査レポート**
 

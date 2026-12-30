@@ -44,6 +44,7 @@ relationships:
     - AutoClip
     - HyperFrames
     - Palmier Pro
+    - youtube-agent-skill
 ---
 
 # **video-use 調査レポート**
