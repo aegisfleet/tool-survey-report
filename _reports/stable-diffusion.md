@@ -53,6 +53,7 @@ relationships:
     - Qwen-Image-Layered
     - AnimeGen
     - MangaAgentsStudio-A
+    - anima-cpu
 ---
 # **Stable Diffusion 調査レポート**
 

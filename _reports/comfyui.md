@@ -54,6 +54,7 @@ relationships:
     - Qwen-Image-Layered
     - Hugging Face
     - PyTorch
+    - anima-cpu
 ---
 
 # **ComfyUI 調査レポート**
