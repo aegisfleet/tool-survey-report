@@ -47,6 +47,7 @@ relationships:
   related_tools:
     - HyperFrames
     - Popost
+    - GFlow4AI
 ---
 
 # **OpenMontage 調査レポート**
