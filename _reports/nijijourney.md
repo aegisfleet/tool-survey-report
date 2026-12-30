@@ -43,6 +43,7 @@ relationships:
   related_tools:
     - ComfyUI
     - Stable Diffusion
+    - anima-cpu
 ---
 # **Niji Journey 調査レポート**
 
