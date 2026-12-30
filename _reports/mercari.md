@@ -48,6 +48,9 @@ evaluation:
   summary: 圧倒的な利用者数と匿名配送・AI連携により国内C2C・リユース市場を牽引する総合マーケットプレイスだが、手数料水準やトラブル対応・セキュリティ運用面は継続的な注視が必要。
 links:
   documentation: https://help.jp.mercari.com/
+videos:
+  youtube: https://youtu.be/bOirebppyWA
+  youtube_shorts: https://youtu.be/CiMx7BDh04w
 relationships:
   related_tools:
     - カウシェ
