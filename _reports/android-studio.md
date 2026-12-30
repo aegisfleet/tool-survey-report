@@ -52,6 +52,7 @@ relationships:
     - Visual Studio Code
     - Mobile Next
     - Delphi
+    - Health Connect
 ---
 # **Android Studio 調査レポート**
 

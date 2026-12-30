@@ -47,6 +47,7 @@ relationships:
   children:
     - AluminiumOS
     - Android Use
+    - Health Connect
 ---
 
 # **Android 調査レポート**
