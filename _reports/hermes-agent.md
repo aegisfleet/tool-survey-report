@@ -56,6 +56,7 @@ relationships:
     - Claude Code
     - Orkas
     - CUAWright
+    - OpenBot
 ---
 
 # **Hermes Agent 調査レポート**

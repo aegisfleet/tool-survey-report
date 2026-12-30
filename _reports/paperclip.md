@@ -45,6 +45,7 @@ relationships:
     - Dify
     - LangChain
     - AutoGPT
+    - OpenBot
 ---
 
 # **Paperclip 調査レポート**
