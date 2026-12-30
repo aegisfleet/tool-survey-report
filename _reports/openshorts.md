@@ -59,6 +59,7 @@ relationships:
     - FFmpeg
     - Remotion
     - OpenAI Whisper
+    - youtube-agent-skill
 ---
 
 # **OpenShorts 調査レポート**
