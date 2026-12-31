@@ -45,6 +45,7 @@ relationships:
     - Microsoft 365 Copilot
     - Granola
     - Anarlog
+    - Yogurt
 ---
 
 # **Circleback 調査レポート**
