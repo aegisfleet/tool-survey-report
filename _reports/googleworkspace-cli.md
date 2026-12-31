@@ -53,6 +53,7 @@ relationships:
     - Google Colab CLI
     - Google Slides API
     - clasp
+    - Gmail
 ---
 
 # **Google Workspace CLI (gws) 調査レポート**

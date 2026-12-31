@@ -55,6 +55,7 @@ relationships:
     - Microsoft Power Automate
     - Microsoft Copilot Studio
     - Google Vids
+    - Gmail
 ---
 
 # **Google Workspace Studio 調査レポート**
