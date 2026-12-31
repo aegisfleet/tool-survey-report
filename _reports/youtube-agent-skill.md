@@ -44,6 +44,9 @@ evaluation:
   summary: 自動投稿を排し人間の判断を残しつつ、YouTube運営の実務ワークフローを11スキルと6つの軽量Pythonツールで体系化する実用的なオープンソーススキル集。
 links:
   github: https://github.com/Jakeschincariol/youtube-agent-skill
+videos:
+  youtube: https://youtu.be/tL5dh4YZkbM
+  youtube_shorts: https://youtu.be/_S_FvOzQlzc
 relationships:
   parent: Agent Skills
   related_tools:
