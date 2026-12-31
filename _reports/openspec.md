@@ -43,6 +43,7 @@ relationships:
   related_tools:
     - GitHub Copilot
     - Claude Code
+    - cc-sdd
     - Cursor
     - Devin Desktop
     - Spec Kit
