@@ -51,6 +51,7 @@ relationships:
     - LuppetX
     - OBS Studio
     - Inochi2D
+    - NatuPy
 ---
 
 # **OpenLive3D 調査レポート**
