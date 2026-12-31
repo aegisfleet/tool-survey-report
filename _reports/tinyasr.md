@@ -47,6 +47,9 @@ evaluation:
 links:
   github: https://github.com/dkaraush/tinyasr
   documentation: https://dkaraush.github.io/tinyasr/benchmark.html
+videos:
+  youtube: https://youtu.be/fU03uKTLOew
+  youtube_shorts: https://youtu.be/BCXmgpHcxp8
 relationships:
   related_tools:
     - OpenAI Whisper
