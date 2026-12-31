@@ -13,15 +13,6 @@
         {%- endif -%}
       {%- endfor -%}
     {%- endif -%}
-    {%- unless matched_trending -%}
-      {%- for doc in site.trending -%}
-        {%- assign doc_date = doc.date | date: "%Y.%m.%d" -%}
-        {%- if doc_date == video.published_date -%}
-          {%- assign matched_trending = doc -%}
-          {%- break -%}
-        {%- endif -%}
-      {%- endfor -%}
-    {%- endunless -%}
   {%- else -%}
     {%- for rep in site.reports -%}
       {%- if rep.videos.youtube contains video.id or rep.videos.youtube_shorts contains video.id -%}
