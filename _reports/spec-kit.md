@@ -43,6 +43,7 @@ relationships:
   parent: GitHub
   related_tools:
     - GitHub Copilot
+    - cc-sdd
     - Claude Code
     - Cursor
     - OpenSpec
