@@ -8,15 +8,6 @@
       {%- break -%}
     {%- endif -%}
   {%- endfor -%}
-  {%- unless trending_video -%}
-    {%- assign page_date_dot = page.date | date: "%Y.%m.%d" -%}
-    {%- for video in yt_data.trending -%}
-      {%- if video.published_date == page_date_dot -%}
-        {%- assign trending_video = video -%}
-        {%- break -%}
-      {%- endif -%}
-    {%- endfor -%}
-  {%- endunless -%}
 {%- endif -%}
 {%- if trending_video -%}
 <section
