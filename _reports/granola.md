@@ -52,6 +52,7 @@ relationships:
     - Microsoft 365 Copilot
     - Notion
     - Anarlog
+    - Yogurt
 ---
 
 # **Granola 調査レポート**

@@ -58,6 +58,7 @@ relationships:
     - Ollama
     - LM Studio
     - OpenAI Whisper
+    - Yogurt
     - Notely Voice
 ---
 
