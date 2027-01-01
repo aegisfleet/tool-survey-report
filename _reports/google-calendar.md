@@ -121,7 +121,7 @@ swimlane-beta TB
 * **フォーカス時間・勤務場所・時間インサイト**: ハイブリッドワーク向けにオフィス出社／リモートワークの勤務場所を表示し、集中作業用の「フォーカス時間」自動拒否や、会議時間の内訳を可視化する「時間インサイト」を提供。
 * **会議室・リソース管理（Workspace向け）**: 組織内の会議室やプロジェクター、社用車などのリソースを管理し、収容人数や設備条件に応じた空き検索・予約が可能。
 * **Gmail・Google Meet・Google Tasks統合**: Gmailからの予約自動追加、予定作成時のワンクリックMeetリンク生成、ToDoリスト（Google Tasks）の期日付き表示をシームレスに連携。
-* **Gemini AI連携**: 対象プランのGoogle Workspaceでは、Gmail・Docs・Meet等と横断連携したGeminiサイドパネルにより、会議アジェンダ作成やスレッド要約、スケジュール調整の補助が可能。
+* **Gemini AI連携**: Gemini Appsの連携アプリ（Google Workspace）を通じて、プライマリ・セカンダリ・共有カレンダーの予定の作成・検索・編集に対応。さらにGoogle Workspace等の対象プランでは、Google Calendar内の「Ask Gemini」（β版）やGmailの「Help me schedule（日程調整の提案）」、サイドパネルでのアジェンダ作成・スレッド要約の補助が利用できる。
 * **カレンダーごとのデフォルト所要時間・バッファ設定**: 従来の「スピーディな会議」設定を拡張し、カレンダー単位で標準の会議時間や前後5分のバッファを自動設定できる。
 
 ## **4. 動作原理・システム構成**
@@ -262,7 +262,7 @@ Google Calendar単体の有料課金はなく、個人向けの無料Googleア�
 ### **11.1 API・外部サービス連携**
 
 * **API**: RESTfulな **Google Calendar API v3** を公開。予定・カレンダー・空き時間（FreeBusy）・ACL・Working Hours・セカンダリカレンダー所有権移行（`transferOwnership`）・Push Notificationsを網羅し、ドキュメント品質は業界最高水準。
-* **外部サービス連携**: Gmail、Google Meet、Google Tasks、Google Drive、Gemini（Google Workspace）、Google Apps Script、Slack、Zoom、Salesforce、Notion、Zapier、Make、n8n、Stripe（予約ページの決済連携）、Microsoft Outlook（iCal/相互同期）、Apple Calendar（CalDAV）。
+* **外部サービス連携**: Gmail、Google Meet、Google Tasks、Google Drive、Gemini（Google Workspace連携アプリ / Ask Gemini）、ChatGPT（アプリ連携）、Claude（Google Workspaceコネクタ）、Grok（コネクタ）、Google Apps Script、Slack、Zoom、Salesforce、Notion、Zapier、Make、n8n、Stripe（予約ページの決済連携）、Microsoft Outlook（iCal/相互同期）、Apple Calendar（CalDAV）。
 
 ### **11.2 技術スタックとの相性**
 

@@ -1308,6 +1308,28 @@ services:
         type: connector
         verified_at: '2026-12-26'
         source: https://docs.grok.com/grok/connectors
+      gemini:
+        type: app
+        verified_at: '2027-01-01'
+        source: https://support.google.com/gemini/answer/15229592
+        capabilities:
+          auth: unknown
+          summary: Find and summarize emails in Gmail through the Google Workspace connected app in Gemini Apps.
+          summary_ja: Gemini AppsのGoogle Workspace連携アプリとして接続し、Gmailメールの検索・要約ができる（仕事・学校アカウントでの下書き・削除は非対応）。
+          verified_at: '2027-01-01'
+          access: read
+          tool_count: null
+      claude:
+        type: connector
+        verified_at: '2027-01-01'
+        source: https://support.claude.com/en/articles/10166901-use-google-workspace-connectors
+        capabilities:
+          auth: oauth
+          summary: Search, read, draft, and send emails in Gmail via Claude's Google Workspace connector (with explicit approval by default).
+          summary_ja: ClaudeのGoogle Workspaceコネクタ経由でGmailの検索・閲覧・下書き作成・送信ができる（デフォルトで各操作に承認が必要）。
+          verified_at: '2027-01-01'
+          access: read_write
+          tool_count: null
   google-travel:
     name: Google Travel
     report_slug: null
@@ -1338,6 +1360,28 @@ services:
         type: connector
         verified_at: '2026-12-26'
         source: https://docs.grok.com/grok/connectors
+      gemini:
+        type: app
+        verified_at: '2027-01-01'
+        source: https://support.google.com/gemini/answer/15305236
+        capabilities:
+          auth: unknown
+          summary: Create, find, and edit events on primary, secondary, and shared Google Calendars via the Google Workspace connected app in Gemini Apps (and Ask Gemini / Help me schedule in Workspace).
+          summary_ja: Gemini AppsのGoogle Workspace連携アプリとして接続し、プライマリ・セカンダリ・共有カレンダーの予定の作成・検索・編集ができる（Workspace内での「Ask Gemini」やGmailの「Help me schedule」にも連携）。
+          verified_at: '2027-01-01'
+          access: read_write
+          tool_count: null
+      claude:
+        type: connector
+        verified_at: '2027-01-01'
+        source: https://support.claude.com/en/articles/10166901-use-google-workspace-connectors
+        capabilities:
+          auth: oauth
+          summary: View availability and read, create, and update Google Calendar events via Claude's Google Workspace connector (with explicit approval by default).
+          summary_ja: ClaudeのGoogle Workspaceコネクタ経由でGoogleカレンダーの予定確認・空き時間照合・作成・更新ができる（デフォルトで各操作に承認が必要）。
+          verified_at: '2027-01-01'
+          access: read_write
+          tool_count: null
   google_contacts:
     name: Google Contacts
     report_slug: null
@@ -1356,6 +1400,14 @@ services:
         type: connector
         verified_at: '2026-12-26'
         source: https://docs.grok.com/grok/connectors
+      gemini:
+        type: app
+        verified_at: '2027-01-01'
+        source: https://support.google.com/gemini/answer/15229592
+      claude:
+        type: connector
+        verified_at: '2027-01-01'
+        source: https://support.claude.com/en/articles/10166901-use-google-workspace-connectors
   google_drive:
     name: Google Drive
     report_slug: null
@@ -1371,6 +1423,14 @@ services:
         type: connector
         verified_at: '2026-12-26'
         source: https://docs.grok.com/grok/connectors
+      gemini:
+        type: app
+        verified_at: '2027-01-01'
+        source: https://support.google.com/gemini/answer/15229592
+      claude:
+        type: connector
+        verified_at: '2027-01-01'
+        source: https://support.claude.com/en/articles/10166901-use-google-workspace-connectors
   google_forms:
     name: Google Forms
     report_slug: null
@@ -1404,6 +1464,10 @@ services:
         type: connector
         verified_at: '2026-12-26'
         source: https://docs.grok.com/grok/connectors
+      claude:
+        type: connector
+        verified_at: '2027-01-01'
+        source: https://support.claude.com/en/articles/10166901-use-google-workspace-connectors
   google_slides:
     name: Google Slides
     report_slug: null
@@ -1415,6 +1479,10 @@ services:
         type: connector
         verified_at: '2026-12-26'
         source: https://docs.grok.com/grok/connectors
+      claude:
+        type: connector
+        verified_at: '2027-01-01'
+        source: https://support.claude.com/en/articles/10166901-use-google-workspace-connectors
   google_tasks:
     name: Google Tasks
     report_slug: null
@@ -1422,6 +1490,10 @@ services:
       muse:
         type: connector
         verified_at: '2026-12-26'
+      gemini:
+        type: app
+        verified_at: '2027-01-01'
+        source: https://support.google.com/gemini/answer/15229592
   gopuff:
     name: Gopuff
     report_slug: null
