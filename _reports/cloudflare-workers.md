@@ -47,6 +47,7 @@ relationships:
     - Hono
     - Deno
     - Upstash
+    - Cloudflare Computer
 ---
 # **Cloudflare Workers 調査レポート**
 
