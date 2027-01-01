@@ -44,6 +44,9 @@ evaluation:
 links:
   github: https://github.com/openfilm/openfilm
   documentation: https://openfilm.dev/docs/
+videos:
+  youtube: https://youtu.be/ooDwkr3QomI
+  youtube_shorts: https://youtu.be/dRtHMoWi7EQ
 relationships:
   related_tools:
     - HyperFrames
