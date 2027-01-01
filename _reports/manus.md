@@ -49,6 +49,7 @@ relationships:
     - Devin
     - OpenHands
     - Orkas
+    - Sakana AI
 ---
 
 # **Manus 調査レポート**

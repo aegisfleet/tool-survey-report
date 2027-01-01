@@ -47,6 +47,7 @@ relationships:
     - Grok
     - さくらのAI
     - Agent i
+    - Sakana AI
 ---
 
 # **Rakuten AI 調査レポート**
