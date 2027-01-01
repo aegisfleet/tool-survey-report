@@ -45,6 +45,7 @@ relationships:
     - HyperFrames
     - Palmier Pro
     - youtube-agent-skill
+    - OpenFilm
 ---
 
 # **video-use 調査レポート**
