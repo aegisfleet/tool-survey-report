@@ -43,6 +43,7 @@ relationships:
     - OBS Background Removal
   related_tools:
     - FFmpeg
+    - Oshibana 2D
 ---
 # **OBS Studio 調査レポート**
 

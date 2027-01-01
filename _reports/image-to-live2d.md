@@ -56,6 +56,7 @@ relationships:
     - Mesh Avatar Studio
     - Claude Code
     - OpenAI Codex CLI
+    - Oshibana 2D
 ---
 
 # **image-to-live2d 調査レポート**

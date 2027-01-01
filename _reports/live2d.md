@@ -56,6 +56,7 @@ relationships:
     - OBS Studio
     - Inochi2D
     - image-to-live2d
+    - Oshibana 2D
 ---
 
 # **Live2D 調査レポート**

@@ -52,6 +52,7 @@ relationships:
     - OBS Studio
     - Inochi2D
     - NatuPy
+    - Oshibana 2D
 ---
 
 # **OpenLive3D 調査レポート**
