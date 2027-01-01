@@ -50,6 +50,7 @@ relationships:
     - Cloudflare Workers
     - Cloudflare CLI
     - security-audit-skill
+    - Cloudflare Computer
   related_tools:
     - Vercel
     - Google Cloud
