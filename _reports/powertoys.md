@@ -47,6 +47,7 @@ relationships:
   related_tools:
     - Visual Studio Code
     - WinRust
+    - ToysRust
 ---
 
 # **Microsoft PowerToys 調査レポート**
