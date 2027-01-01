@@ -44,6 +44,7 @@ relationships:
   parent: FFmpeg
   related_tools:
     - Cinetic
+    - smear
 ---
 
 # **ffmpeg-skill 調査レポート**
