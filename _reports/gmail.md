@@ -56,6 +56,7 @@ relationships:
     - Google Cloud
     - Microsoft Work IQ
     - Resend
+    - Google Calendar
 ---
 
 # **Gmail 調査レポート**
