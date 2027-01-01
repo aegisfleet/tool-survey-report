@@ -47,6 +47,7 @@ relationships:
   related_tools:
     - OpenHands
     - Devin
+    - Sakana AI
 ---
 # **Deep Agents 調査レポート**
 

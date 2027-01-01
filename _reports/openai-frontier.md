@@ -48,6 +48,7 @@ relationships:
     - ChatGPT
     - Devin
     - GitHub Copilot
+    - Sakana AI
 ---
 # **OpenAI Frontier 調査レポート**
 
@@ -101,12 +102,12 @@ flowchart TD
     User([ユーザー]) -->|自然言語の指示/ゴール設定| MetaAgent[メタエージェント]
 
     subgraph OpenAI Frontier Platform
-        MetaAgent -->|タスク分解・割り当て| CodeAgent[Frontier-Code]
-        MetaAgent -->|タスク分解・割り当て| ResearchAgent[Frontier-Research]
-        MetaAgent -->|タスク分解・割り当て| DataAgent[Frontier-Data]
+        MetaAgent -->|"タスク分解・割り当て"| CodeAgent[Frontier-Code]
+        MetaAgent -->|"タスク分解・割り当て"| ResearchAgent[Frontier-Research]
+        MetaAgent -->|"タスク分解・割り当て"| DataAgent[Frontier-Data]
 
         CodeAgent <-->|Self-Correction| CodeSandbox[Python/Docker サンドボックス]
-        ResearchAgent <-->|情報収集・検証| WebBrowsing[Web検索 / 学術DB]
+        ResearchAgent <-->|"情報収集・検証"| WebBrowsing[Web検索 / 学術DB]
         DataAgent <-->|データ分析| InternalDB[(社内DB/DWH)]
 
         CodeAgent --> Feedback[実行結果の統合]
