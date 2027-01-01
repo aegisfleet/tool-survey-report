@@ -56,6 +56,7 @@ relationships:
     - AviUtl
     - DaVinci Resolve
     - smear
+    - TVerRec
 ---
 
 # **FFmpeg 調査レポート**

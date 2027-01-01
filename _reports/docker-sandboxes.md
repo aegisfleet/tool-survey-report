@@ -46,6 +46,7 @@ relationships:
     - Gordon
     - Orca
     - t3os
+    - OrcaBot
     - Cloudflare Computer
 ---
 # **Docker Sandboxes 調査レポート**

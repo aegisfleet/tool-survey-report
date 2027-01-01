@@ -50,6 +50,7 @@ relationships:
     - NewPipe
     - youtube-agent-skill
     - smear
+    - TVerRec
 ---
 # **yt-dlp 調査レポート**
 

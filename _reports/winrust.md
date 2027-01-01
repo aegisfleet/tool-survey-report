@@ -55,6 +55,7 @@ relationships:
   related_tools:
     - Microsoft PowerToys
     - AutoHotkey
+    - ToysRust
 ---
 
 # **WinRust 調査レポート**

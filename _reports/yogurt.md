@@ -51,6 +51,9 @@ evaluation:
 links:
   github: https://github.com/FrigadeHQ/yogurt
   documentation: https://github.com/FrigadeHQ/yogurt/blob/main/docs/README.md
+videos:
+  youtube: https://youtu.be/Muz2dizcO54
+  youtube_shorts: https://youtu.be/mQG4fplMmSk
 relationships:
   related_tools:
     - Granola
