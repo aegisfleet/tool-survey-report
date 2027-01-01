@@ -51,6 +51,7 @@ relationships:
     - Zapier
     - Make
     - Stripe
+    - Google Calendar
 ---
 
 # **Cal.diy 調査レポート**

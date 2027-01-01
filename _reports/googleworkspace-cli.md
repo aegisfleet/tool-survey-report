@@ -54,6 +54,7 @@ relationships:
     - Google Slides API
     - clasp
     - Gmail
+    - Google Calendar
 ---
 
 # **Google Workspace CLI (gws) 調査レポート**
