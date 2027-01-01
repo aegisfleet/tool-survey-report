@@ -36,6 +36,7 @@ quick_summary:
 relationships:
   related_tools:
     - Amazon Bedrock
+    - PLaMo
     - Rakuten AI
     - Vertex AI Studio
 tags:

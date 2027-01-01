@@ -40,6 +40,9 @@ evaluation:
   summary: 日本語処理に強みを持つセキュアな国産AI基盤として、データ主権を重視する企業や官公庁に最適なソリューション
 links:
   documentation: https://www.softbank.jp/business/service/ai/sarashina-api/
+relationships:
+  related_tools:
+    - PLaMo
 ---
 # **Sarashina API 調査レポート**
 
