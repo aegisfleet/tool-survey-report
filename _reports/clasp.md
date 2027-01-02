@@ -44,6 +44,7 @@ links:
 relationships:
   related_tools:
     - Google Workspace CLI (gws)
+    - Google Drive
 ---
 # **clasp 調査レポート**
 

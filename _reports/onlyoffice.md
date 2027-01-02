@@ -46,6 +46,7 @@ relationships:
     - Microsoft 365 Copilot
     - LanguageTool
     - OfficeCLI
+    - Google Drive
 ---
 
 # **ONLYOFFICE 調査レポート**
