@@ -50,6 +50,7 @@ relationships:
     - TensorFlow
     - Core AI Models
     - MATLAB
+    - NeDO
 ---
 
 # **PyTorch 調査レポート**

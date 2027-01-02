@@ -48,6 +48,7 @@ relationships:
     - Kenney
     - Scaniverse
     - Hunyuan 3D
+    - NeDO
 ---
 
 # **NVIDIA SimReady Assets 調査レポート**
