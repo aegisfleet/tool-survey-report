@@ -47,6 +47,7 @@ relationships:
     - Claude
     - DeepSeek
     - AMD TokenLab
+    - Kimi API Platform
 ---
 
 # **Fireworks AI 調査レポート**

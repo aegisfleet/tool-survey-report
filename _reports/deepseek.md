@@ -50,6 +50,7 @@ relationships:
     - Gemini
     - Z.ai
     - Qwen
+    - Kimi API Platform
 ---
 
 # **DeepSeek 調査レポート**
