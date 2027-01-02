@@ -51,6 +51,7 @@ relationships:
   related_tools:
     - Google Maps Platform
     - Arnis
+    - MapLibre GL JS
 ---
 
 # **Project PLATEAU 調査レポート**

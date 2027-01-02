@@ -47,6 +47,7 @@ relationships:
   related_tools:
     - Google Cloud
     - Project PLATEAU
+    - MapLibre GL JS
 ---
 
 # **Google Maps Platform 調査レポート**
