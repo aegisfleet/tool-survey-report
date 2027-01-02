@@ -54,6 +54,7 @@ links:
 relationships:
   related_tools:
     - Gmail
+    - Google Drive
     - Cal.diy
     - Google Workspace Studio
     - Google Workspace CLI (gws)
