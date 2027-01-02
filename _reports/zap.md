@@ -44,6 +44,9 @@ links:
   github: https://github.com/zaproxy/zaproxy
   deepwiki: https://deepwiki.com/zaproxy/zaproxy
   documentation: https://www.zaproxy.org/docs/
+videos:
+  youtube: https://youtu.be/WY89U4ovSmo
+  youtube_shorts: https://youtu.be/FWn3HDKZbdo
 relationships:
   related_tools:
     - Burp Suite
