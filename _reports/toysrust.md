@@ -49,6 +49,9 @@ evaluation:
 links:
   github: https://github.com/iagoesteevezz/toysRust
   documentation: https://github.com/iagoesteevezz/toysRust/blob/main/docs/utilities.md
+videos:
+  youtube: https://youtu.be/wrkHAacS6s4
+  youtube_shorts: https://youtu.be/f1hVQnerY1c
 relationships:
   related_tools:
     - Microsoft PowerToys
