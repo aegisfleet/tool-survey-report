@@ -47,6 +47,7 @@ relationships:
     - Gemini
     - Qwen-Image-Layered
     - DeepSeek
+    - Kimi API Platform
 ---
 # **Qwen 調査レポート**
 
